@@ -24,6 +24,8 @@
 - `Topic2_Samples_and_CIs_Detailed_Notes.md`: detailed, updated notes from the Topic 2 redo (lessons 2A-2D done; final re-quiz pending). Update this file as lessons proceed.
 - `Topics_1-3_Detailed_Notes.md`: **very detailed notes for Topics 1 to 3**, including all the factors that make a CI wider or narrower (with a worked grid), z vs t and sigma vs s, symbols, mistakes, and both quiz banks with reasons.
 - `extracted-text/`: plain text of every lecture/lab PDF (read these instead of the PDFs).
+- `Scenario_Guide_Detailed.md`: scenario-by-scenario guide (plots, CI width, z vs t, p-value reading, which test, chi-squared, regression output, model picker). Parts 1-6 written; Modern Data/NLP/Section B still to add.
+- Student's lecturer practice sets (set 1 done 10/10; set 2 Q1-Q3 done, Q4-Q6 in progress, Q7-Q10 left; Week 10 set of 9 left) are being used as the working practice material.
 
 ## Course content gaps (not in the repo, so notes are general knowledge only)
 - Modern Data Week 5 (data quality, cleaning, imputation), Week 7 (presenting data), Week 9 (sentiment analysis), Week 10 (PCA and autoencoders). The student confirmed these are not yet covered by the course. The repo's "Lecture 7" file is the NLP lecture, though the study guide lists NLP as Week 8; the numbering looks inconsistent.
