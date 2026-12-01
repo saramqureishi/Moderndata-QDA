@@ -1,0 +1,591 @@
+1/ 45
+[LECTURE 8 ] Multiple Regression
+CS5701 - Quantitative Data Analysis
+Dr Isabel Sassoon
+Department of Computer Science
+Brunel University London
+isabel.sassoon AT brunel.ac.uk
+18th of November 2026
+2/ 45
+Week 8 - Housekeeping
+▶ Don’t forget to check in on SEAtS
+▶ The Lecture recordings will be shared in Brightspace - look in
+the Panopto tab
+▶ We will have time for questions but you can also post them
+on Brightspace Discussion if you prefer ...
+
+3/ 45
+Week 8 - Learning Outcomes
+This week after the lecture, the lab and the independent practice
+you should be:
+▶ able to use R to build a Multiple Regression model and
+interpret the results
+▶ systematically consider what explanatory variables to include -
+model selection
+▶ able to interpret the model output and detect issues with the
+model
+▶ consider transformations, multicollinearity, data quality and
+missing values
+This week’s material is also covered in Chapter 10 of Crawley Statistics an Introduction using R.
+4/ 45
+Recap slide
+▶ So far when analysing data to understand the relationship
+between a continuous dependent variable AND
+▶ the explanatory variable is also continuous we looked at
+regression (linear and polynomial)
+▶ the explanatory variable(s) is categorical we applied
+ANOVA
+▶ the explanatory variable(s) are categorical and continuous
+too we applied ANCOVA
+▶ in this lecture we will focus on situations where there are
+multiple continuous (numeric) explanatory variables.
+5/ 45
+Linear Regression - reminder
+▶ for linear regression we assumed that there was a linear
+relationship:
+y = ax + b
+▶ and the lm() computed values for a (or β0) and b (or β1)
+that minimised the sum of squares of the error.
+6/ 45
+Multiple Regression
+▶ when there are more than one attribute (x1, x2, . . . xk ) that
+affects the dependent variable (y ) then the model is:
+Y = β0 + β1X1 + β2X2 + · · · + βk Xk + ε
+▶ where ε is the error term, E [ε] = 0 and Var (ε) = σ 2
+▶ in other words the error terms are un-correlated and have a
+mean of 0 and a variance of σ 2
+The task for multiple regression is to estimate the values of the β
+coefficients and lm() can be used once again.
+7/ 45
+Multiple Regression - an example
+Lets look at a small data set which contains one dependent
+variable Y and two explanatory variables x1 and x2:
+x1 x2 y
+1 -2.00 1.00 -20.00
+2 -1.00 2.00 -21.20
+3 0.00 -3.00 9.60
+4 1.00 -2.00 13.90
+5 2.00 0.00 19.00
+6 3.00 2.00 18.50
+▶ The research question we may want to ask is: can either x1 or x2
+help estimate Y ?
+▶ The first step is always to plot the data
+8/ 45
+Multiple Regression - an example
+−20
+−10
+0
+10
+20
+−2 −1 0 1 2 3
+x1
+y
+X1 vs Y
+−20
+−10
+0
+10
+20
+−3 −2 −1 0 1 2
+x2
+y
+X2 vs Y
+We can see that the relationship between y and each of x1 and x2
+looks different
+9/ 45
+Multiple Regression - an example
+If we apply linear regression to each of x1 and x2 separately we
+can see that:
+−20
+−10
+0
+10
+20
+−2 −1 0 1 2 3
+x1
+y
+X1 vs Y
+−20
+−10
+0
+10
+20
+−3 −2 −1 0 1 2
+x2
+y
+X2 vs Y
+10/ 45
+Multiple Regression - an example
+▶ now lets estimate the multiple regression model for both
+explanatory variables
+Estimate Std. Error t value Pr(>|t|)
+(Intercept) -1.2343 1.2973 -0.95 0.4116
+df$x1 9.0686 0.7290 12.44 0.0011
+df$x2 -3.7273 0.6502 -5.73 0.0105
+▶ this model has r 2 = 0.98 and a F-statistic p-value of 0.0019 so it is
+significant and explains almost all the variance
+▶ the equation is therefore ¯y = −1.23 + 9 × x1 − 3.7 × x2
+▶ the coefficient estimates are consistent with the separate linear
+models
+▶ dont forget to check the residual plots!
+11/ 45
+Multiple Regression - an example
+It is also good practice to inspect the residuals
+−20 −10 0 10 20
+−4 −2 0 2
+Fitted values
+Residuals
+Residuals vs Fitted
+2
+1
+5
+−1.0 −0.5 0.0 0.5 1.0
+−1.5 0.0 1.0
+Theoretical Quantiles
+Standardized residuals
+Normal Q−Q
+2
+1
+5
+−20 −10 0 10 20
+0.0 0.4 0.8 1.2
+Fitted values
+Standardized residuals Scale−Location
+21
+5
+0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7
+−1 0 1
+Leverage
+Standardized residuals
+Cook's distance 1
+0.5
+0.5
+1
+Residuals vs Leverage
+1
+2
+5
+In this case there is so little data that we wont learn much, but the
+Q-Q plot does not point to the errors not being normally
+distributed.
+12/ 45
+Multiple Regression
+Multiple Regression can be very challenging due to:
+▶ large numbers of explanatory variables
+▶ fewer data points
+▶ data quality - e.g. missing data
+These can lead to statistical issues:
+▶ multi-collinearity (when two or more variables are highly
+correlated)
+▶ non constant variance
+▶ model selection - which variables to include
+▶ interactions - to add or not to add?
+13/ 45
+Multiple Regression
+”All models are wrong, but some are useful”
+G. Box
+14/ 45
+Multiple Regression
+▶ all models are wrong
+▶ some models are better than others
+▶ the correct model is never known
+▶ the simpler the model the better it is
+The purpose of the model should also play a part as well as
+considerations on the reliability of the data.
+15/ 45
+Five types of models
+Fitting models is a process of exploration with no fixed rules. The
+aim is to find the minimal adequate model from a large set of
+potential models
+▶ the null model
+▶ the minimal adequate model
+▶ the current model
+▶ the maximal model
+▶ the saturated model
+It is important to be systematic and consistent!
+16/ 45
+Parsimony and Occam’s Razor
+▶ Models should represent reality conveniently and accurately
+▶ but there is a conflict between obtaining a model that is both
+general and accurate
+▶ parsimony or occam’s razor should guide us when choosing
+one model over another
+▶ just because we have a particular column of data does not
+mean we should include it in the model
+17/ 45
+Occam’s Razor
+”the correct explanation is the simplest”
+William of Occam
+▶ it is called Occam’s razor as he shaved his explanations
+down to the bare minimum
+▶ Einstein made a modification to this ”A model should be as
+simple as possible but no simpler”
+18/ 45
+Parsimony
+When building a model and all things being equal it is preferable to
+have:
+▶ a model with n − 1 parameters to a model with n parameters
+▶ a model with k − 1 explanatory variables to a model with k
+explanatory variables
+▶ a linear model to a curved one
+▶ a smooth model to one with a hump
+▶ a model without interactions to one with
+In practice data quality, trust and ease of obtaining each column of
+data (or variable) will also form part of the considerations.
+19/ 45
+Towards a minimal adequate model
+One approach is to fit the maximal model and then simplify by:
+▶ removing any non-significant interactions terms*
+▶ removing any non-significant quadratic or non-linear terms*
+▶ removing any non significant explanatory variables*
+▶ group together factor levels (create an ”other” level or group
+similar ones) before modelling
+*In practice these are best achieved using the step()
+function in R
+20/ 45
+Step by step model simplification
+This is one approach to take:
+1. decide on and justify the maximal model
+2. begin model simplifications
+3. if the deletion does not result in significant decrease in
+goodness of fit then - leave that term out
+4. if the deletion does result in a significant decrease in goodness
+of fit then keep the term in
+5. repeat steps 3 and 4 till the model has only significant terms
+6. this will be a minimal adequate model
+The step() function in R will do steps 2 to 6. You just need
+to decide on a maximal model
+Note that if this minimal adequate model has no significant parameters then the NULL model is the minimal
+adequate model
+21/ 45
+Order of deletion
+▶ the order in which you delete each term matters
+▶ this is especially true when attributes or columns of data are
+correlated
+▶ it is always good practice to document the process, this
+includes
+▶ assessing correlations up front
+▶ presenting the minimal adequate model
+▶ documenting the non-significant terms excluded and the
+goodness of fit changes that caused
+▶ using the step() function in R covers all this process.
+22/ 45
+Other approaches to model selection
+▶ forward selection start with no variables and add them one
+by one based on the largest t-values or significance
+▶ backward selection start with a maximal model then remove
+terms one by one based on least significant coefficient
+▶ stepwise selection this is a combination of forward and
+backward procedures where at each step variables in (or out)
+are re-examined for re-entry (or exclusion) - in R this is done
+using step()
+▶ Variance Inflation Factor (VIF) which measures the
+correlation and strength of correlation between the predictor
+variables in a regression model.
+23/ 45
+Multiple regression in R
+In the lab this afternoon we will walk through an example of the
+step by step model simplification
+There are a collection of R functions to help:
+▶ lm is still the function to use
+▶ update can avoid re-typing the full model formula every time
+a small change is made
+▶ step
+24/ 45
+Deviance
+▶ The deviance is a more general name for the measure of
+model fit, formally deviance = −2 × log likelihood
+▶ linear Deviance= Σ(y − ¯y )2
+▶ The lower the deviance the more the model explains the
+variability in the dependent variable - but we also dont want
+to end up with an overly complex model
+25/ 45
+AIC - another measure of model fit
+▶ Given that we expect the unexplained variation will decrease
+as more parameters are added to the model
+▶ A saturated model will have perfect fit, but wont have
+explanatory power
+▶ We need a scale that penalises each parameter that is added,
+and that a parameter is only allowed to stay in the model if it
+more than pays for itself
+▶ We can use Akaike’s Information Criteria (AIC) to
+measure this trade off, this is computed as
+AIC = deviance + 2p
+where p is the number of parameters
+If you use step() in R you will see this value.
+26/ 45
+Data Quality
+Before any modelling takes place it is essential to explore the data
+(numerically and graphically). This process should expose any of
+the following:
+▶ invalid data
+▶ implausible data
+▶ missing data
+▶ duplicated data (*)
+when a column of data, or some values in the data are either
+invalid, implausible or missing, it is important to document the
+reasons why.
+(*) duplicated rows or columns? - the distinction is important
+27/ 45
+Data Quality - possible actions
+If there are invalid, implausible or missing data then there are
+options
+▶ Ignore
+▶ Replace with NA
+▶ Delete
+▶ Correct it
+▶ Impute it
+Whatever action is taken this needs to be justified and explained
+Also there is no need to delete the original data columns for
+example in cases of duplicated columns.
+28/ 45
+Data Quality - considerations
+▶ R can generally deal well with NAs. but sometimes NAs are
+”hidden” in codes (e.g. 99)
+▶ Where possible ask the data owner when values are missing,
+implausible or invalid
+▶ Don’t delete values that are ”going against your theory”
+▶ Consider ”spelling mistakes” or merging categories
+▶ Correct or impute values ONLY if it makes sense to do so or
+the data owner confirms this is ok. e.g. clinical data
+▶ Sometimes the missingness pattern is an attribute in its own
+right
+29/ 45
+An example - air pollution
+This data is from an air pollution study.
+We need a model that will help us answer the question: How is
+ozone concentration related to wind speed, air temperature and
+the intensity of solar radiation?
+rad temp wind ozone
+1 190 67 7.40 41
+2 118 72 8.00 36
+3 149 74 12.60 12
+4 313 62 11.50 18
+5 299 65 8.60 23
+6 99 59 13.80 19
+The first part of the lab will focus on this example
+30/ 45
+Transformations
+By exploring the data or the outputs of a model there may be a
+need to transform the dependent variable, or some of the
+explanatory variables.
+▶ transform the dependent variable
+▶ transform one or more of the explanatory variables
+▶ include higher order terms in the model - e.g. x 2 1
+▶ group some values in categorical explanatory variables
+31/ 45
+An example - air pollution - model 6 - model diagnostics
+0 20 40 60 80 100 120
+−50 0 50
+Fitted values
+Residuals
+Residuals vs Fitted
+77
+2353
+−2 −1 0 1 2
+−2 0 2 4
+Theoretical Quantiles
+Standardized residuals
+Normal Q−Q
+77
+23
+85
+0 20 40 60 80 100 120
+0.0 1.0 2.0
+Fitted values
+Standardized residuals Scale−Location
+77
+23 85
+0.00 0.05 0.10 0.15 0.20 0.25 0.30
+−2 0 2 4
+Leverage
+Standardized residuals
+Cook's distance
+1
+0.5
+0.5
+1
+Residuals vs Leverage
+77
+85
+34
+Is the model fit any good?
+32/ 45
+An example - air pollution - model 6 - model diagnostics
+▶ variance seems to increase
+with the mean of the fitted
+values (heteroscedasticy)
+▶ the normal (qqplot) has a
+distinct curve
+▶ maybe we can consider
+transforming the dependent
+variable using a log?
+0 20 40 60 80 100 120
+−50 0 50
+Fitted values
+Residuals
+Residuals vs Fitted
+77
+2353
+−2 −1 0 1 2
+−2 0 2 4
+Theoretical Quantiles
+Standardized residuals
+Normal Q−Q
+77
+23
+85
+0 20 40 60 80 100 120
+0.0 1.0 2.0
+Fitted values
+Standardized residuals Scale−Location
+77
+23 85
+0.00 0.05 0.10 0.15 0.20 0.25 0.30
+−2 0 2 4
+Leverage
+Standardized residuals
+Cook's distance
+1
+0.5
+0.5
+1
+Residuals vs Leverage
+77
+85
+34
+33/ 45
+Transforming to fix the variance
+▶ One way to try to improve this is to use the log (y )
+(transforming the dependent variable).
+▶ This can be tried as long as there are no zeros in the
+dependent variable.
+▶ Once that transformation is applies, the whole process should
+be re-started i.e. from the maximal model
+34/ 45
+Transforming the explanatory variables
+There are many reasons to want to transform a variable, here are
+some:
+▶ convenience - the scale may not be helpful or easy to interpret
+(e.g. Fahrenheit to Celsius or standardising)
+▶ reducing skewness - log or roots can help
+▶ heteroscedasticity
+▶ having detected or suspecting an non linear relationship
+(through graphical exploration, GAMs or domain knowledge) -
+polynomial models can help
+35/ 45
+BoxCox & Tukey’s Ladder - OPTIONAL
+▶ in 1964 George Box and Sir David Cox (Box, 1964) proposed
+an approach to normalise the dependent variable
+▶ it is possible to run this in R using boxcox, this will compute
+the optimal power transformation for the dependent variable
+▶ Tukey’s Ladder (Tukey, 1977) is also an approach that
+articulates an orderly way of re-expressing variables using a
+power transformation
+36/ 45
+Multi-collinearity
+▶ This occurs when two explanatory variables are highly
+correlated
+▶ Correlation, scatter and pair plots can help detect this before
+building a model
+▶ If two or more highly correlated explanatory variables are used
+in the model it is difficult to interpret the role each has in the
+model
+▶ In such cases chose one of these explanatory variables, or
+model them separately and chose either the best or the one
+that makes explaining your model easier
+37/ 45
+VIF Variance Inflation Factor
+VIF can also help in detecting multi collinearity
+▶ VIF starts at 1 and has no upper limit
+▶ A value of 1 means no correlation between the variable and
+any of the other explanatory variables in the model
+▶ A value between 1 and 5 indicates moderate correlation but
+does not generally require any action
+▶ A value greater than 5 indicates potentially high correlation
+between a given explanatory variable and other explanatory
+variables in the model
+▶ To obtain the VIF values use vif(model.lm) in R
+38/ 45
+VIF vs Correlation vs step
+▶ VIF is computed at the model level and only looks at the
+possible multi-collinearty between the explanatory variables
+▶ Even if there is a high value there are many possible ways of
+dealing with it
+▶ Ideally correlations are checked even before any model is run,
+so high correlations should already be known
+▶ Context is everything... (for example weight, height and BMI)
+▶ Watch out for leaks, especially between dependent and
+independent variables
+▶ step() is an alternative to using VIF which is systematic
+(once you decide on explanatory variables)
+39/ 45
+What would you do?
+We have been given a data set from a clinical trial for a new Blood
+Pressure Medication. We have the following variables:
+blood-pressure-reduction, gender, centre and age. When
+we explore the data we find the following:
+▶ There are negative values in blood-pressure-reduction
+▶ The age range is 12 to 99
+▶ There are a large proportion of rows with age=99
+▶ There should be 3 centres in this data, but when we run a
+table we see: UCLH, KCH, NWPH, nwp
+▶ We run a linear regression using age as the explanatory
+variable, we find that the variance of the residuals is much
+larger at lower values
+40/ 45
+Over to you!
+41/ 45
+What would you do?
+We have been given a data set from a clinical trial for a new Blood
+Pressure Medication. We have the following variables:
+blood-pressure-reduction, gender, centre and age. When
+we explore the data we find the following:
+▶ There are negative values in blood-pressure-reduction -
+Nothing as it is possible that the new medication has the
+opposite effect
+▶ The age range is 12 to 99 - If we cannot ask the data owner,
+with this information alone one could exclude under 18s?
+▶ There are a large proportion of rows with age=99 - Sometimes
+these are system defaults - ask the data owner
+42/ 45
+What would you do?
+We have been given a data set from a clinical trial for a new Blood
+Pressure Medication. We have the following variables:
+blood-pressure-reduction, gender, centre and age. When
+we explore the data we find the following:
+▶ There should be 3 centres in this data, but when we run a
+table we see: UCLH, KCH, NWPH, nwp - correct nwp
+(standardise it)
+▶ We run a linear regression using age as the explanatory
+variable, we find that the variance of the residuals is much
+larger at lower values - if there are negative values in y then
+the log (y ) transformation wont be suitable
+43/ 45
+Summary - from maximal to minimal adequate
+▶ consider what to include in your maximal model and why
+▶ start from the maximal model and eliminate each exploratory
+variable or interaction step by step (*)
+▶ consider the order, when attributes are correlated (*)
+▶ check the residuals and model diagnostics for the resulting
+minimal adequate model
+▶ document your process then propose one model justify,
+interpret and if relevant critique it.
+Avoid doing this manually the step() function will do this
+systematically for you.
+44/ 45
+Recap - This week
+▶ Multiple Regression
+▶ Approaches to model selection
+▶ Data quality and missing data
+▶ Transformations
+▶ Multi - Collinearity
+Most of the material is covered in Chapter 10 of Crawley’s book.
+45/ 45
+Next week....
+So far we have always had a dependent variable that was numerical
+▶ So far we have always had a dependent variable that was
+numerical
+▶ We considered numerical and categorical explanatory variables
+▶ What happens if our dependent variable is binary?
+But first let’s practice multiple regression in R!

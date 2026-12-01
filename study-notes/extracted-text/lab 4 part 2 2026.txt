@@ -1,0 +1,51 @@
+CS5701(Quantitative Data Analysis)
+Lab 4: Part 2
+The aim of this part of the lab exercise is to give you practical experience in Table analysis, hypothesis
+testing and confidence intervals using R Studio.
+1 Survey data
+In this exercise you will use the survey data set, which is part of the MASS package that comes
+with R. It contains the responses of 237 students at the University of Adelaide to a statistics class
+questionnaire. The data includes the following variables:
+• Sex - the sex of the student (Female, Male)
+• Wr.Hnd - span (distance from tip of thumb to tip of little finger of spread hand) of writing
+hand, in cm
+• NW.Hnd - span of non-writing hand, in cm
+• W.Hnd - writing hand of student (Left, Right)
+• Fold - “Fold your arms! Which is on top” (R on L, L on R, Neither)
+• Pulse - pulse rate of student (beats per minute)
+• Clap - “Clap your hands! Which hand is on top?” (Right, Left, Neither)
+• Exer - how often the student exercises (Freq, Some, None)
+• Smoke - how much the student smokes (Heavy, Regul, Occas, Never)
+• Height - height of the student in cm
+• M.I - whether the student gave their height in Metric (cm) or Imperial (inches) units
+• Age - age of the student in years
+You can find out more about the data using help(survey).
+1 QDA-lab4-part2
+Task. Start a new Markdown document and load the data using:
+1 l i b r a r y (MASS)
+2 d a t a ( s u r v e y )
+Then work through the following steps, writing up your answers and interpretation in your Markdown
+document.
+1. Explore the data. Use graphs and numerical summaries to explore the data. Confirm which
+variables are categorical and which are numerical/continuous and that R has read them in
+appropriately. Are there any missing values? How many, and in which variables?
+2. Table analysis. Use table analysis on the categorical variables to answer the following research
+questions. For each one, write out H0 and H1, look at the table of counts before running a
+test, and explain which test (Chi-squared or Fisher’s exact) is appropriate and why. Report
+your conclusion.
+(a) Is the way a student folds their arms (Fold) independent of their sex (Sex)?
+(b) Is there a relationship between how often a student exercises (Exer) and their sex (Sex)?
+(c) Is there a relationship between how often a student exercises (Exer) and how much they
+smoke (Smoke)?
+3. Hypothesis test. Test the following hypothesis: the mean height of male students is different
+from the mean height of female students. Write out H0 and H1, explain which approach you
+would take, and report your conclusion. (Hint: check for missing values in Height before you
+start. What happens to those rows when you run the test?)
+4. Confidence interval. Compute a 95% confidence interval for the proportion of students who
+are left-handed (W.Hnd). What happens to the interval if you change the confidence level to
+99%?
+2 Reflection questions on weeks 1,2 and 3
+There is still time to answer these questions that cover the material in weeks 1,2, and 3 - these are
+in Week 3 content on Brightspace. You can answer these multiple times and should help you reflect
+on the concepts covered in the first three weeks.
+2 QDA-lab4-part2

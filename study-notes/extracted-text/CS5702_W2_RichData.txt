@@ -1,0 +1,249 @@
+Lecture 2:
+The Richness of Data
+Why modern data changes what we can know 
+and do 
+Prof. Martin Shepperd
+CS5702 > Lecture 2: Rich Data 1
+Lecture Poll
+Please use your mobile or computer to go to: 
+pollev.com/mshepperd 
+We will need it in a few minutes. Thanks! 
+CS5702 > Lecture 2: Rich Data 2
+Lecture protocol
+1. I will start at 1005 prompt; please be ready 
+2. Be aware, lectures will be recorded 
+3. Feel free to ask questions as we go along or ...
+4. ... ask during in a question gap (2-3 per lecture)
+5. Be considerate of others (fellow students and me) 
+and don't chat. 
+6. Thanks!
+CS5702 > Lecture 2: Rich Data 3
+Agenda
+1. The richness of Modern Data 
+2. Data sources 
+3. Complex data structures in R
+4. Reading and writing files in R 
+5. Databases and R 
+6. Very large data sets 
+7. Week 2 goals
+CS5702 > Lecture 2: Rich Data 4
+1. Why modern data is transformative
+Why is modern data so transformative? 
+— It’s more than size, it’s variety, speed and 
+connections. 
+— Data shapes decisions and drives discovery. 
+— Rich data means multiple dimensions, multiple 
+insights. 
+CS5702 > Lecture 2: Rich Data 5
+Volume 
+!
+ – staggering amounts of data (petabytes, 
+zettabytes) 
+- e.g., social media creates terabytes of content daily 
+Variety 
+!
+ – many forms and formats 
+- e.g., a site may collect transactions, reviews, images and logs 
+Velocity 
+⚡
+ – data moves fast and in real time 
+- e.g., financial markets in milliseconds, IoT streaming non-stop 
+Veracity 
+✅
+ – quality and trustworthiness 
+- e.g., social media is noisy but still useful once cleaned 
+CS5702 > Lecture 2: Rich Data 6
+2. Data sources
+Where does data 
+come from?
+CS5702 > Lecture 2: Rich Data 7
+—Structured vs Unstructured 
+Databases vs Social Media Posts 
+—Temporal vsSpatial 
+Stock data, Log files vs GIS data, Floor plans 
+—Human vs Machine 
+Surveys vs Sensor readings 
+—Static vs Streaming 
+Historical datasets vs Live feeds 
+—Public vs Private 
+Gov data vs Business data 
+—Domain-specific 
+Images/Videos (medical scans, CCTV) 
+Text (papers, blogs, reviews) 
+Biological/Medical (DNA, patient records) 
+CS5702 > Lecture 2: Rich Data 8
+We’re living in a golden age of text data
+From tweets to research papers, text is everywhere and 
+we now have the tools to analyse it. 1
+1 A worked example in R or for a very detailed book "Text Mining with R: A Tidy Approach" by David Robinson and Julia Silge 
+(2017) or be patient and wait until Lectures 7 and 8! 
+CS5702 > Lecture 2: Rich Data 9
+3. Complex data structures in R
+3.1 Data types recap 
+3.2 Data frames recap 
+CS5702 > Lecture 2: Rich Data 10
+3.1 Data types (of variables)
+—A variable is a named container for data; it can be set, 
+modified, referenced or deleted. 
+— R determines the data type from what you assign/coerce. 
+> n <- 10L      # The L (for Long) makes an integer type
+> is.numeric(n)
+[1] TRUE
+> is.integer(n)
+[1] TRUE
+> n <- 10.1     # Coerce from integer to numeric
+> is.integer(n)
+ [1] FALSE
+CS5702 > Lecture 2: Rich Data 11
+Data types matter
+> # Make a logical vector x
+> # T is short for TRUE, F for FALSE
+> x <- c(T, T, T, F, F)
+> min(x)
+Wisdom of crowds: What do you think happens?
+— Sometimes we can get unexpected results! 
+— R can surprise you so be careful with your data types. 
+CS5702 > Lecture 2: Rich Data 12
+Scale3, Data Type and R
+Scale Example R Data Type
+Nominal Country, Sex Factor (restricted), Character 
+(unrestricted)
+Binary Yes/No, T/F Logical (special case of nominal)
+Ordinal Likert scale Numeric (treated as ordered), Factor 
+(with levels)
+Interval Temperature (°C) Numeric
+Ratio Length, Weight Numeric
+Absolute Counts Integer (with L suffix)
+3 Stevens, S. S. (1946). On the theory of scales of measurement. Science, 103, 677-680. 
+CS5702 > Lecture 2: Rich Data 13
+Repeating groups4
+— vectors are repeating groups of the same type 
+— lists can mix types 
+— more generally ...
+4 See the Modern Data book Chapter 2.4. 
+CS5702 > Lecture 2: Rich Data 14
+3.2 Data frames
+— The data frame is one of the most useful data structures 
+in R 
+— Analogous to a spreadsheet but you can't directly edit
+— Think of a data frame as a collection of aligned vectors 
+(columns) 
+— Easy to View() and manipulate 
+— Efficient as each column is a vector so simple code and 
+fast processing 
+CS5702 > Lecture 2: Rich Data 15
+CS5702 > Lecture 2: Rich Data 16
+Data frames and data type
+— Very easy to import files into data frames
+— Think about the variables (columns) e.g., use 
+head() or str() to examine them 
+— Be careful about numeric values/levels for factors 
+(e.g., Gender) (Why?) 
+CS5702 > Lecture 2: Rich Data 17
+4. Reading and writing files in R
+— Very often, the data we need to analyse is stored in 
+external files. 
+— Frequently as comma-separated variable (CSV) files 
+— Many built in functions to help e.g., read.csv()
+— Great deal of flexibility 
+CS5702 > Lecture 2: Rich Data 18
+R code to import - read.csv()
+# R code to read a remote file (on GitHub) 
+# into a data frame pubsDataFrame
+# Because the path url is quite long I've 
+# copied it to a character string fname
+# to improve readability
+fname <- "https://raw.githubusercontent.com/
+mjshepperd/CS5702-Data/master/pubs.csv"
+pubsDataFrame <- read.csv(fname, 
+                          header = TRUE, 
+                          stringsAsFactors = FALSE,
+                          encoding = "UTF-8")
+head(pubsDataFrame)
+CS5702 > Lecture 2: Rich Data 19
+The result
+CS5702 > Lecture 2: Rich Data 20
+Text encoding standards
+— UTF-8 is a widely used standard that supports all 
+characters, including special symbols and non-English 
+characters.
+— It ensures compatibility across different platforms 
+and systems.
+—So use fileEncoding = "UTF-8" when 
+importing/exporting CSV files in R to avoid encoding 
+problems.
+CS5702 > Lecture 2: Rich Data 21
+A useful file reading tip
+# The user is prompted 
+# to locate the file  
+myDF <- read.csv(file.choose())
+CS5702 > Lecture 2: Rich Data 22
+Writing files
+Writing files
+— Exporting is as important as importing 
+—Use write.csv() to save a data frame 
+— By default, existing files are overwritten 
+write.csv(myDF, "mydata.csv", 
+                row.names = FALSE),
+                append = TRUE)  # override default
+CS5702 > Lecture 2: Rich Data 23
+5. Databases and R
+— Data is often stored in databases (e.g., SQLite, MySQL, 
+Oracle) 
+—A database = collections of tables (not just one CSV) 
+— Goal: organise/join tables into a single rectangular data 
+frame 
+— Useful for very large data → query only what you need 
+— R connects easily (e.g., DBI, RSQLite) and lets you 
+embed SQL in code 
+CS5702 > Lecture 2: Rich Data 24
+CS5702 > Lecture 2: Rich Data 25
+6. Very large data sets
+— Rise of “Big Data” over the last decade 
+— From terabytes → petabytes → exabytes → now 
+zettabytes 
+— Global data sphere projected to hit ~180 ZB by 2025 
+— Growth driven by IoT, AI, cloud, streaming 
+— Challenges: not just volume but also complexity 
+CS5702 > Lecture 2: Rich Data 26
+R and Large Data Set Restrictions
+1. R holds data in memory (RAM) → typically 8–32 GB 
+on a laptop 
+2. Rule of thumb: need ~2× RAM compared to raw 
+data size (manipulations create copies) 
+3. Import is slow for very large files (reading takes 
+longer than analysis) 
+4. R has a 2 billion element limit for vectors (≈ 
+2×10^9) 
+CS5702 > Lecture 2: Rich Data 27
+Big data solutions
+1. Use specialised packages (often implemented in C++) 
+— e.g., {bigmemory}, {ff}, {data.table} for out-of-
+memory access 
+2. Scale up with parallelisation/distribution 
+— e.g., cloud compute or Hadoop via {RHadoop} 
+3.But in Modern Data we will focus on “small data” 
+(in-memory) where R excels 
+CS5702 > Lecture 2: Rich Data 28
+7. Week 2 goals
+By the end of this week you should:
+[ ] have an appreciation of the richness of data e.g. list 
+different characteristics and types 
+[ ] be familiar with some of the major sources of free and 
+publicly available data 
+[ ] use R to create and manipulate vector and data frame 
+variables
+[ ] use R to import and export csv files 
+[ ] complete the Week 2 worksheet and quiz 
+CS5702 > Lecture 2: Rich Data 29
+Further Reading
+1. For more details on R basics, file handling and 
+databases see the Modern Data, chapter two 
+2. Alternatively see chapters 1, 2 and 4 from Kabacoff 
+(2015) R in Action: Data Analysis and Graphics with R
+3. Grolemund and Hadley (2018) R for Data Science, 
+Chapter 13 for more details of working with relational 
+databases such as MySQL and sqlite in R
+CS5702 > Lecture 2: Rich Data 30
+Questions
+CS5702 > Lecture 2: Rich Data 31

@@ -1,0 +1,151 @@
+CS5802 Jan 2026 Exam Overview
+Martin Shepperd 
+Isabel Sassoon 
+STARTING AT 14:30 PROMPT!
+CS5802 > Exam Overview Jan 2026 1
+Agenda
+1. tl;dr 
+2. Logistics 
+3. xam rubric and content 
+4. Rules
+5. Wiseflow 
+6. What if it goes hideously wrong? 
+7. Some tips 
+CS5802 > Exam Overview Jan 2026 2
+1. tl;dr
+1. There's a 2 hr exam in Jan 2026 that covers both 
+QDA and Modern Data 
+2. It's on campus, online and closed book 
+3. It changed subsequent to 2023-24
+4. Bring a charged laptop
+CS5802 > Exam Overview Jan 2026 3
+2. Logistics
+— It will be during the three week exam period Weeks 15-17 
+(5-23, Jan 2026) 
+— we have to wait on central timetabling 
+— It is 2 hours, closed book 
+— Worth 15 credits, you must pass 
+—On campus 
+— Students with additional needs should contact the Student 
+Hub to ensure all necessary exam adjustments are in place 
+CS5802 > Exam Overview Jan 2026 4
+What is the late 
+policy?
+"Candidates arriving 
+after the published start 
+time will not get back 
+any time lost”
+CS5802 > Exam Overview Jan 2026 5
+Laptop and software
+— bring your own device (BYOD) = laptop fully 
+charged
+— strongly recommend Google Chrome 
+— you need a current WiseFlow locked down browser 
+— See the installation instructions
+— You must be able to log on to WiseFlow (you will be 
+sent a link via email) in advance 
+CS5802 > Exam Overview Jan 2026 6
+3. Exam rubric and 
+content
+CS5802 > Exam Overview Jan 2026 7
+The exam structure
+— Two sections
+— Section A: ~15 multiple choice questions (MCQs)
+— for breadth of coverage 
+— Section B: a data analysis related question (open 
+answers)
+— you can allocate your time as you wish 
+— Answer all questions 
+— Look at the marks allocated (especially for Section B)
+CS5802 > Exam Overview Jan 2026 8
+Section A: MCQs
+1. Attempt all questions
+2. Typically 4 or 5 choices or link items from 2 lists
+3. The scores are indicated
+4. You must pass Section A
+5. If you do you get a guaranteed minimum of C- overall
+6. Questions and your answers are delivered via WiseFlow
+7. You can go back and forwards as you wish, also between sections 
+8. Section A saves as you go along
+CS5802 > Exam Overview Jan 2026 9
+Section B: Data analysis question
+1. Your answer will be graded between F and A*
+2. Section B is free format but structured
+3. You will be provided with some background information 
+and some data analysis outputs
+4. You need to examine this material and provide 
+anaswers 
+5. You will NOT be expected to code or undertake new 
+statistical analyses 
+CS5802 > Exam Overview Jan 2026 10
+Exam questions
+— It is not our intention to trick you! 
+— We will provide more direction about topics shortly 
+— Questions are about reasoning, understanding, 
+comparing, planning and problem solving 
+CS5802 > Exam Overview Jan 2026 11
+Exam support
+—Brightspace 
+— Week 10 revision lectures + at least one extra online session 
+(via Teams) TBA
+— Guidance on topics to be examined
+— I will provide a specimen exam (and one paper from last 
+year) 
+— But we do not believe specimen answers are helpful because 
+they encourage 'parotting' not understanding (sorry)! 
+CS5802 > Exam Overview Jan 2026 12
+4. Exam rules
+— You are not permitted to communicate with others during the 
+exam 
+— so no phone or tablet 
+— Due to the availability of smart watches all watches must be 
+removed
+— You can bring a bottle of water 
+— No notes or books 
+— Where there are concerns regarding the authorship of an exam 
+we can conduct a viva voce 
+CS5802 > Exam Overview Jan 2026 13
+5. Wiseflow
+— We use the WiseFlow system to administer all our 
+exams. 
+— For closed exams (most of them) you need to install 
+the latest locked down browser.
+— See instructions on how to install it here 
+CS5802 > Exam Overview Jan 2026 14
+6. What if it goes 
+hideously wrong?
+— Explain in your answer what you're 
+attempting to do (you can still get 
+credit) 
+— Work will not be accepted via email 
+—Students experiencing technical 
+difficulties must 
+— ask the invigilators/technical support 
+(us) 
+— contact WISEflow support via the in 
+exam chat 
+— As a final resort there is Exceptional 
+Circumstances 
+CS5802 > Exam Overview Jan 2026 15
+7. Some tips
+1. Check your set up a few days in advance 
+2. Prepare to log on 10 minutes before the start time 
+3. QDA and Modern Data substantially overlap so don't try to map 
+a question to one particular module 
+4. Read the questions carefully and more than once, also check 
+the marks for each sub-question in Section B 
+5. In Section B explain the reasons for your answers 
+6. If you become short of time sketch out the gist of your answer 
+(Section B) 
+CS5802 > Exam Overview Jan 2026 16
+Extra tip for winter exams
+Bring a jumper!! (You may not be allowed to wear a coat.)
+ 
+CS5802 > Exam Overview Jan 2026 17
+Exam resources
+1. Week 10 revision lectures (Modern Data and QDA) 
+2. Brightspace especially CS5802 
+3. Discussion forums and FAQs on CS5802 
+4.BUL Candidate Guide for ‘On Campus’ Digital 
+Examinations
+CS5802 > Exam Overview Jan 2026 18

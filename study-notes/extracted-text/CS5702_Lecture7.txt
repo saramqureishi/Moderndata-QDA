@@ -1,0 +1,913 @@
+LECTURER
+Dr Ferdoos Hossein Nezhad
+Ferdoos.HosseinNezhad@brunel.ac.uk
+Department of Computer Science
+CS5702 MODERN DATA · LECTURE 7
+Natural Language 
+Processing
+and text processing with R
+NLP basics The NLP pipeline Text mining with R
+YOUR TURN
+Which of these did you use this week?
+Hands up for each one.
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Warm-up · 2
+Email autocomplete
+Gmail finishes your sentence
+Spam filter
+‘You won a prize!’ goes to spam
+Translation
+Google Translate
+Voice assistant
+Siri, Alexa, Gemini
+Website chatbot
+‘Hi! How can I help you?’
+AI assistant
+ChatGPT and similar tools
+TODAY
+Today’s Roadmap
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Roadmap · 3
+PA RT 1
+What is NLP?
+Definition
+Everyday uses
+NLP tasks
+The NLP pipeline
+PA RT 2
+The NLP Toolkit
+Tokens, corpus, n-grams
+Tokenization
+NER, stop words, regex
+Stemming and lemmas
+PA RT 3
+A Real NLP Pipeline
+Supervised learning recap
+IT ticket priorities
+NLP inside LLMs
+PA RT 4
+Text Mining with R
+The tidytext package
+Tidy text format
+Joins
+Jane Austen example
+Next week: sentiment analysis. It builds on every step you see today.
+PART 1
+What is NLP?
+Definition Everyday uses NLP tasks The pipeline
+4
+01 · WHAT IS NLP
+What is NLP?
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 1 · What is NLP? · 5
+DE FIN IT ION
+Natural Language Processing: a branch of 
+computer science and AI about how computers 
+and humans interact through natural language.
+IN  PR AC TIC E
+A suite of techniques to structure text data, understand it and 
+generate human language.
+Jurafsky and Martin (2019)
+Humans
+speak and write
+Computers
+need structure and 
+numbers
+NL P HE LP S 
+CO MP UT ER S
+Understand
+Interpret
+Generate
+Text is unstructured. NLP turns it into something 
+a computer can use.
+01 · WHAT IS NLP
+Where Do You Use NLP?
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 1 · What is NLP? · 6
+Email
+• Autocomplete as 
+you type
+• Search suggestions
+• Spam filter
+Chatbots
+• Customer service 
+on websites
+• Hand over to a 
+human when stuck
+Voice 
+assistants
+• Siri · Alexa
+• Gemini (Google)
+Search and 
+translation
+• Google Search 
+uses BERT
+• Google Translate
+AI assistants
+• ChatGPT (OpenAI)
+• Claude (Anthropic)
+• Powered by large 
+language models 
+(LLMs)
+Business too: customer reviews, customer behaviour analysis (e.g. Amazon), news that predicts market events
+01 · WHAT IS NLP
+NLP Tasks
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 1 · What is NLP? · 7
+UN DE RS TA ND
+What does it mean?
+Sentiment analysis
+Is this review positive or negative?
+Semantic equivalence
+Same meaning, different words?
+Entailment
+‘A man plays guitar’, so ‘a man plays music’?
+Coreference resolution
+‘Anna said she was late’: she = Anna
+FI ND
+What is in it?
+Information extraction
+Names, dates, places from documents
+Named entity recognition
+Tag ‘London’ as a location
+Question answering
+‘When did Brunel become a university?’ → 
+1966
+CO NV ER T AN D CR EA TE
+Make something new
+Translation
+English → French
+Text summarization
+A long report → three key lines
+Speech to text
+A voice note → text
+Text to speech
+A screen reader reads a page aloud
+OCR
+A scanned letter → editable text
+YOUR TURN
+Which NLP task is this?
+Match each problem to a task from the last slide.
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 1 · What is NLP? · 8
+PR OBL EM  A
+Is this hotel review happy or angry?
+?
+PR OBL EM  B
+Pull every name, date and place out of 500 contracts
+?
+PR OBL EM  C
+Turn a photo of a handwritten note into text
+?
+PR OBL EM  D
+‘The phone has a great camera. It is also cheap.’ What is ‘it’?
+?
+ANSWER NAME THE TASK · PAIRS · 2 MIN
+Which NLP task is this?
+Match each problem to a task from the last slide.
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 1 · What is NLP? · 9
+PR OBL EM  A
+Is this hotel review happy or angry?
+Sentiment analysis Positive or negative opinion
+PR OBL EM  B
+Pull every name, date and place out of 500 contracts
+Information extraction NER finds the names, dates and places
+PR OBL EM  C
+Turn a photo of a handwritten note into text
+OCR Optical character recognition
+PR OBL EM  D
+‘The phone has a great camera. It is also cheap.’ What is ‘it’?
+Coreference resolution ‘It’ = the phone
+01 · WHAT IS NLP
+The NLP Pipeline
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 1 · What is NLP? · 10
+IN PUT
+Social media
+Surveys
+Web pages
+Speech transcripts
+Unstructured 
+text
+TH E M AI N E FFO RT:  T URN  TE XT IN TO NUM BER S
+1 Pre-processing
+Spelling correction
+Punctuation removal
+Stop-word removal
+Lower case
+Stemming
+Lemmatization
+2 Tokenization
+Character
+Word
+N-gram
+Sentence
+3 Vectorization
+One-hot encoding
+TF and TF-IDF
+Embeddings: 
+Word2Vec, GloVe, 
+FastText
+OU TP UT
+Structured data
+Text turned into numbers: 
+vectors and tables
+0.29   0.39   0.45
+0.44   0.69   0.12
+0.05   0.31   0.88
+Modelling
+ML models learn from the 
+numbers
+AP PL IC AT IO NS
+Sentiment analysis Chatbots Translation Classification Summarization
+Today: steps 1 and 2
+Next week: step 3
+PART 2
+The NLP Toolkit
+Tokens N-grams Tokenization NER Stop words Regex Stemming
+11
+02 · NLP TOOLKIT
+Corpus, Document, Token
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 2 · NLP Toolkit · 12
+CO RPU S
+A collection of texts used to train and test NLP models. e.g. Wikipedia
+DO CU ME NT  ·  T WE ET one sentence
+“Just had the best coffee ever!”
+DO CU ME NT  ·  P RO DU CT  R EV IE W short text
+“This smartphone has a fantastic camera and a long-lasting 
+battery.”
+DO CU ME NT  ·  N EW S AR TI CL E long text
+“The Impact of Climate Change on Global Weather Patterns”
+TO KEN
+A meaningful unit of text, usually a word, that we analyse.
+“I am a student in data science and analytics at Brunel 
+University of London.”
+I am a student in data science and
+analytics at Brunel University of London
+14 tokens corpus → document → sentence → token
+02 · NLP TOOLKIT
+Tokenization: Splitting Text into Tokens
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 2 · NLP Toolkit · 13
+SE NTE NC E T OKE NIZ AT ION
+Split text into sentences
+Hello students. Welcome to the modern data, lecture 7. We will 
+discuss natural language processing and text processing with R.
+1 Hello students.
+2 Welcome to the modern data, lecture 7.
+3 We will discuss natural language processing and text processing with R.
+WO RD TO KEN IZA TIO N
+Split text into words
+We will discuss natural language processing and sentiment analysis 
+using R.
+We will discuss natural language processing and
+sentiment analysis using R
+11 word tokens
+OT HER  T YPE S
+Subword Character Custom N-gram (next)
+02 · NLP TOOLKIT
+N-grams: A Sliding Window over Words
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 2 · NLP Toolkit · 14
+N-gram: a sequence of N neighbouring words (or tokens) in a text
+I love natural language processing
+N = 1 · UN IG RA MS
+I love natural language processing 5
+N = 2 · BI GR AM S
+I love love natural natural language language processing 4
+N = 3 · TR IG RA MS
+I love natural love natural language natural language processing 3
+HO W M AN Y N -GR AMS ?
+X − (N − 1)
+X = number of words in the sentence
+N = size of the n-gram
+5 – (2 – 1) = 4 bigrams
+FO R TH E CU RI OU S
+Bigram language model:  P(sentence) = P(w1) · P(w2|w1) · P(w3|w2) · …
+YOUR TURN
+How many bigrams and trigrams?
+“We will discuss natural language processing”
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 2 · NLP Toolkit · 15
+BI GRA MS  · N =  2
+?
+TR IGR AM S ·  N = 3
+?
+ANSWER
+How many bigrams and trigrams?
+“We will discuss natural language processing”
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 2 · NLP Toolkit · 16
+BI GRA MS  · N =  2
+6 − (2 − 1) = 5
+we will
+will discuss
+discuss natural
+natural language
+language processing
+TR IGR AM S ·  N = 3
+6 − (3 − 1) = 4
+we will discuss
+will discuss natural
+discuss natural language
+natural language processing
+02 · NLP TOOLKIT
+Named Entity Recognition (NER)
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 2 · NLP Toolkit · 17
+NER finds named entities in text and puts them into categories. It is part of information extraction.
+This university is in the
+LOCATION
+Uxbridge area of
+LOCATION
+London,
+LOCATION
+England.
+It became a university in
+DATE
+1966.
+CO MM ON  C AT EG OR IE S
+Person
+ Organisation
+ Location
+Date and time
+ Quantity
+ Medical code
+TH IN K
+Who is ‘It’? Linking ‘It’ to ‘this university’ 
+is coreference resolution.
+02 · NLP TOOLKIT
+Stop Words
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 2 · NLP Toolkit · 18
+Common filler words. Removing them lets us focus on the words that carry the meaning.
+A SH OR T LI ST : is  ·  o f · th e · on  ·  a nd
+This is lecture 7 of the modern data module on natural language processing and sentiment analysis
+using R
+ti dy te xt  s to p_ wo rd s LI ST : al so  t hi s · us in g · r
+This is lecture 7 of the modern data module on natural language processing and sentiment analysis
+using R
+1,149
+entries in tidytext’s stop_words: 728 
+different words from 3 lists (SMART, onix, 
+snowball)
+70%
+of all words in Jane Austen’s six novels are 
+stop words
+Careful!
+‘r’ is a stop word, so R disappears. Adapt the 
+list to your topic.
+02 · NLP TOOLKIT
+Regular Expressions (Regex)
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 2 · NLP Toolkit · 19
+Regex (regular expression): a pattern that describes the text you want to find
+1 · RE AD  A  P AT TE RN , PI EC E BY  P IE CE
+[ 0-9 ] +
+= a whole number
+like 8 or 101
+[ ] Square brackets make a set They match ONE character from the set inside.
+0-9 Inside: 0-9 is a range of digits The - means ‘to’, so 0-9 = any digit from 0 to 9.
++ + means one or more in a row So 101 is one match, not 1, 0, 1.
+OTHER SETS YOU CAN PUT INSIDE [ ]
+a-z  any small letter    A-Z  any capital letter
+[:punct:]  any punctuation mark, so we write [[:punct:]]
+2 · US E TH E PA TT ER NS  O N TE XT
+TEXT   This is lecture 8.
+[A-Za-z]+
+one or more letters
+finds  This · is · lecture
+[0-9]+
+one or more digits
+finds  8
+[[:punct:]]
+one punctuation mark
+finds  . (the full stop)
+3 · TR Y IT
+What does [0-9]+ find in ‘Room 101, Lecture 7’?
+101 and 7 Without the +: 1 · 0 · 1 · 7
+02 · NLP TOOLKIT
+Stemming vs Lemmatization
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 2 · NLP Toolkit · 20
+Stemming chops off the word ending with simple rules. Fast, 
+but the result may not be a real word.
+Lemmatization looks up the dictionary form (the lemma), using 
+the part of speech. Always a real word.
+Word Stem Lemma What it shows
+studies, studying, studied studi study Both group the forms, but the stem is not a word
+ran ran run Rules cannot handle irregular verbs
+better better good Only a dictionary knows this
+mice mice mouse Irregular plural
+are, is, was ar, i, wa be All forms of ‘to be’; the stems are not words
+university, universe univers university, universe Stemming merges two different meanings
+different differ different The stem changes the meaning
+S AM E  S EN T EN C E
+The girls are studying better books.
+Stemming       the girl ar studi better book
+Lemmatization  the girl be study good book
+YOUR TURN STEM OR LEMMA · PAIRS · 2 MIN
+Stem or lemma?
+Write down the stem and the lemma for each word.
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 2 · NLP Toolkit · 21
+WO RD ST EM LE MMA
+running ? ?
+cities ? ?
+geese ? ?
+went ? ?
+ANSWER STEM OR LEMMA · PAIRS · 2 MIN
+Stem or lemma?
+Real R output: SnowballC::wordStem() for stems, lexicon’s hash_lemmas for lemmas.
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 2 · NLP Toolkit · 22
+WO RD ST EM LE MMA
+running run same result run
+cities citi a stem need not be a real word city
+geese gees irregular plural: rules cannot help goose
+went went
+irregular past: only a dictionary 
+knows go
+PART 3
+A Real NLP Pipeline
+Supervised learning IT tickets Step by step LLMs
+23
+03 · A REAL PIPELINE
+Supervised Learning: A Quick Recap
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 3 · Real Pipeline · 24
+RE GR ES SI ON  ·  P RE DI CT  A  N UM BE R
+House prices in London
+X features (input) Y target
+Location Bedrooms Age Sq ft … Price
+Uxbridge 3 50 2000 … 450K
+Richmond 2 100 1500 … 800K
+Westminster 1 95 500 … 550K
+Finchley 3 45 2500 … 850K
+… … … … … …
+Acton 2 60 1000 … 750K
+Ealing 1 75 500 … 650K
+… … … … … …
+TRAIN
+70%
+TEST
+30%
+CL AS SI FI CA TI ON  ·  P RE DI CT  A  C LA SS
+Student grades
+X features (input) Y target
+Student ID Attend. Coursework Seminar Lab … Grade
+232881 F A B A … A
+235182 P B B B … B
+239944 N C B C … C
+232411 F A A A … A
+236688 F A A B … A
+… … … … … … …
+237455 N D C D … D
+234477 P B C B … B
+… … … … … … …
+TRAIN
+70%
+TEST
+30%
+TR AI N · 70 %
+Learns the relationship between the 
+features (X) and the target (Y)
+TE ST  ·  3 0%
+It predicts Y for rows it has not seen. 
+Compare with the real Y
+US E
+Predict Y for new, unseen data: a new 
+house, a new student
+03 · A REAL PIPELINE
+Real-Life Example: Which IT Ticket First?
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 3 · Real Pipeline · 25
+1  Data acquisition 2  Text cleaning 3  Pre-processing 4  Vectorization 5  Build model 6  Evaluation
+ON E TI CK ET  ( JS ON )
+{
+"title": "Email Blocked",
+"description": "I am DR. Ferdoos Hossein Nezhad. I am
+writing this email to inform you that my account is
+locked. My account details are the following:\n\n
+Name: Ferdoos, Surname: Hossein Nezhad, Email:
+bffn004@brunel.ac.uk I really appreciated it if you
+solive this issue as soon as possible. Thanks a lot
+Best wishes and kind regards Ferdoos",
+"creator": "Ferdoos Hossein Nezhad",
+"create-ts": "11/Jan/2023 11:11 am UK time",
+"severity": "high"
+}
+TH E P RO BLE M
+Thousands of tickets a day. Which 
+should IT fix first?
+Ticket text
+ ML model
+High
+Medium
+Low
+Text classification. Labels come from past tickets, or from 
+human annotators who label them for training.
+03 · A REAL PIPELINE
+Step 2: Text Extraction and Cleaning
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 3 · Real Pipeline · 26
+1  Data acquisition 2  Text cleaning 3  Pre-processing 4  Vectorization 5  Build model 6  Evaluation
+BE FO RE
+{
+  "title": "Email Blocked",
+  "description": "I am DR. Ferdoos Hossein Nezhad. I am
+    writing this email to inform you that my account is
+    locked. My account details are the following:\n\n
+    Name: Ferdoos, Surname: Hossein Nezhad, Email:
+    bffn004@brunel.ac.uk I really appreciated it if you
+    solive this issue as soon as possible. Thanks a lot
+    Best wishes and kind regards Ferdoos",
+  "creator": "Ferdoos Hossein Nezhad",
+  "create-ts": "11/Jan/2023 11:11 am UK time",
+  "severity": "high"
+}
+AF TE R
+{
+  "text": "Email Blocked and I am DR. Ferdoos Hossein
+    Nezhad. I am writing this email to inform you that
+    my account is locked. My account details are the
+    following Name Ferdoos Surname Hossein Nezhad Email
+    bffn004@brunel.ac.uk I really appreciate it if you
+    solved this issue as soon as possible.",
+  "severity": "high"
+}
+Full stops are kept: the next step uses them to split the text into sentences.
+1 Drop what we do not need 2 Merge title and description 3 Remove line breaks and extra punctuation 4 Fix spelling and grammar
+YOUR TURN
+Split this text at every full stop. What goes wrong?
+Sentence tokenization is the first pre-processing step.
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 3 · Real Pipeline · 27
+TH E C LE ANE D T ICK ET
+Email Blocked and I am DR. Ferdoos Hossein Nezhad. I am writing this email to inform you that my account is locked. My account 
+details are the following Name Ferdoos Surname Hossein Nezhad Email bffn004@brunel.ac.uk I really appreciate it if you solved
+this issue as soon as possible.
+HO W M AN Y S ENT ENC ES ? W HIC H A RE  WR ONG ?
+?
+ANSWER STEP 3 · SENTENCE TOKENIZATION
+Full stops are not always sentence ends
+Real output from R for the same text.
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 3 · Real Pipeline · 28
+SP LIT  A T E VER Y F UL L S TOP : 6  P IEC ES
+1  Email Blocked and I am DR ‘DR.’ cut
+2  Ferdoos Hossein Nezhad
+3  I am writing this email to inform you that my acc…
+4  My account details are the following Name Ferdoos… email cut
+5  ac email
+6  uk I really appreciate it if you solved this issu… email
+tokenizers::tokenize_sentences()
+4 sentences
+Keeps the email address together
+Still splits after ‘DR.’
+Use a sentence tokenizer, then check it.
+R: tokenizers · Python: NLTK, spaCy
+03 · A REAL PIPELINE
+Step 3: From Sentence to Base Words
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 3 · Real Pipeline · 29
+1  Data acquisition 2  Text cleaning 3  Pre-processing 4  Vectorization 5  Build model 6  Evaluation
+1 · WO RD  T OK EN IZ AT IO N
+I am writing this email to inform you that my account is locked 13 tokens
+2 · RE MO VE  S TO P WO RD S
+I am writing this email to inform you that my account is locked 5 left
+3 · ST EM MI NG  /  L EM MA TI ZA TI ON
+write email inform account lock 5 base words
+writing → write · locked → lock The words that carry the meaning are left.
+03 · A REAL PIPELINE
+Steps 4–6: Vectorize, Build the Model, Evaluate
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 3 · Real Pipeline · 30
+1  Data acquisition 2  Text cleaning 3  Pre-processing 4  Vectorization 5  Build model 6  Evaluation
+B AS E  W OR D S
+write
+email
+inform
+account
+lock
+V EC T OR IZ A TI O N
+TF-IDF
+One-hot encoding
+Word embeddings
+Next week: how these work
+N UM B ER S
+0.29
+0.39
+0.45
+0.44
+0.69
+Classifier
+Learns from labelled 
+tickets
+P RI O RI TY
+High
+Medium
+Low
+Evaluate on tickets the model has not seen. Not good enough? Change the steps and try again. Numbers shown are illustrative.
+03 · A REAL PIPELINE
+NLP Inside Large Language Models
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 3 · Real Pipeline · 31
+An LLM uses the same steps as our NLP pipeline, at a huge scale. ChatGPT, BERT and Llama are all built on the Transformer.
+I NP U T TE X T
+ 1 T OK E NI ZA T IO N
+Our tokenization step
+2 E MB E DD IN G S
+Our vectorization step
+3 A TT E NT IO N
+Transformer layers
+O UT P UT
+“cat sat on a”
+A prompt, a question or a 
+document
+cat sat on a
+Text is split into tokens: 
+words or parts of words
+cat [0.21, 0.80, …]
+sat [0.55, 0.10, …]
+Each token becomes a 
+vector of numbers 
+(illustrative)
+Each word looks at the 
+other words to 
+understand the context
+“…the mat, and it was 
+fluffy”: it = the cat
+Most likely next word
+mat
+97% probability
+The model repeats this, 
+word by word
+TR AI NI NG  S CA LE
+Llama 2 70B (2023)
+→ Llama 3.1 405B (2024)
+Source: Meta model cards
+2T→ 15T+
+tokens of training text
+1.7M→ 30.8M
+GPU hours
+70B→ 405B
+parameters
+140 → 810 GB
+model file (16-bit)
+PART 4
+Text Mining with R
+tidytext Tidy text unnest_tokens() Joins Jane Austen
+32
+04 · TEXT MINING WITH R
+Text Mining with R: A Tidy Approach
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 4 · Text Mining in R · 33
+The book
+Julia Silge and David Robinson (2017), O’Reilly
+Free to read online
+www.tidytextmining.com
+Code from the book
+github.com/dgrtwo/tidy-text-mining
+The package
+tidytext: text mining using 
+tidy tools
+github.com/juliasilge/tidytext
+Thinking of an NLP dissertation in R? Start here. Links are also in the references.
+04 · TEXT MINING WITH R
+Useful Packages and Functions
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 4 · Text Mining in R · 34
+{tidytext}
+Tokens, stop words, counts
+{stringr}
+Simple, consistent string functions
+{sentimentr}
+Sentiment scores: next week
+Function What it does Example Result
+paste() Glue values together paste("data", "science") "data science"
+substr() Extract part of a string substr("language", 1, 4) "lang"
+grep() / grepl() Find a pattern (regex) grepl("data", c("big data", "text mining")) TRUE FALSE
+strsplit() Split a string strsplit("a b c", " ") "a" "b" "c"
+nchar() Count characters nchar("token") 5
+adist() String distance (edits needed) adist("color", "colour") 1
+All six are base R functions. 
+04 · TEXT MINING WITH R
+The Tidy Text Format
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 4 · Text Mining in R · 35
+TI DY DA TA
+Each variable is a column
+Each observation is a row
+Each type of observational unit is a table
+TI DY  T EX T
+One token per row
+A token is usually a word, but it can be an n-gram, sentence or paragraph.
+EX AM PL E:  O NE  W OR D PE R RO W
+line word
+1 because
+1 i
+1 could
+1 not
+1 stop
+1 for
+1 death
+2 he
+… …
+04 · TEXT MINING WITH R
+Step 1: Put the Text in a Data Frame
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 4 · Text Mining in R · 36
+R
+text <- c(
+"Because I could not stop for Death -",
+"He kindly stopped for me -",
+"The Carriage held but just Ourselves -",
+"and Immortality")
+library(dplyr)
+text_df <- tibble(line = 1:4, text = text)
+te xt _d f:  A  T IB BL E,  4  x  2
+line text
+1 Because I could not stop for Death -
+2 He kindly stopped for me -
+3 The Carriage held but just Ourselves -
+4 and Immortality
+Lines from Emily Dickinson’s poem, as used by Silge and Robinson (2017)
+PR ED IC T
+How many rows will unnest_tokens(word, text) give? ?
+04 · TEXT MINING WITH R
+Step 2: unnest_tokens() Gives One Word per Row
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 4 · Text Mining in R · 37
+library(tidytext)    text_df %>% unnest_tokens(word, text)
+# line word
+1 1 because
+2 1 i
+3 1 could
+4 1 not
+5 1 stop
+6 1 for
+7 1 death
+8 2 he
+9 2 kindly
+10 2 stopped
+# line word
+11 2 for
+12 2 me
+13 3 the
+14 3 carriage
+15 3 held
+16 3 but
+17 3 just
+18 3 ourselves
+19 4 and
+20 4 immortality
+20 rows
+One word per row. Did you predict it?
+Line number kept
+You still know where each word came from
+Lower case
+Death becomes death
+Punctuation removed
+The dashes are gone
+04 · TEXT MINING WITH R
+The Tidy Text Workflow
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 4 · Text Mining in R · 38
+Text data Tidy text Summarized text Visualizations
+unnest_tokens()
+tidytext
+count()
+dplyr
+ggplot()
+ggplot2
+dplyr, tidyr
+ dplyr, tidyr
+Adapted from Silge and Robinson (2017)
+IN  TH E JAN E A UST EN  EX AMP LE
+austen_books()
+six novels, one line of text per 
+row
+unnest_tokens(word, text)
+anti_join(stop_words)
+one word per row, stop words 
+removed
+count(word, sort = TRUE)
+how often each word appears
+ggplot(aes(n, word)) +
+geom_col()
+bar chart of the top words
+04 · TEXT MINING WITH R
+Joining Tables with dplyr
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 4 · Text Mining in R · 39
+x y
+X1 X2
+a 100
+b 200
+c 300
+X1 X3
+a TRUE
+b FALSE
+d TRUE
+Key column: X1 anti_join(x, y)
+Keeps rows of x with no match in y. This is how we remove stop 
+words: anti_join(stop_words)
+inner_join
+X1 X2 X3
+a 100 TRUE
+b 200 FALSE
+left_join
+X1 X2 X3
+a 100 TRUE
+b 200 FALSE
+c 300 NA
+right_join
+X1 X2 X3
+a 100 TRUE
+b 200 FALSE
+d NA TRUE
+full_join
+X1 X2 X3
+a 100 TRUE
+b 200 FALSE
+c 300 NA
+d NA TRUE
+anti_join
+X1 X2
+c 300
+YOUR TURN
+What is the most common word in Jane Austen’s 
+novels?
+Six novels, 725,064 words. Shout out your guesses.
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 4 · Text Mining in R · 40
+AL L W OR DS
+?
+AF TER  R EMO VIN G S TO P W ORD S
+?
+04 · TEXT MINING WITH R
+Most Common Words in Jane Austen
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 4 · Text Mining in R · 41
+AL L WO RD S:  T OP  1 0 All stop words
+26,351
+24,044
+22,515
+21,178
+13,408
+13,055
+12,006
+11,217
+11,204
+10,234
+the
+to
+and
+of
+a
+her
+i
+in
+was
+it
+WI TH OU T ST OP  W OR DS : n > 60 0 70% of words removed
+1,855
+1,337
+862
+822
+817
+806
+797
+787
+727
+699
+687
+623
+601
+miss
+time
+fanny
+dear
+lady
+sir
+day
+emma
+sister
+house
+elizabeth
+elinor
+hope
+austen_books() %>% unnest_tokens(word, text) %>% anti_join(stop_words) %>% count(word, sort = TRUE)
+04 · TEXT MINING WITH R
+Word Clouds: Pretty, but Useful?
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Part 4 · Text Mining in R · 42
+Most common words in Jane Austen’s works (Silge and Robinson, 2017)
+GO OD  F OR
+• A quick first impression
+• Engaging for a general audience
+WA TC H OU T
+• Sizes are hard to compare
+• Long words look more important
+• No exact counts
+DI SC US S
+For a report: bar chart or word cloud? Why?
+WRAP-UP
+Summary: What You Can Do Now
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Wrap-up · 43
+Explain the basics of NLP and its key terms
+Apply tokenization, n-grams, NER, stop words, regex, stemming and lemmatization
+Recall how supervised machine learning works
+Walk through a real NLP pipeline, from raw ticket to model
+Do basic text mining with R and tidytext
+
+Questions?
+Ferdoos.HosseinNezhad@brunel.ac.uk
+See you in the lab.
+44
+NE XT WE EK
+Sentiment Analysis
+From words to opinions: positive, negative and more
+positive
+negative
+WRAP-UP
+References
+CS5702 Modern Data · Lecture 7: NLP and Text Processing with R Wrap-up · 45
+Jurafsky, D. and Martin, J.H. (2019) Speech and Language Processing. 3rd edn (draft). Stanford University.
+Karpathy, A. (2023) Intro to Large Language Models [video]. YouTube.
+Kwartler, T. (2017) Text Mining in Practice with R. John Wiley and Sons.
+Lane, H., Howard, C. and Hapke, H.M. (2019) Natural Language Processing in Action. Manning.
+Meta (2023, 2024) Llama 2 and Llama 3.1 model cards. github.com/meta-llama/llama-models
+Silge, J. and Robinson, D. (2016) ‘tidytext: Text mining and analysis using tidy data principles in R’, Journal of Open Source Software, 1(3), p. 37.
+Silge, J. and Robinson, D. (2017) Text Mining with R: A Tidy Approach. O’Reilly Media. https://www.tidytextmining.com
+Vajjala, S., Majumder, B., Gupta, A. and Surana, H. (2020) Practical Natural Language Processing. O’Reilly Media.
+LI NKS
+github.com/dgrtwo/tidy-text-mining
+github.com/juliasilge/tidytext
+s-ai-f.github.io/Natural-Language-Processing/index.html

@@ -1,0 +1,40 @@
+CS5701(Quantitative Data Analysis)
+Lab 8: Part 2
+The aim of this part of the lab exercise is to give you practical experience in doing multiple regression
+analysis using R Studio.
+Multiple Regression
+In this lab we will be using data on Crime Rates in the US. The dependent variable here is the Crime
+Rate (in offences per million population) and the overall research question (or aim of the analysis)
+is to understand which of the explanatory variables provided contribute to explaining the crime rate.
+The data set is called crime-analysis-data.csv.
+Here is the metadata:
+• CrimeRate Crime rate (number of offences per million population)
+• Youth Young males (number of males aged 18-24 per 1000)
+• Education Education time (average number of years schooling up to 25)
+• ExpenditureYear0 Expenditure (per capita expenditure on police)
+• LabourForce Youth labour force (males employed 18-24 per 1000)
+• StateSize State size (in hundred thousands)
+• YouthUnemployment Youth Unemployment (number of males aged 18-24 per 1000)
+• MatureUnemployment Mature Unemployment (number of males aged 35-39 per 1000)
+• HighYouthUnemploy High Youth Unemployment 1 = yes, 0 = no
+• Wage Wage (median weekly wage)
+1. Load the crime-analysis-data.csv data into an R Studio.
+2. Explore the data. Check and confirm the variables that are categorical and numerical/contin-
+uous and that R has read them in appropriately.
+3. Focusing only on the continuous explanatory variables - check their correlations with the
+CrimeRate.
+4. Using the continuous explanatory variables decide on a maximal model for CrimeRate and run
+it. Consider the need for transformations.
+5. Simplify your model.
+6. Once you have the minimal adequate model, interpret it and explain its findings.
+1 QDA-lab8-part2
+7. OPTIONAL - model the relationship between the crime rate and the explanatory variables
+(including the ones that are not continuous).
+8. OPTIONAL - If the average education time in the population is 14 years. Compute the mean
+education time in this sample of 48 rows of data and test the hypothesis that the education
+time is significantly lower than the population education time.
+Feedback
+If you have not had a chance to do so already, please take a few minutes to complete this short survey
+about how you’re feeling with the module material so far. This will help us tailor the remaining
+sessions.
+2 QDA-lab8-part2

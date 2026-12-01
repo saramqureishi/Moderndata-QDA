@@ -30,7 +30,7 @@
 | # | Topic | Status |
 |---|---|---|
 | 1 | Data and single columns | Done. Quiz 7/10. Misses: left-skew (mean < median), adding a constant (mean + c, SD unchanged), SD vs variance units. Re-taught; student then answered skew questions correctly. |
-| 2 | Samples and CIs | Done. Student correctly answered population/sample, wider/narrower, and the inside/outside-CI rule. |
+| 2 | Samples and CIs | **Redo in progress** (see "Topic 2 REDO" below). The first pass went fine but an external quiz showed gaps. |
 | 3 | Hypothesis tests | Explanation delivered. **Check questions not yet answered.** |
 | 4 | Count data (chi-squared, Fisher) | Not started |
 | 5 | Correlation, simple regression, residual plots | Started earlier in a faster style; **re-teach properly** (taxi fare: intercept and slope; change in y = slope x change in x; units, mm vs cm in a mouse example; p-value tests slope = 0; R-squared; four diagnostic plots) |
@@ -51,6 +51,21 @@ Estimated: about 8 to 9 hours teaching plus about 3 hours for mock and paper.
 - Arithmetic order (3 + 2 x 5 = 13, not 25).
 - Confusing "predicted value at x" with "change in prediction when x changes".
 - Using a histogram for a categorical variable (it is for continuous numerical variables).
+
+## Topic 2 REDO (in progress): external quiz results
+The student took a 10-question external quiz on Topic 2 and scored badly on these (all are about ideas the first Topic 2 lesson did not teach deeply):
+- Q1: 54% of a sample of 400 voters is a **statistic** (sample estimate), not a confidence level (chose confidence level).
+- Q3 and Q10: **standard error = s/sqrt(n)**, so quadrupling n halves the SE and the margin of error; halving the margin of error needs 4x the sample. (Chose "stays the same" and "divide n by 2".) The first lesson only said "bigger n gives narrower" without the square-root rule.
+- Q6: the correct reading of a 95% CI is "about 95% of intervals built this way from repeated samples would contain the true mean". The sample mean is always at the centre of its own CI, so "95% probability the sample mean is inside" is wrong.
+- Q7: 90% -> 99% confidence makes the interval **wider** (bigger critical value). They chose narrower.
+- Q8: t has heavier tails than z, so it gives **wider** intervals for small samples (extra uncertainty from estimating sigma by s). They chose narrower.
+They got right: voluntary-response bias (Q2; general knowledge, not in slides), CLT (Q4; the slides mark it not assessed), CI for n=64, mean 240, s=16 is (236.08, 243.92) (Q5), and "50 outside the CI means evidence against the claim" (Q9).
+Planned mini-lessons: 2A statistic vs parameter vs confidence level; 2B standard error and sample size (sqrt rule); 2C what "95%" means; 2D why t, and width (confidence level and n). Each followed by 2 to 3 short questions. Then re-quiz.
+
+## Reading the PDFs
+- Extracted text of all lecture/lab PDFs is in `study-notes/extracted-text/` (made with `pypdf`). Read those instead of the PDFs.
+- If you need to extract again in a sandbox with no write access: `python3 -m pip install --target /tmp/pylib pypdf` then `PYTHONPATH=/tmp/pylib python3 -c "..."`. Page images (for plots in the practice paper): `pip install --target /tmp/pylib pymupdf` and render pages with `import pymupdf`.
+- The practice paper's R output and plots are images, so the text file misses them. Use the page images, or the facts listed in section 10 of `CS5802_Study_Notes.md`.
 
 ## Notes on repo state
 - The original local clone in the first session had a damaged git object store ("bad object HEAD"); changes were pushed from a fresh clone on branch `exam-prep-notes`.

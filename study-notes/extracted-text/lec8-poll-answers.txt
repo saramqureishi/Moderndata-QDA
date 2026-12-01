@@ -1,0 +1,40 @@
+1/ 1
+What would you do?
+We have been given a data set from a clinical trial for a new Blood
+Pressure Medication. We have the following variables:
+blood-pressure-reduction, gender, centre and age. When
+we explore the data we find the following:
+▶ There are negative values in blood-pressure-reduction
+▶ The age range is 12 to 99
+▶ There are a large proportion of rows with age=99
+▶ There should be 3 centres in this data, but when we run a
+table we see: UCLH, KCH, NWPH, nwp
+▶ We run a linear regression using age as the explanatory
+variable, we find that the variance of the residuals is much
+larger at lower values
+2/ 1
+What would you do?
+We have been given a data set from a clinical trial for a new Blood
+Pressure Medication. We have the following variables:
+blood-pressure-reduction, gender, centre and age. When
+we explore the data we find the following:
+▶ There are negative values in blood-pressure-reduction -
+Nothing as it is possible that the new medication has the
+opposite effect
+▶ The age range is 12 to 99 - If we cannot ask the data owner,
+with this information alone one could exclude under 18s?
+▶ There are a large proportion of rows with age=99 - Sometimes
+these are system defaults - ask the data owner
+3/ 1
+What would you do?
+We have been given a data set from a clinical trial for a new Blood
+Pressure Medication. We have the following variables:
+blood-pressure-reduction, gender, centre and age. When
+we explore the data we find the following:
+▶ There should be 3 centres in this data, but when we run a
+table we see: UCLH, KCH, NWPH, nwp - correct nwp
+(standardise it)
+▶ We run a linear regression using age as the explanatory
+variable, we find that the variance of the residuals is much
+larger at lower values - if there are negative values in y then
+the log (y ) transformation wont be suitable

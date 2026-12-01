@@ -1,0 +1,54 @@
+CS5701(Quantitative Data Analysis)
+Lab 5: Part 2
+The aim of this part of the worksheet is to give you practical experience in Correlation and Linear
+Regression using R Studio. Make sure you download the .csv file and it is recommended that you
+set up a new R Studio project in the same location as the file.
+1 Linear Regression and Correlation
+In this lab you will use data about birthweight to practice linear regression and correlation
+In an investigation conducted by Secher et al., (1987), The birth weight (BW) in grams for 107
+babies was ascertained. For all babies, both the abdominal (AD) and biparietal (BPD) diameters
+(in mm) were measured shortly before birth using ultrasound.
+The purpose of this study was to describe the relationship between birthweight and these two
+ultrasound measurements in order to establish a way to estimate birthweight (or fetus weight).
+The data includes the following variables:
+• bw: Birth weight of the baby in grams
+• bpd: biparietal diameter (in mm), as determined by ultrasound
+• ad: abdominal diameter (in mm), as determined by ultrasound
+• id: identification of the mother (ignore this is not needed for the analysis)
+1. Load the birthweight.csv data into R Studio
+2. Explore the data numerically and graphically
+3. Are the three numerical columns correlated?
+4. Build two linear regression models, each should have bw as the dependent variable and bpd or
+ad as the explanatory variable
+5. Compare the diagnostics and fit of each of the two models Using only one predictor at a time,
+which is better at predicting AD or BD? and explain why?
+6. (OPTIONAL) Try some transformations
+7. An expectant mother has been told their bpd is 80 - what is the estimated birthweight? Explain
+your answer
+8. An expectant mother has been told their ad is 105 - what is the estimated birthweight? Explain
+your answer
+9. The mean birth weight in the UK populations is 3300 gr. Given the mean birthweight in this
+sample test a one-way hypothesis using this sample mean. Explain what H0 and H1 you are
+using and the conclusion you reach.
+1 QDA-lab5-part2
+1 # r e a d i n g a c s v f i l e i n t o R
+2 my . d a t a <−r e a d . c s v ( ”name−o f −my− f i l e . c s v ” )
+3
+4 #c o r r e l a t i o n c o e f f i c i e n t r
+5 c o r ( x , y )
+6
+7 #c o r r e l a t i o n c o e f f i c i e n t and t e s t i n g s i g n i f i c a n c e
+8 c o r . t e s t ( x , y )
+9
+10 #l i n e a r r e g r e s s i o n
+11 lm ( y ˜ x )
+12
+13 #d e t a i l e d o u t p u t o f t h e r e g r e s s i o n model
+14 summary ( lm ( y ˜ x ) )
+15
+16 #r e g r e s s i o n model p l o t s
+17 p l o t ( lm ( y ˜ x ) )
+18
+19 #H y p o t h e s i s t e s t i n g f o r a mean
+20 t . t e s t ( )
+2 QDA-lab5-part2
