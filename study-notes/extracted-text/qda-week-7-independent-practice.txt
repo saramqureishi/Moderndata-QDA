@@ -1,0 +1,53 @@
+CS5701(Quantitative Data Analysis)
+Lab 7: Independent Practice
+The aim of this part of the lab exercise is to give you practical experience in Analysis of Variance
+using R Studio. There are two data sets that you can use.
+1 Diet data
+This data set contains information on 78 people using one of three diets.
+The data includes the following variables:
+Variable Description
+Person Participant id
+gender Gender, 1 = male, 0 = female
+Age Age in years
+Height Height in cm
+preweight Weight before the diet (kg)
+Diet Diet type
+weight6weeks Weight after 6 weeks (kg)
+1. Start a new R Markdown file (.rmd) load the diet r.csv data.
+2. Explore the data. Confirm that variables that are categorical and numerical/continuous are
+appropriately imported. You may need to manually change their type.
+3. Test the hypothesis that there is a difference in weight before and after the diet.
+4. Compute a new variable that contains the weight lost in Kg.
+5. Chose a suitable approach to model the relationship between the amount of weight lost and the
+participants’ physical measurements and/or demographics. (OPTIONAL: Consider potential
+interactions).
+6. Once you have a suitable model, interpret the model by explaining the relation between the
+variables.
+1 QDA-lab6-part2
+2 Agentic pipeline evaluation
+This data set is a simulated data set that contains information on an ablation study performed on
+an agentic pipeline. The metadata is in Table 1.
+Variable Type Description
+task id integer (1 to 30) Identifier of the benchmark task. Every
+task is run under all 8 configurations
+difficulty integer (1 to 10) Difficulty of the task: 1 = easy, 10 =
+hard. Fixed for each task
+retrieval factor (on, off) Whether the retriever was used to fetch
+documents before answering
+planner factor (on, off) Whether the planner split the question
+into steps
+reflection factor (on, off) Whether the agent checked its own an-
+swer before returning it
+score numeric (0 to 100) Rubric score for the run (the response
+variable)
+Table 1: Variables in agent-ablation.csv: 240 runs (30 tasks × 8 configurations). The data
+are simulated.
+1. Start a new section in the R Markdown file (.rmd) load the agent-ablation.csv data.
+Consider how you use markdown headings such as ## to structure your markdown document.
+2. Explore the data. Confirm that variables that are categorical and numerical/continuous are
+appropriately imported. You may need to manually change their type.
+3. Model the relationship between the score and the difficulty, retrieval, planner and reflection
+agents roles..(OPTIONAL: Consider potential interactions).
+4. Once you have a suitable model, interpret the model by explaining the relation between the
+variables.
+2 QDA-lab6-part2

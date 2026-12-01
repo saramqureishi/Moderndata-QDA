@@ -1,0 +1,514 @@
+1/ 46
+[LECTURE 3] Inferential Statistics - Part 2
+CS5701 - Quantitative Data Analysis
+Dr Isabel Sassoon
+Department of Computer Science
+Brunel University London
+isabel.sassoon AT brunel.ac.uk
+14th October 2026
+2/ 46
+Week 3 - Housekeeping
+▶ I will start at 11:05 prompt so please be in the Lecture theatre
+promptly.
+▶ Dont forget to check in with SEAtS!
+▶ The Lectures are being recorded - the recordings will be
+shared in Brightspace but it can take a few hours to make
+them available
+
+3/ 46
+Week 3 - Learning Outcomes
+This week after the lecture, the lab and the independent practice
+you should be:
+▶ able to express the NULL and alternative hypothesis for
+testing
+▶ able to interpret the results of hypothesis testing
+▶ familiar with the approaches to run hypothesis tests for
+different situations
+▶ Use R functions to perform hypothesis testing
+This week’s material is also covered in chapter 6 of Crawley
+4/ 46
+Hypothesis Testing
+▶ So far we have focused on one sample of data, and what can
+be said about its parameters
+▶ We may want to compare parameters computed from a
+sample to an underlying population
+5/ 46
+Example - Gumball
+Recall from last week.... what if
+we wanted to check if indeed
+50% of the sweets in it are red?
+
+6/ 46
+Hypothesis Testing
+▶ The null hypothesis or H0 is the hypothesis that is being
+tested (and trying to be disproved)
+▶ The alternative hypothesis or H1 represents the alternative
+value.
+The intuition here is: could these observations really have
+occurred by chance?
+7/ 46
+Hypothesis Testing
+▶ The null hypothesis or H0 is the hypothesis that is being
+tested (and trying to be disproved)
+▶ The alternative hypothesis or H1 represents the alternative
+value.
+We want to quantify: ”How likely is our sample if what we
+know about the population is true? - we will refer to this
+measure as the p-value.
+BTW: There is a song too
+8/ 46
+Example - Gumball
+In this case
+▶ The null hypothesis or H0
+is p = 0.5 (50% of the
+sweets are red)
+▶ The alternative hypothesis
+or H1 p ̸= 0.5 (The
+percentage of sweets in the
+Gumball machine is not
+equal to 50%)
+
+9/ 46
+Hypothesis Testing - another example
+▶ Official statistics state that the mean height of a 12 year old
+child is µ0 = 143cm
+▶ We collect a our sample of 50 and in this sample the mean
+height ¯x = 148cm
+▶ What are the chances that if we sample 50 children’s heights
+from the overall population (population mean µ0 =143) we
+would obtain a sample mean ¯x ≥ 148cm?
+The intuition here is: could these observations really have
+occurred by chance?
+10/ 46
+Hypothesis testing the mean - height example
+▶ We assume that the
+distribution of 12 year old
+children’s heights follows the
+density →
+▶ This density has a mean of
+143 (population mean
+µ = 143cm)
+▶ How can we use a sample
+mean and this distribution to
+answer the question asked?
+
+11/ 46
+Hypothesis testing the mean - height example
+▶ This density gives us an idea
+of how frequent or likely the
+x-axis values are
+▶ When we sum the area
+under the curve from a
+certain x value or between
+two x values we can quantify
+how likely such values are
+Population 
+Mean = 143
+Sample Mean = 
+148
+12/ 46
+Hypothesis testing the mean - height example
+▶ if the population
+mean is 143 and it
+has a distribution as
+→
+▶ and If we wanted to
+know how likely is a
+sample where the
+mean is 148
+▶ We would want the
+sum of the area under
+the curve from 148
+and up (shaded area)
+Population 
+Mean = 143
+Sample Mean 
+= 148
+The area under the curve from 
+mean = 148 gives us an idea of 
+how likely a value like 148 or 
+more extreme is
+13/ 46
+Hypothesis testing the mean - height example
+For example if we believe the mean height of a 12 year old child is
+143cm, our sample has mean height of 148cm....is such a sample
+likely given the assumption that the mean height for the
+population (12 year olds) is 143?
+▶ If this area is small - then it means the result we are seeing
+from our sample is ”rare”
+▶ if this area is large then it means the result we are seeing are
+likely
+The process of hypothesis testing is the structure we use to
+answer this question.
+14/ 46
+Hypothesis Testing Steps
+1. Formulate the Hypotheses: H0 and H1
+2. Identify and compute the test statistic used to assess the
+evidence against the Null Hypothesis H0
+3. Compute the p-value which answers the question: If the Null
+Hypothesis is true, what is the probability of observing the
+test statistic at least as extreme as the one computed in (2)
+4. Compare the p-value to the significance level α that is
+required (typically 0.05), if p-value ≤ α then we rule against
+H0
+15/ 46
+Hypothesis Testing for the Mean for a Normal population -
+(step1)
+This is often referred to as one-sample t-test.
+▶ Assuming a sample of observations x1, . . . , xn of a random
+variable from a normally distributed population N(µ, σ 2)
+▶ If we want to test a null hypothesis H0 that the mean µ has
+a specific value µ0 against an alternative hypothesis that
+µ ̸= µ0
+Our hypotheses are:
+H0 : µ = µ0
+H1 : µ ̸= µ0
+16/ 46
+Computing the test statistic (step 2)
+▶ The test statistic in this case is based on the sample mean ¯x
+▶ Intuitively if ¯x is close to µ0 then this is evidence in support of
+H0
+▶ If H0 is true then
+Z =
+¯X − µ0
+S/√n
+▶ We compute this for the sample by substituting for the sample
+mean and standard deviation to obtain a value for zobs
+17/ 46
+p-value (step 3)
+▶ The p-value associated to a test is the probability that the
+test statistics takes a value equal to, or more extreme than
+the observed value, assuming that H0 is true.
+▶ When testing a mean the p-value is given by:
+P(|Z | ≥ |zobs ||H0isTRUE )
+The distribution of the test statistic under H0 is below. The area
+under the curve outside the dashed lines is the p-value. (recall
+pnorm)
+−Z (0.025) −Z (0.975)
+0.0
+0.1
+0.2
+0.3
+0.4
+−4 −2 0 2 4
+y3
+density
+18/ 46
+compare p-value (step 4)
+▶ The p-value is the area under the curve for values more
+extreme that the one in our sample (when it is two sided we
+look both ways)
+▶ If that p-value is greater than α the we conclude that our
+sample mean is likely enough not to reject the NULL
+hypothesis H0
+▶ If the p-value is smaller than α the we conclude that our
+sample mean is unlikely enough to accept H1
+In short: If the p-value is low, the null must go.
+19/ 46
+example - 12 year old children heights
+▶ The population mean (in the UK for 12 year old) is 143 cm
+(µ = 143)
+▶ If we have a sample mean of 148 (¯x = 148) and a s.d. of the
+sample of S = 4.9
+▶ (step 1) the hypothesis: H0 : µ = 143, H1 : µ ̸= 143
+▶ (step 2) The test statistic is:
+z = 148 − 143
+4.9/
+√
+30
+= 5.6
+▶ (step 3) This is equivalent to a p-value of 0.0001032
+▶ So in this case we reject the null hypothesis as it is very very
+unlikely that we would see such 30 observations if the mean
+was indeed 143 cm.
+20/ 46
+Hypothesis testing in R
+But why dont the figures for the sample mean match?
+21/ 46
+Hypothesis testing in R
+But why don’t the figures for the sample mean match? The
+function rnorm() creates a new random sample each time it is run.
+22/ 46
+Example Gumball - hypothesis testing for proportions
+▶ We are told that the
+gumball machine has 50%
+red sweets.
+▶ We take a sample of 100
+sweets and 42 of them are
+red (p = 0.42)
+▶ How likely is this result
+(0.42) if the proportion of
+sweets in the large gumball
+machine (i.e. the
+population) is 0.5?
+
+23/ 46
+Hypothesis Test for a proportion
+▶ If we want to test a hypothesis related to a proportion (e.g.
+proportion of people voting for one political party)
+▶ the test statistic to use is
+Z = p − π0q
+π0(1−π0)
+n
+▶ where p is the sample proportion, π0 is the H0 proportion.
+24/ 46
+Hypothesis testing - Gumball
+▶ (step 1) Formulate the hypothesis: H0 : π = 0.5, H1 : π < 0.5
+▶ (step 2) Compute the test statistic using p = 0.42 from the
+sample
+▶ (step 3) Compute the p-value using prop.test in R we
+obtain p-value= 0.07
+▶ (step 4) At the confidence level of 95% (equivalent to
+α = .05) this is not significant.
+▶ Intuitively we dont have enough evidence to reject the NULL
+hypothesis.
+25/ 46
+Gumball hypothesis test in R
+
+26/ 46
+Recap - Hypothesis Testing
+Recap on hypothesis testing and looked at the 4 step process:
+1. Formulate all hypotheses
+2. Calculate the test statistic
+3. Translate it into a p-value
+4. Compare the p-value to α and decide
+27/ 46
+Types of Error
+▶ When we do hypothesis tests there are two type of error we
+can make
+▶ We can reject H0 when it is in fact true
+▶ We can fail to reject H0 when it is in fact false
+H0 is true H0 is false
+fail to reject (”accept”) H0 NO ERROR Type II
+reject H0 Type I NO ERROR
+▶ α = P(type I error) = P(reject H0|H0 is true)
+▶ β = P(type II error) = P(fail to rejectH0|H0 is false)
+28/ 46
+Types of error - contd
+▶ Ideally we want both α and β to be small
+▶ We can control α by selecting the value
+▶ When it comes to β , 1 − β is known as the power of the
+hypothesis test
+▶ One way of controlling the power is to ensure the sample size
+is in line with the expected effect (see Crawley Page 9 if you
+want more details)
+Note: Error types - not in assessed content
+29/ 46
+Hypothesis Testing
+It is possible to use hypothesis tests to answer the following
+questions:
+1. Is the data in one sample normally distributed?
+2. Is the variance of two samples the same?
+3. Do two samples have the same mean? (or proportions)
+4. What can be done when the data is not normally distributed?
+30/ 46
+1. Testing for normality
+▶ The simplest test for normality is the quantile-quantile or
+Q-Q plot
+▶ It plots the ranked samples from the sample available against
+a similar number of of ranked quantiles from the normal
+distribution
+
+31/ 46
+1. Testing for normality - example
+Looking at this data - is this normally distributed?
+0.00
+0.01
+0.02
+0.03
+20 40 60 80
+values
+density
+Values − Denisty Plot (Histogram)
+−2 −1 0 1 2
+20 40 60 80
+Normal Q−Q Plot
+Theoretical Quantiles
+Sample Quantiles
+32/ 46
+1. Testing for normality - example
+Looking at this data - is this normally distributed?
+0.00
+0.01
+0.02
+0.03
+20 40 60 80
+values
+density
+Values − Denisty Plot (Histogram)
+−2 −1 0 1 2
+20 40 60 80
+Normal Q−Q Plot
+Theoretical Quantiles
+Sample Quantiles
+This data does not look normally distributed
+33/ 46
+1. Testing for normality - numerical methods
+It is not necessary to rely on visual inspection there are some tests
+that can be applied:
+▶ Kolmogorov-Smirnov (K-S) test
+▶ Shapiro-Wilks test
+▶ The Shapiro-Wilks test is recommended as it provides better
+power
+▶ These are hypothesis tests where H0 : x N(µ, σ ) and
+H1 : x ̸= N(µ, σ )
+▶ Therefore is the p-value obtained from the test
+(shapiro.test) is < 0.05 then we reject H0 and assume the
+data is not normally distributed.
+▶ Tor the sample data from the plots the p-value for the shapiro
+test is 0.0009 - so this data is not normally distributed!
+34/ 46
+1. Testing for normality - when is it necessary?
+▶ Some tests require that variables are normally distributed -
+e.g. t-test
+▶ Many other methods do not need variables to be normally
+distributed - just confirm that the errors are (see week 5)
+▶ So you may not use this much....
+35/ 46
+2. Comparing Variances
+▶ Before comparing two samples means, we need to test
+whether the sample variances are different.
+▶ This is done sutomatically in R
+▶ However if you want to run it separately then use Fisher’s F
+test which involves dividing the larger variance by the smaller
+one
+▶ In order to determine if this is significant or not the critical
+value can be obtained from the F-distribution
+▶ The degrees of freedom are n − 1 for each sample
+▶ var.test(x,y) will perform this test for you in R
+If you are interested more is available on page 88 crawley
+36/ 46
+3. Two sample Hypothesis testing means two samples
+▶ In some cases we may want to compare two samples, that
+may have been collected under different conditions (perhaps
+two treatments)
+▶ We assume X ∼ N(µ1, σ 2 1 ) and Y ∼ N(µ2, σ 2 2 )
+▶ We can test the following hypotheses:
+H0 : µ1 = µ2, H1 : µ1 ̸= µ2
+or
+H0 : µ1 − µ2 = 0, H1 : µ1 − µ2 ̸= 0
+37/ 46
+3. Testing sample means of two samples
+There are two sample tests for comparing two sample means
+▶ Student’s t-test when samples are independent and the
+errors are normally distributed
+▶ t.test(x,y) will perform the test in R - when the variances
+are not equal R will use the Welch t test automatically.
+▶ a worked example is in Crawley 90 - 95
+▶ (OPTIONAL) Wilcoxon’s Rank Sum test when the samples
+are independent, but the errors are not normally distributed
+38/ 46
+3. Two sample t-test for difference for means - OPTIONAL
+▶ ¯X and ¯Y are the sample means of each sample, S1 and S2 are
+the s.d, n1 and n2 are the sample sizes.
+▶ Assuming σ 2 1 = σ 2 2 = σ 2 (equal variance)
+▶ The test statistic T is
+T = ( ¯X − ¯Y ) − 0
+Sp
+q
+1
+n1 + 1 n2
+▶ using the T distribution with n1 + n2 − 2 df and using a pooled
+estimator for Sp
+Sp =
+s
+(n1 − 1) × S 2 1 + (n2 − 1) × S 2 2
+(n1 − 1) + (n2 − 1)
+39/ 46
+Introduction to Effect Size
+▶ Definition: Effect size is a quantitative measure of the
+magnitude of the experimental effect.
+▶ Importance: Unlike p-values, effect size provides information
+about the practical significance of results.
+▶ Types of Effect Sizes:
+▶ Cohen’s d: Measures the difference between two means.
+▶ Pearson’s r: Measures the strength of a correlation between
+two variables.
+▶ Odds Ratio: Used in logistic regression to measure the
+association between an exposure and an outcome.
+40/ 46
+Effect Size vs. P-Value
+▶ P-Value:
+▶ Indicates the probability that the observed data would occur by
+chance if the null hypothesis is true.
+▶ Common threshold: 0.05.
+▶ Does not indicate the size or importance of the effect.
+▶ Effect Size:
+▶ Indicates the magnitude of the effect.
+▶ Provides context to the p-value.
+▶ Helps in understanding the practical significance of the results.
+41/ 46
+Why Effect Size Matters
+▶ Beyond Statistical Significance: Even if a result is
+statistically significant (p < 0.05), the effect size tells us if the
+result is practically significant.
+▶ Decision Making: Helps in making informed decisions based
+on the magnitude of the effect.
+▶ Reporting: Consider reporting both p-value and effect size in
+research findings, when comparing two populations.
+42/ 46
+3. Worked example
+Data is available that measures the ozone levels for two gardens A
+and B (different from previous). We want to test whether their
+means are the same (α = 0.05).
+gardenA gardenB
+1 3 5
+2 4 5
+3 4 6
+4 3 7
+5 2 4
+6 3 4
+7 1 3
+8 3 5
+9 5 6
+10 2 5
+43/ 46
+3. Worked example - continued
+To test the hypothesis of equal means H0 : µGardenA = µGardenB vs
+H1 : µGardenA ̸= µGardenB
+t . t e s t ( two . s a m p l e $ gardenA , two . s a m p l e $ g a r d e n B )
+Welch Two Sample t−t e s t
+d a t a : two . s a m p l e $ g a r d e n A and two . s a m p l e $ g a r d e n B
+t = −3.873 , d f = 1 8 , p−v a l u e = 0 . 0 0 1 1 1 5
+a l t e r n a t i v e h y p o t h e s i s : t r u e d i f f e r e n c e i n means i s n o t e q u a l t o 0
+95 p e r c e n t c o n f i d e n c e i n t e r v a l :
+−3.0849115 −0.9150885
+s a m p l e e s t i m a t e s :
+mean o f x mean o f y
+3 5
+In summary: Is the difference in means significant?
+44/ 46
+But what about the effect size?
+This can be computed in R using the effsize library.
+c o h e n . d ( two . s a m p l e $ gardenA , two . s a m p l e $ g a r d e n B )
+Cohen ’ s  d
+d  e s t i m a t e :  −1.732051  ( l a r g e )
+95  p e r c e n t  c o n f i d e n c e  i n t e r v a l :
+    l o w e r      u p p e r
+−2.833784  −0.630318
+In summary the difference between the means is large and
+significant!
+45/ 46
+4. (optional) Wilcoxon Rank-Sum Test
+▶ This is the non parametric alternative to the t-test
+▶ It is used when we cannot assume a normal distribution
+▶ The test works by putting all the measurements into one
+column (taking note which sample each measurement came
+from) then assigning a rank to each value
+▶ The sum of the ranks in each group is then computed, if the
+samples are similar in location then the rank sums will be
+similar.
+For more see page 96 of Crawley.
+46/ 46
+Week 3 - Learning Outcomes
+This week after the lecture, the lab and the independent practice
+you should be:
+▶ able to express the NULL and alternative hypothesis for
+testing
+▶ able to interpret the results of hypothesis testing
+▶ familiar with the approaches to run hypothesis tests for
+different situations (mean, proportion, normality, two means
+and two variances)
+▶ In the lab you will practice using R to do hypothesis testing
+▶ next week dealing with count data and table analysis
+This week’s material is also covered in chapter 6 of Crawley

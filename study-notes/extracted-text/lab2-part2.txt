@@ -1,0 +1,78 @@
+CS5701(Quantitative Data Analysis)
+Lab 2: Independent Practice
+The aim of this part of the lab exercise is to give you practical experience in working with confidence
+intervals in R Studio.
+This independent practice is not assessed and does not need to be submitted - work through it at
+your own pace, and ask us (or the GTAs) for help at any point.
+1 Confidence Intervals
+1. Open R Studio and open a new project
+2. Save the auto-mpg.csv file in the same folder as this new project
+3. Open a new R Markdown file to use for this analysis
+4. Read in the auto-mpg.csv data set into your new R markdown file
+5. Explore the data (using summary statistics and plots) and check which columns from the
+continuous variables look normally distributed
+6. Compute a 95% confidence interval for the mean for one of the variable that appears to be
+normally distributed
+7. The model years range from the 70s and the 80s. What proportion of cars are from the 80s?
+8. Compute a 90 % confidence interval for the proportion of cars from the 80s?
+9. Change the confidence level and track what happens to the width of the confidence interval
+for 6. and 8.
+Optional Extension A: Compute the confidence intervals for the mean using the ”bootstrap method”
+(for details and sample code see p. 62 of Statistics: an introduction using R, M. Crawley)
+About the data Dataset source: UCI Machine Learning Repository
+• mpg: continuous
+• cylinders: multi-valued discrete
+• displacement: continuous
+• horsepower: continuous
+• weight: continuous
+• acceleration: continuous
+• model year: multi-valued discrete
+• origin: multi-valued discrete
+• car name: string (unique for each instance)
+1 QDA-lab2-part2
+2 Distributions - Optional Extension B
+1. Assume that among diabetics the fasting blood level of glucose is approximately normally
+distributed with a mean of 105 mg per 100 ml and a standard deviation of 9mg per 100ml.
+(a) Plot the density function for this distribution.
+(b) What proportion of diabetics have levels between 90 and 125 mg per 100ml? (This
+quantity is represented by the area under the normal curve between x=90 and x=125)
+(c) You should see from the plot that most of the area under the normal curve is contained
+between the two vertical lines. Therefore we should expect that the proportion of diabetics
+with levels between 90 and 125 mg per 100 ml to be high. Use the pnorm function to
+calculate this proportion. (you may need to use it twice)
+(d) What level cuts off the lower 10% of diabetics? (hint: use qnorm)
+2. Going back to the mpg data set from Section 1: using the acceleration variable, overlay
+a fitted Normal density curve on top of its histogram, using the sample mean and standard
+deviation of acceleration as the parameters for dnorm. Does the fitted curve look like a
+good match for the shape of the histogram? Try the same for weight or horsepower - does
+the fit still look reasonable?
+3 R code
+You may find this code useful to complete this worksheet:
+1 #t o r e a d i n a c s v f i l e
+2 x<−r e a d . c s v ( ” f i l e n a m e . c s v ” )
+3
+4 # t o e x p l o r e t h e c o n t e n t s o f t h e d a t a
+5 summary ( x )
+6 # c o n f i d e n c e i n t e r v a l f o r p r o p o r t i o n
+7 p r o p . t e s t ( x , n , p = NULL , c o n f . l e v e l = 0 . 9 5 )
+8
+9 #c o n f i d e n c e i n t e r v a l f o r mean
+10 t . t e s t ( x , c o n f . l e v e l = 0 . 9 )
+11 # f o r t h e b i n o m i a l d i s t r i b u t i o n
+12 # t h e p r o b a b i l i t y mass f u n c t i o n f o r a g i v e n number o f s u c c e s s e s $v$ , number o f
+t r i a l s $n$ and p r o b a b i l i t y o f s u c c e s s $p$
+13 dbinom ( v , n , p )
+14 #t h e c u m u l a t i v e d i s t r i b u t i o n f u n c t i o n f o r t h e same a s a b o v e
+15 pbinom ( v , n , p )
+16
+17 #F o r t h e Normal d i s t r i b u t i o n ( t h e PDF) i n o r d e r t o f i n d t h e y−v a l u e s
+c o r r e s p o n d i n g t o a r a n g e o f x v a l u e s $ ( a , b ) $
+18 #w i t h a mean o f $m$ and a s t a n d a r d d e v i a t i o n o f $ s d $
+19 dnorm ( x , mean=m, s d=s d )
+20 #t h e CDF f o r a g i v e n v a l u e o f x
+21 pnorm ( x , mean , s d )
+22 #t h e x v a l u e t h a t c o r r e s p o n d s t o a g i v e n CDF
+23 qnorm ( p , mean , s d )
+24 #f o r Z v a l u e t h e s t a n d a r d n o r m a l d i s t r i b u t i o n x v a l u e s :
+25 qnorm(1− s i g n i f i c a n c e l e v e l )
+2 QDA-lab2-part2

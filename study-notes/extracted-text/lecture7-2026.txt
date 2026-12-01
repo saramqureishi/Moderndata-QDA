@@ -1,0 +1,601 @@
+1/ 44
+[LECTURE 7] Analysis of Variance
+CS5701 - Quantitative Data Analysis
+Dr Isabel Sassoon
+Department of Computer Science
+Brunel University London
+isabel.sassoon AT brunel.ac.uk
+11th of November 2026
+2/ 44
+Lecture 7 - Housekeeping
+▶ I will start at 11:05 prompt so please be in the Lecture theatre
+promptly
+▶ Don’t forget to check in on SEAtS
+▶ The Lectures are being recorded - the recordings will be
+shared in Brightspace but it can take a few hours to make
+them available
+
+3/ 44
+Analysis of Variance and Linear Models - Learning
+Outcomes
+This week after the lecture, the lab and the independent practice
+you should be:
+▶ able to use R to build a linear model with a categorical
+explanatory variable, with a numerical explanatory
+variable, or with both, and interpret the results
+▶ apreciate that ANOVA and ANCOVA are the same linear
+model under different names
+▶ able to interpret the model output and detect issues with the
+model
+This week’s material is also covered in Chapter 8 (p 150-173) and Chapter 9 of Crawley, Statistics: An Introduction
+using R.
+4/ 44
+Recap on Linear Regression - duplicate (remove)
+▶ In linear regression we explored methods of estimating the
+linear relation between two numerical variables
+▶ specifically the explanatory variable was numerical, as well as
+the target or dependent variable
+▶ we covered model fit and diagnostics
+5/ 44
+Recap on Linear Regression
+▶ In linear regression we explored methods of estimating the
+linear relation between two numerical variables
+▶ specifically the explanatory variable was numerical, as well as
+the target or dependent variable
+▶ we covered model fit and diagnostics
+What happens if the dependent variable is still continuous BUT
+explanatory variable(s) are not numerical but categorical?
+6/ 44
+Categorical explanatory variables - example
+Data is available that measures the ozone levels for two gardens A
+and B.
+gardenA gardenB
+1 3 5
+2 4 5
+3 4 6
+4 3 7
+5 2 4
+6 3 4
+7 1 3
+8 3 5
+9 5 6
+10 2 5
+We want to test whether the two garden means are the same, in other
+words does the garden type (factor/explanatory variable) affect the
+distribution of the ozone levels?
+7/ 44
+Categorical explanatory variables
+▶ A categorical explanatory variable can go straight into a
+linear model, just like a numerical one
+▶ Categorical explanatory variables are often referred to as
+Factors or treatments
+▶ Textbooks call the case where all explanatory variables are
+categorical ANOVA: one-way for one factor, multi-way for
+more than one
+▶ It is still a linear model: lm(y ∼ factor)
+8/ 44
+Linear model vs. t-test
+When our data has a continuous dependent or target variable AND
+one categorical explanatory variable (with 2 levels a,b) then we
+have two options
+▶ Use a t-test with an H0 : µa = µb and H1 : µa ̸= µb
+▶ OR
+▶ We can use a linear model (what textbooks call one way
+ANOVA)
+9/ 44
+Garden example - the data in a different layout
+Let’s go back to the same example and explore it with a linear
+model
+ozone garden id
+1 3 A 1.00
+2 5 B 2.00
+3 4 A 3.00
+4 5 B 4.00
+5 4 A 5.00
+6 6 B 6.00
+These are the first few rows of the garden ozone data, but
+arranged in a different way.
+10/ 44
+Garden example continued
+Let’s start by simply plotting the data in the order it is recorded
+2
+4
+6
+5 10 15 20
+id
+ozone
+11/ 44
+Garden example continued
+To get a better idea of the variance of the data we can add a line
+at the mean ozone value
+2
+4
+6
+5 10 15 20
+id
+ozone
+We can see a lot of scatter, indicating a large variance in the ozone
+levels
+12/ 44
+Garden example continued
+To get a feel for the overall variance we can plot the mean value of
+ozone and add a vertical line between the values and the mean
+2
+4
+6
+5 10 15 20
+id
+ozone
+13/ 44
+Garden example continued
+In our data we have two types of garden (A and B) and their mean
+ozone levels are 3 and 5 respectively
+2
+4
+6
+5 10 15 20
+id
+ozone
+garden
+A
+B
+The aim is to determine whether the mean ozone level for garden
+B is significantly different than for garden A - or can what we see
+be the result of chance?
+14/ 44
+Garden example continued
+We can look at the residuals from each respective mean (Mean
+ozone level for garden A vs Garden B)
+If the means in the two gardens are not significantly different what
+should be the difference in the lengths of the red and black residual
+lines AND the green and red ones in the previous figure?
+15/ 44
+Garden example continued
+If the means were the same for both groups (Garden A and Garden
+B) then the lines on the RHS would be in the same y value as for
+the LHS plot. Hence the lengths of the residual lines would be the
+same.
+16/ 44
+Garden example continued
+If we assume that there is a difference between mean level of ozone
+between the two gardens then which of the total sum of the
+residual lines be larger? (the one from the two lines on the LHS
+OR the one from the one line on the RHS plot)
+17/ 44
+Garden example continued
+▶ If the individual means are different then the sum of the
+residuals will be smaller when computed from the two
+separate lines compared to computed from the single line.
+▶ or more formally when the means of different groups are
+significantly different then the sum of squares computed from
+the individual group means is smaller than the sum of squares
+from the overall mean
+▶ the significance of this difference is what is tested (this is the
+F-test in the lm output, and in the ANOVA table)
+18/ 44
+Categorical explanatory variable in R
+You can use the lm function, or aov, which fits the same model
+and presents it as an ANOVA table:
+
+19/ 44
+Linear model output in R
+▶ The F-statistic is significant (p-value) so there is a significant
+difference in the means between the two gardens
+▶ This output is similar to the linear regression one but in this
+case each level of the explanatory variable is treated as a
+separate 0/1 variable in the coefficients table, except the first
+one (the reference level) (GardenA in this case)
+20/ 44
+Same model, three names
+For the garden data, all three give the same answer:
+t . t e s t ( o z o n e ˜ g a r d e n , d a t a = ow , v a r . e q u a l = TRUE)
+# t = −3.873 , d f = 1 8 , p−v a l u e = 0 . 0 0 1 1 1 5
+summary ( lm ( o z o n e ˜ g a r d e n , d a t a = ow ) )
+# g a r d e n B E s t i m a t e 2 . 0 0 0 0 S t d . E r r o r 0 . 5 1 6 4 t v a l u e 3 . 8 7 3 Pr (>| t | ) 0 . 0 0 1 1 1
+# F−s t a t i s t i c : 15 on 1 and 18 DF , p−v a l u e : 0 . 0 0 1 1 1 5
+summary ( aov ( o z o n e ˜ g a r d e n , d a t a = ow ) )
+# Df Sum Sq Mean Sq F v a l u e Pr(>F )
+# g a r d e n 1 20 2 0 . 0 0 0 15 0 . 0 0 1 1 1
+# R e s i d u a l s 18 24 1 . 3 3 3
+▶ aov is lm with the output laid out as an ANOVA table
+21/ 44
+How does a category go into a model?
+▶ R turns each factor into 0/1 columns (dummy variables);
+the first level is the reference level
+▶ the model is then just ozone = β0 + β1 × gardenB + ε
+▶ β0 = mean of garden A (3), β1 = difference between B and A
+(2)
+▶ a numerical variable is added in the same way: lm(y ∼
+factor + x)
+22/ 44
+What’s in a name?
+Explanatory variables Textbook name R
+one numerical linear regression lm(y ∼ x)
+categorical only ANOVA lm(y ∼ f)
+numerical and categorical ANCOVA lm(y ∼ x + f)
+▶ You will see the words ANOVA and ANCOVA in books,
+papers and software menus
+▶ In this module (and in the coursework and exam) we describe
+all of these as linear models
+▶ you wont need to differentiate between ANOVA or ANCOVA,
+rather focus on the variable types in order to justify the
+approach you take.
+23/ 44
+Diagnostics
+As with linear
+regression there are
+some visual checks
+to perform:
+▶ consistency of
+variance
+▶ normality of
+errors
+3.0 3.5 4.0 4.5 5.0
+−2 −1 0 1 2
+Fitted values
+Residuals
+Residuals vs Fitted
+13
+8
+14
+−2 −1 0 1 2
+−1 0 1 2
+Theoretical Quantiles
+Standardized residuals
+Normal Q−Q
+13
+8
+14
+3.0 3.5 4.0 4.5 5.0
+0.0 0.4 0.8 1.2
+Fitted values
+Standardized residuals Scale−Location
+13 814
+24/ 44
+Diagnostics
+▶ The first plot shows the
+variances are identical in the
+two gardens
+▶ The second plot shows a
+relatively straight line on the
+q-q plot, non-normality is
+not an issue here
+▶ In the third plot there is a
+different scale view of the
+residuals vs fitted values,
+here we are looking out for
+constant variance
+3.0 3.5 4.0 4.5 5.0
+−2 −1 0 1 2
+Fitted values
+Residuals
+Residuals vs Fitted
+13
+8
+14
+−2 −1 0 1 2
+−1 0 1 2
+Theoretical Quantiles
+Standardized residuals
+Normal Q−Q
+13
+8
+14
+3.0 3.5 4.0 4.5 5.0
+0.0 0.4 0.8 1.2
+Fitted values
+Standardized residuals Scale−Location
+13 814
+25/ 44
+Categorical explanatory variable - so far
+▶ When we only have one explanatory variable with two levels,
+then the linear model (ANOVA) is equivalent to using a t-test
+▶ the linear model becomes invaluable when explanatory
+variables have multiple levels AND when there are more
+than one explanatory variable
+▶ As always it is important to plot the data, and boxplots are
+very useful for data that is suitable for ANOVA
+26/ 44
+Over to you: same model?
+Assuming we have data about apple crop yield (in kg per hectare)
+across 25 farms, as well as the type of fertiliser used and the size of
+the plot.
+Question. For farms using one of two fertilisers, A or B, which of
+the following fit the same model?
+1. lm(yield ∼ fertiliser)
+2. aov(yield ∼ fertiliser)
+3. t.test(yield ∼ fertiliser)
+a) 1 and 2 only
+b) 1 and 3 only
+c) 2 and 3 only
+d) 1, 2 and 3
+27/ 44
+Over to you: same model? : answer
+d) 1,2 and 3
+▶ aov fits the same linear model as lm, and presents it as an
+ANOVA table
+▶ with two groups the t-test gives the same result: the
+t-statistic squared is the F-statistic
+▶ if there are three fertilisers then a) 1 and 2 only
+28/ 44
+More than one categorical variable (multi-way ANOVA)
+▶ So far our example has only had one explanatory categorical
+variable
+▶ Now we can look at situations where there are two or more
+factors, and each of the factors has two or more levels
+▶ It is also possible to look at replications for each combination
+of factors
+▶ This enables us to investigate interactions where the
+response to one factor depends on the level of another factor
+▶ Chapter 9 of ”Statistics and Introduction using R” has a
+worked example
+29/ 44
+Numerical AND categorical: ANCOVA is a linear model
+▶ Analysis of Covariance (ANCOVA) is the traditional name
+for a linear model that combines categorical and numerical
+explanatory variables
+▶ the response variable is numeric (or continuous) and there is
+at least one categorical and one numerical explanatory
+variable
+▶ without an interaction the model fits one slope and a different
+intercept for each level of the categorical variable; with an
+interaction each level also gets its own slope
+▶ the R code is the same as before: lm(y ∼ x + z) or lm(y
+∼ x * z)
+Figures taken from Crawley - p190/191
+30/ 44
+Numerical and categorical - an example
+▶ If we have data about student exam grade (exam), coursework
+grade (current grade)and the technique (technique) they
+use to study
+▶ We may want to test: does a higher coursework grade
+(current grade) mean a higher exam grade (exam)?
+▶ We may also want to see what the effect of the different study
+technique (technique)?
+31/ 44
+Numerical and categorical - visualising the data
+70
+75
+80
+85
+90
+95
+70 80 90
+current_grade
+exam
+Exam vs Coursework Grade
+70
+75
+80
+85
+90
+95
+A B C
+technique
+exam
+Exam by study technique
+70
+80
+90
+A B C
+technique
+current_grade
+Coursework grade by study technique
+32/ 44
+Numerical and categorical - the categorical variable only
+▶ the dependent variable in this data is the exam grade and
+the categorical explanatory variable is the study
+technique
+▶ let’s start by looking at the model with only the categorical
+variable
+C a l l :
+lm ( f o r m u l a = g r a d e s $exam ˜ g r a d e s $ t e c h n i q u e )
+. . .
+C o e f f i c i e n t s :
+E s t i m a t e S t d . E r r o r t v a l u e Pr (>| t | )
+( I n t e r c e p t ) 8 8 . 7 7 9 1 . 1 6 0 7 6 . 5 2 8 < 2 e−16 ∗∗∗
+g r a d e s $ t e c h n i q u e B −4.781 1 . 6 4 1 −2.914 0 . 0 0 4 5 3 ∗∗
+g r a d e s $ t e c h n i q u e C −8.430 1 . 6 4 1 −5.138 1 . 6 8 e−06 ∗∗∗
+R e s i d u a l s t a n d a r d e r r o r : 6 . 3 5 4 on 87 d e g r e e s o f f r e e d o m
+M u l t i p l e R−s q u a r e d : 0 . 2 3 3 9 , A d j u s t e d R−s q u a r e d : 0 . 2 1 6 3
+F−s t a t i s t i c : 1 3 . 2 8 on 2 and 87 DF , p−v a l u e : 9 . 2 5 8 e−06
+We can see that the technique does have a significant effect
+33/ 44
+Numerical and categorical - adding the numerical variable
+▶ now let’s add the numerical current grade to the same
+model
+C a l l :
+lm ( f o r m u l a = g r a d e s $exam ˜ g r a d e s $ t e c h n i q u e + g r a d e s $ c u r r e n t g r a d e )
+. . .
+C o e f f i c i e n t s :
+E s t i m a t e S t d . E r r o r t v a l u e Pr (>| t | )
+( I n t e r c e p t ) 9 3 . 3 3 2 9 3 6 . 6 3 6 0 2 1 4 . 0 6 5 < 2 e−16 ∗∗∗
+g r a d e s $ t e c h n i q u e B −4.78303 1 . 6 4 5 4 7 −2.907 0 . 0 0 4 6 4 ∗∗
+g r a d e s $ t e c h n i q u e C −8.51025 1 . 6 4 9 4 9 −5.159 1 . 5 7 e−06 ∗∗∗
+g r a d e s $ c u r r e n t g r a d e −0.05561 0 . 0 7 9 7 7 −0.697 0 . 4 8 7 6 1
+R e s i d u a l s t a n d a r d e r r o r : 6 . 3 7 3 on 86 d e g r e e s o f f r e e d o m
+M u l t i p l e R−s q u a r e d : 0 . 2 3 8 2 , A d j u s t e d R−s q u a r e d : 0 . 2 1 1 6
+F−s t a t i s t i c : 8 . 9 6 4 on 3 and 86 DF , p−v a l u e : 3 . 1 3 e−05
+Here we obtain a similar conclusion: it’s the technique that
+explains the grade, not the coursework grade.
+34/ 44
+Numerical and categorical - the numerical variable only
+▶ we can check that a simple linear regression model using only
+the coursework grade as an explanatory variable does indeed
+confirm that there is no plausible linear relationship (see
+below)
+▶ we could also check for interactions - for example using
+lm(exam current grade* technique)
+Estimate Std. Error t value Pr(>|t|)
+(Intercept) 83.4913 7.4155 11.26 0.0000
+grades$current grade -0.0014 0.0944 -0.01 0.9881
+this model above has a tiny R squared and a p-value of 0.9881. Clearly
+the current grade does not help explain much of the variation in the
+exam grade.
+35/ 44
+Ablation tests - another example
+▶ An ablation switches off one component of a system, re-runs
+the evaluation and compares the performance with the full
+system: does this component matter, or is the improvement
+just noise?
+▶ Typical for agentic pipelines. Our example: an LLM with
+three optional components (dashed), each of which can be
+switched off
+▶ Statistically this is a linear model: the score is the response,
+the components (on/off) are categorical explanatory variables,
+and an ablation test is a comparison of nested models
+Question Retriever Planner LLM drafts answer Reflection Answer
+finds documents
+R
+splits into steps
+P
+checks the answer
+F
+Dashed = optional component (ablated by switching it off). R, P, F are the labels
+used in the results plots.
+36/ 44
+Ablation example: the scenario
+A question-answering agent has three optional components:
+▶ retrieval: retrieves documents before answering
+▶ planner: breaks the question into steps
+▶ reflection: checks its own answer before returning it
+Each of the 8 on/off configurations is run on the same 30
+benchmark tasks (240 runs). The response is a rubric score (0 to
+100); each task also has a difficulty (1 to 10). (Simulated
+data.)
+t a s k i d d i f f i c u l t y r e t r i e v a l p l a n n e r r e f l e c t i o n s c o r e
+1 9 o f f o f f o f f 4 7 . 8
+1 9 o f f o f f on 5 2 . 5
+1 9 o f f on o f f 5 6 . 3
+1 9 o f f on on 4 6 . 8
+1 9 on o f f o f f 5 8 . 2
+37/ 44
+Ablation example: all configurations
+40
+60
+80
+Full −F −P−F −P −R−P −R−F −R −R−P−F
+Components removed (R = retrieval, P = planner, F = reflection)
+Rubric score
+Labels show what was removed: Full = nothing removed, -R = no
+retrieval, -R-P = no retrieval and no planner... Mean score of the full
+pipeline is about 71.
+38/ 44
+One-component ablation: Full vs. no retrieval
+Keep the planner and reflection on, and compare the full pipeline
+with the pipeline without retrieval (60 runs). With "on" as the
+reference level, the coefficient is the cost of removing the
+component.
+lm ( s c o r e ˜ r e t r i e v a l , d a t a = s u b s e t ( r u n s , p l a n n e r == ” on ” & r e f l e c t i o n == ” on ” ) )
+C o e f f i c i e n t s :
+E s t i m a t e S t d . E r r o r t v a l u e Pr (>| t | )
+( I n t e r c e p t ) 7 1 . 3 9 3 1 . 7 9 6 3 9 . 7 6 0 < 2 e−16 ∗∗∗
+r e t r i e v a l o f f −14.253 2 . 5 3 9 −5.613 5 . 8 7 e−07 ∗∗∗
+▶ removing retrieval costs about 14 points (a two group
+comparison, like the garden example)
+▶ but this ignores the other two components. What if the effect
+of one depends on another?
+39/ 44
+Factorial ablation: all components at once
+lm ( s c o r e ˜ r e t r i e v a l ∗ p l a n n e r ∗ r e f l e c t i o n , d a t a = r u n s )
+C o e f f i c i e n t s :
+E s t i m a t e S t d . E r r o r t v a l u e Pr (>| t | )
+( I n t e r c e p t ) 7 1 . 3 9 3 1 . 8 3 2 3 8 . 9 7 8 < 2 e−16 ∗∗∗
+r e t r i e v a l o f f −14.253 2 . 5 9 0 −5.503 9 . 8 7 e−08 ∗∗∗
+p l a n n e r o f f −6.353 2 . 5 9 0 −2.453 0 . 0 1 4 9 ∗
+r e f l e c t i o n o f f −2.023 2 . 5 9 0 −0.781 0 . 4 3 5 5
+r e t r i e v a l o f f : p l a n n e r o f f 6 . 8 5 7 3 . 6 6 3 1 . 8 7 2 0 . 0 6 2 5 .
+r e t r i e v a l o f f : r e f l e c t i o n o f f 2 . 0 4 7 3 . 6 6 3 0 . 5 5 9 0 . 5 7 6 9
+p l a n n e r o f f : r e f l e c t i o n o f f 2 . 1 4 3 3 . 6 6 3 0 . 5 8 5 0 . 5 5 9 1
+r e t r i e v a l o f f : p l a n n e r o f f : r e f l e c t i o n o f f −4.463 5 . 1 8 1 −0.862 0 . 3 8 9 8
+R e s i d u a l s t a n d a r d e r r o r : 1 0 . 0 3 on 232 d e g r e e s o f f r e e d o m
+M u l t i p l e R−s q u a r e d : 0 . 2 5 8 5 , A d j u s t e d R−s q u a r e d : 0 . 2 3 6 2
+▶ the intercept is the full pipeline; each coefficient is the
+change when a component is removed, with the others on
+▶ many terms and noisy estimates: R2 is only 0.26
+40/ 44
+Interactions: components that depend on each other
+56
+60
+64
+68
+on off
+Retrieval
+Mean rubric score
+Planner
+on
+off
+▶ With retrieval on, switching
+the planner off costs about
+5 points
+▶ With retrieval off, the
+planner makes almost no
+difference
+▶ Not parallel lines = an
+interaction
+▶ Removing one component
+at a time
+(one-factor-at-a-time
+ablation) would miss this
+41/ 44
+Ablation test: is reflection needed?
+Compare the model without any reflection terms (reduced)
+with the full model:
+r e d u c e d <− lm ( s c o r e ˜ r e t r i e v a l ∗ p l a n n e r , d a t a = r u n s )
+f u l l <− lm ( s c o r e ˜ r e t r i e v a l ∗ p l a n n e r ∗ r e f l e c t i o n , d a t a = r u n s )
+anova ( r e d u c e d , f u l l )
+Res . Df RSS Df Sum o f Sq F Pr(>F )
+1 236 23490
+2 232 23350 4 1 4 0 . 7 5 0 . 3 4 9 6 0 . 8 4 4 1
+▶ removing reflection (and its 4 interaction terms) does not
+significantly increase the residual sum of squares
+▶ p = 0.84: no evidence that reflection helps. Absence of
+evidence is not evidence of absence: a bigger benchmark
+may find a small effect
+42/ 44
+Adding a covariate: task difficulty
+40
+60
+80
+2.5 5.0 7.5 10.0
+Task difficulty (1 = easy, 10 = hard)
+Rubric score
+Retrieval
+on
+off
+▶ Scores fall steadily as tasks
+get harder, in every
+configuration
+▶ Much of the noise in the
+previous model was just
+task difficulty
+▶ Difficulty is a numerical
+explanatory variable, so it
+goes into the same linear
+model (this is what
+textbooks call ANCOVA)
+43/ 44
+Ablation with the covariate
+lm ( s c o r e ˜ r e t r i e v a l ∗ p l a n n e r + r e f l e c t i o n + d i f f i c u l t y , d a t a = r u n s )
+C o e f f i c i e n t s :
+E s t i m a t e S t d . E r r o r t v a l u e Pr (>| t | )
+( I n t e r c e p t ) 8 3 . 4 8 0 1 . 0 6 2 7 8 . 6 2 4 < 2 e−16 ∗∗∗
+r e t r i e v a l o f f −13.230 1 . 0 9 5 −12.087 < 2 e−16 ∗∗∗
+p l a n n e r o f f −5.282 1 . 0 9 5 −4.825 2 . 5 2 e−06 ∗∗∗
+r e f l e c t i o n o f f −1.044 0 . 7 7 4 −1.349 0 . 1 7 8 6 0
+d i f f i c u l t y −2.657 0 . 1 3 0 −20.439 < 2 e−16 ∗∗∗
+r e t r i e v a l o f f : p l a n n e r o f f 4 . 6 2 5 1 . 5 4 8 2 . 9 8 8 0 . 0 0 3 1 1 ∗∗
+R e s i d u a l s t a n d a r d e r r o r : 5 . 9 9 5 on 234 d e g r e e s o f f r e e d o m
+M u l t i p l e R−s q u a r e d : 0 . 7 3 2 9 , A d j u s t e d R−s q u a r e d : 0 . 7 2 7 2
+▶ R2 rises from 0.26 to 0.73 and the standard errors shrink
+▶ retrieval and the planner earn their place, and so does their
+interaction (p = 0.003); reflection still does not
+44/ 44
+Summary
+▶ This week we saw that one linear model covers categorical
+explanatory variables (ANOVA), numerical ones (regression)
+and both together (ANCOVA)
+▶ In the labs you will practice this in R
+▶ Next week: Multiple Regression
+This week’s material is also covered in Chapter 8 (p 150-173) and Chapter 9 of Crawley, Statistics: An Introduction
+using R.

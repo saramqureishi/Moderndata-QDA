@@ -1,0 +1,41 @@
+CS5701(Quantitative Data Analysis)
+Lab 9: Part 2
+The aim of this part of the lab exercise is to give you practical experience in Logistic regression
+analysis using R Studio.
+1 Logistic Regression
+In this lab we will be using the Titanic dataset (https://www.kaggle.com/c/titanic/data). This
+data is used as a benchmark for many competitions. We will use two versions: the first csv (titanic-
+analysis.csv) contains a subset of the columns and the second one has all columns (titanic-all-
+cols.csv). The second data set is the one used for the Titanic: Machine Learning from Disaster
+Competition.
+The data includes the following variables:
+• PassengerId
+• Survived (1= survived, 0 = died)
+• Pclass - Passenger’s travel class
+• Name
+• Sex
+• Age in Years
+• SibSp - number of siblings / spouses aboard the Titanic
+• Parch - number of parents / children aboard the Titanic
+• Ticket - ticket number
+• Fare - passenger fare
+• Cabin - cabin number (if known)
+• Embarked - the port of embarking (C = Cherbourg, Q = Queenstown, S = Southampton)
+1. Load the titanic-analysis.csv data into an R Studio.
+2. Check whether there are any data quality issues with the data. Confirm the variables that are
+categorical and numerical/continuous and that R has read them in appropriately.
+3. Explore the data and provide the following:
+(a) a brief explanation of your approach to exploring this data set
+(b) three elements (graphical/numerical/textual/tabular) that you find most informative and
+explain why
+1 QDA-lab9-part2
+4. Model the likelihood of a passenger surviving. Use the appropriate model to check which
+of the explanatory variables ( gender, age and fare paid) affect the likelihood of surviving?
+Explain your plan, assumptions and relationships you uncover (model interpretation).
+5. What are the odds ratio for Male vs Female passengers?
+6. OPTIONAL: Load the titanic-all-cols.csv data. Explore this additional data, and see if
+you can enrich your Logistic Regression model (HINT: repeat steps 2 and 4 on this new data).
+2 Practice Questions
+HERE IS THE LINK to a set of revision questions. Make time to go through them ahead of next
+week’s lecture. In the second half of next week’s lecture we will discuss the answers.
+2 QDA-lab9-part2
