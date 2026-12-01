@@ -21,6 +21,7 @@
 - `CS5802_Study_Notes.md`: detailed notes on all lectures, tagged [SLIDES] / [GENERAL] / [PAPER], plus Section B templates and the facts of the practice paper's output.
 - `Lecture9_Logistic_Regression_Notes.md`: detailed Lecture 9 notes.
 - `Taught_Topics_1-3.md`: what has been explained so far and the pending Topic 3 questions.
+- `Topic2_Samples_and_CIs_Detailed_Notes.md`: detailed, updated notes from the Topic 2 redo (lessons 2A-2D done; final re-quiz pending). Update this file as lessons proceed.
 
 ## Course content gaps (not in the repo, so notes are general knowledge only)
 - Modern Data Week 5 (data quality, cleaning, imputation), Week 7 (presenting data), Week 9 (sentiment analysis), Week 10 (PCA and autoencoders). The student confirmed these are not yet covered by the course. The repo's "Lecture 7" file is the NLP lecture, though the study guide lists NLP as Week 8; the numbering looks inconsistent.
