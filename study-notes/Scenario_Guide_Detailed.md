@@ -283,4 +283,159 @@ F-statistic: 54.91 on 3 and 107 DF, p-value < 2.2e-16
 ---------------------------------------------------------------------
 
 ## Progress log
-- Parts 1 to 6 written. Parts for Modern Data (R basics, reproducibility, FAIR, rich data), NLP, sentiment analysis, PCA and Section B templates are NOT yet in this file. They will be added as we go.
+- Parts 1 to 6 written first; Parts 9 to 14 added later (see end of file).
+
+
+---------------------------------------------------------------------
+---------------------------------------------------------------------
+
+# PART 9. EVERY exam wording for CI width (read this as a list)
+
+The only formula you need: **width = 2 x multiplier x s / sqrt(n)**. Ask three things: (1) did the multiplier change? (confidence level, z vs t) (2) did s change? (3) did n change?
+
+| Exam wording | Answer | Why |
+|---|---|---|
+| "Sample size gets bigger" | narrower | SE smaller |
+| "Sample size gets smaller" | wider | SE bigger |
+| "Higher confidence level (95% -> 99%)" | wider | bigger multiplier |
+| "Lower confidence level (95% -> 90%)" | narrower | smaller multiplier |
+| "More variable data / larger SD" | wider | SE bigger |
+| "Less variable data / smaller SD" | narrower | SE smaller |
+| "Use t instead of z" | wider | bigger multiplier |
+| "Use z instead of t" (large n) | about the same, slightly narrower | |
+| "Collect 4x as much data" | half as wide | sqrt(4) = 2 |
+| "Collect 100 more (n 25 -> 125)" | narrower (by what factor: sqrt(5) = 2.2) | |
+| "Same data, same level, same n" | same | |
+| "Bigger n AND higher confidence" | cannot say without numbers | opposite effects |
+| "CI for a different sample of the same size" | different centre, similar width | each sample has its own mean |
+| "Does the CI get narrower if we collect biased data in bulk?" | narrower, but still wrong | size reduces random error, not bias |
+| "Margin of error halves" | n was multiplied by 4 | |
+| "CI (6.2, 7.4): find the mean and margin" | mean 6.8, margin 0.6 | (lower + upper)/2 and (upper - lower)/2 |
+
+---------------------------------------------------------------------
+
+# PART 10. Every graph / summary combination (what comes for what)
+
+| Variables | Graph | Summary | Do NOT use |
+|---|---|---|---|
+| 1 categorical (nominal/binary) | bar chart (pie chart acceptable) | frequency table, proportions | histogram, boxplot, mean, SD |
+| 1 categorical, ordinal | bar chart IN ORDER | frequency, cumulative frequency | histogram, mean |
+| 1 numerical continuous | histogram, boxplot | mean/median, SD/IQR, range | pie chart, bar chart |
+| 1 numerical discrete (counts) | bar chart or histogram | mean/median, SD | pie chart |
+| numerical by category (hours by course) | side-by-side boxplots, histograms per group | mean/median per group | one pie chart; bar chart of IDs |
+| 2 numerical | scatter plot | correlation r | boxplot, pie chart |
+| 2 categorical | contingency table, grouped or stacked bar chart | counts, row/column proportions | scatter plot, correlation |
+| numerical over time [GENERAL] | line plot | trend | pie chart |
+| model residuals | residual plots (the 4 plots) | | |
+- Pie chart: only for ONE categorical variable and few categories.
+- Bar chart of counts per category shows counts, NOT the distribution of a numeric variable.
+- Histogram: continuous only. Don't join the bars: bins are touching.
+- Boxplot shows: median line, box = Q1 to Q3, whiskers, dots = outliers (beyond 1.5 x IQR). Use it to compare groups.
+- Measures of location: mean, median, mode. Spread: range, IQR, SD, variance. Not mixed up.
+- Variance is in squared units. SD is in the original units.
+- Presenting data [GENERAL, week 7 not in repo]: label axes with units, honest scales, show uncertainty (CI), don't join unordered categories with a line, don't use 3D or too many colours.
+
+---------------------------------------------------------------------
+
+# PART 11. Modern Data (CS5702) from your slides
+
+**Rich data [SLIDES W2]**
+- 4 Vs: Volume, Variety, Velocity, Veracity (quality and trustworthiness).
+- Data kinds: structured vs unstructured; temporal vs spatial; human vs machine; static vs streaming; public vs private.
+- A database is a collection of tables. Join them into one rectangular data frame (rows = observations, columns = variables).
+- R holds data in RAM: need about 2x RAM compared with raw size. Solutions for big data: `bigmemory`, `ff`, `data.table`, parallel computing.
+
+**Engineering or hacking [SLIDES W3]**
+- NHS COVID case: results stored in an old .xls file with a row limit (about 65K); cases past it were silently dropped. Lesson: tools have limits, check them.
+- **Reproducible** = same data + same code gives the same result. **Replicable** = new data gives similar findings.
+- **FAIR** = Findable, Accessible, Interoperable, Reusable.
+- **Metadata** = data about data (meaning of each variable, units, valid ranges, date format). Without it you get "mystery data sets".
+- Good code: readable names, comments, layout, user-defined functions (reuse, change in one place). A function has a name, arguments, a body, and a return value.
+- `install.packages()` once; `library()` every session.
+- Keep raw data read-only. Use RStudio projects. Consider GitHub for version control.
+- Generative AI writes plausible code that can be wrong; you must understand enough to check it.
+
+R basics to recognise: `str()` shows variable types; `summary()` shows ranges, counts and NAs; `dim()` rows x columns; `na.omit()` deletes rows with NAs; `read.csv()` / `write.csv()`; `head()`; `$` selects a column. `str` says what kind of box a column is; `summary` says what is inside the boxes.
+
+---------------------------------------------------------------------
+
+# PART 12. NLP (text) from your slides (CS5702 Lecture 7 file)
+
+- NLP turns unstructured text into structured numbers. Tasks: sentiment analysis, named entity recognition (NER), translation, summarisation, question answering, speech to text, OCR.
+- **Pipeline:** (1) pre-process (lower case, punctuation, stop words, stemming/lemmatisation), (2) tokenise, (3) vectorise (one-hot, TF, TF-IDF, embeddings), (4) model.
+- **Corpus** = collection of texts. **Document** = one text. **Token** = a unit, usually a word.
+- **N-gram** = N neighbouring tokens. X words give X - (N - 1) n-grams. 6 words: 5 bigrams, 4 trigrams.
+- **Stop words** = common filler words (is, of, the). Adapt the list to your topic.
+- **Stemming** chops endings by rules (fast, may give non-words: studies -> studi). **Lemmatisation** gives the dictionary form (went -> go, mice -> mouse).
+- Supervised text classification: labelled examples (past tickets), train/test split (e.g. 70/30), evaluate on unseen data.
+- Regression predicts a number. Classification predicts a class.
+- R tidytext: `unnest_tokens` (one token per row, lower-cased, punctuation removed), `anti_join(stop_words)`, `count(word, sort = TRUE)`.
+- Word cloud: quick first impression; sizes are hard to compare and long words look bigger. Bar chart: exact counts.
+
+**General knowledge (not in your repo) [GENERAL]**
+- *Sentiment analysis:* score text as positive/negative/neutral, usually with a lexicon (word list with scores) or a model. Weak on negation ("not good"), sarcasm, context.
+- *PCA:* combines many correlated variables into a few uncorrelated components that keep most of the variance. Look at the proportion of variance explained (scree plot). *Autoencoders:* a neural network version that compresses and reconstructs data.
+- *Data quality / imputation:* kinds of problem: invalid (impossible), implausible, missing, inconsistent, duplicated. Mean imputation keeps the mean, shrinks the spread, weakens correlations, can create impossible values (1.5 children). Alternatives: median, regression, multiple imputation, or leave as NA and report it.
+- *Outliers:* z-score (far from the mean in SDs), boxplot rule (beyond 1.5 x IQR). ANOVA is not an outlier method. Unusual is possible; impossible is an error.
+
+---------------------------------------------------------------------
+
+# PART 13. Section B templates (written answer, graded F to A*)
+
+Always: **state assumptions, quote numbers, give reasons.** Match length to marks. No code, no new calculations.
+- *Describe the data:* number of rows and columns, each variable's type and meaning, ranges and typical values, category counts and balance, missing values, relationships (r), one sentence of overall context.
+- *Data quality problems:* for each: **which column, how many, why it is a problem, what you would do.** Use the categories: impossible, implausible, missing, inconsistent, duplicated.
+- *Further checks:* by variable: is id unique; are labels consistent (typos); hidden codes (99, -999); impossible or suspicious values; duplicated rows; units and definitions in the metadata; outliers; is the sample representative; why values are missing.
+- *Interpret a test (e.g. Welch t-test):* what is compared, what the plot shows, the statistic, p-value and CI (and direction), significant or not, how big, assumptions (independent groups, roughly Normal), caveats (not causal, not adjusted).
+- *Judge a model (e.g. lm):* what is the response and the predictors, why is the model type appropriate, what each coefficient means (sign, size, p-value), fit (R-squared), what is questionable (a non-significant variable, missing data, outliers).
+- *Diagnostics:* for each plot say what you see, what it means, and how to improve (transform, add a term, remove or investigate points).
+- *Which analysis for a new question:* name the variables and their types, then the model or test, then assumptions.
+
+---------------------------------------------------------------------
+
+# PART 14. TRAP BANK: "you can go wrong here, so check this"
+
+Format: SITUATION -> the slip -> the check -> the correct move.
+
+1. **Question shows a number computed from a sample** -> you call it a confidence level or a parameter -> check: "was it calculated from the sample?" -> statistic.
+2. **SE** -> you divide by n, or forget the square root -> check: square-root n first -> SE = s/sqrt(n). (Correct SE for s = 4.9, n = 30 is 0.89, not 0.16.)
+3. **"How many times bigger must n be to halve the margin?"** -> you say 2 -> check: sqrt -> answer 4.
+4. **"A statement about 95% CI"** -> you pick one that talks about the sample mean or the people -> check: "is it about the population mean and about repeated samples?" -> choose the repeated-sampling statement.
+5. **"True proportion"** -> you think it cannot exist -> it is the unknown parameter; the CI is our way of capturing it.
+6. **"Select ALL that apply"** -> you stop at one answer -> check every option, one at a time. (Categorical summaries: frequency table, proportion, bar chart. All three.)
+7. **A "technically true" option vs the textbook definition** -> you pick the odd true-sounding one -> choose the option that states what the method is FOR.
+8. **p-value and distance from the claim** -> you say "far from the claim means do not reject" -> check: far = big test statistic = small p = REJECT.
+9. **Comparing p with alpha** -> you ignore a stricter alpha -> check: reject only if p <= alpha. p = 0.0252: reject at 0.05, NOT at 0.01.
+10. **"Do not reject H0"** -> you write "H0 is true" -> write "not enough evidence against H0".
+11. **p-value meaning** -> you say it is the probability H0 is true -> write "probability of a result this extreme IF H0 is true".
+12. **Writing H0/H1** -> you put the new sample value in H0 -> H0 = the claimed/old value with "=", H1 = your suspicion.
+13. **Two groups: paired or independent?** -> you guess -> check: same people twice = paired; different people in each group = independent.
+14. **Three groups** -> you pick a single t-test -> use ANOVA.
+15. **Counts in a table** -> you pick t-test or ANOVA -> chi-squared (or Fisher if any expected count < 5).
+16. **chi-squared not significant** -> you say "proved independent" -> "no evidence of an association".
+17. **R-squared 0.6062** -> you call it 54% or 6% -> it is 60.6%. Use "Multiple R-squared" or adjusted, and say which.
+18. **Regression sign** -> you read size only -> the sign of the estimate gives the direction; the p-value gives the evidence.
+19. **Model choice** -> you pick logistic because of a categorical explanatory variable -> only a categorical (binary) DEPENDENT variable needs logistic.
+20. **"Odds ratio" below 1** -> you say odds rise -> OR < 1 = odds fall.
+21. **Skew** -> you mix up left and right -> the tail side names the skew. Right-skew: mean > median. Left-skew: mean < median.
+22. **Adding a constant to all values** -> you change the SD -> the mean shifts by that constant, SD unchanged. Multiplying changes SD by the same factor.
+23. **SD vs variance** -> you quote the wrong units -> SD in original units, variance in squared units.
+24. **Quartiles** -> you confuse the rank (position) with the value -> position = 1 + (k/100)(n - 1), then read the value at that rank.
+25. **SD arithmetic** -> you subtract neighbouring values -> use distances from the MEAN, then square, add, divide by n - 1, square-root.
+26. **Histogram for a category** -> histograms are for continuous data. Bar chart for categories.
+27. **Pie/bar chart of a numeric variable** -> no. Histogram or boxplot.
+28. **Scatter plot with a category** -> a scatter plot needs two numeric variables.
+29. **A claimed value inside the CI** -> you write "the claim is the same / proven" -> write "we cannot rule it out".
+30. **Claimed value just outside the CI (50 vs upper bound 48.6)** -> you say "close, so supported" -> outside = evidence against.
+31. **Large sample, p tiny, effect size tiny** -> you call it an error -> it is significant but possibly not important.
+32. **Mean imputation** -> you say it keeps everything -> it keeps the mean, shrinks the spread, can create impossible values.
+33. **Arithmetic order** -> 3 + 2 x 5 = 13, not 25.
+34. **Predicted value vs change in prediction** -> "predicted y at x" = a + bx. "Change in y when x changes" = slope x change in x.
+35. **t is narrower for small n** -> NEVER. t is wider.
+36. **Voluntary response poll** -> you say the sample is too small -> the problem is bias (self-selection), not size.
+37. **Quick check before submitting any MCQ:** name the variable types, name what is asked (describe/estimate/test/model), pick from the tables above, then check each wrong option and say why it is wrong.
+
+---------------------------------------------------------------------
+
+## Progress log (updated)
+- Parts 1 to 14 written. Not yet in this file: worked answers to the rest of set 2 (Q7 to Q10) in the "answer / why not the others" format, and Week 10 set (written in chat, to be added).
