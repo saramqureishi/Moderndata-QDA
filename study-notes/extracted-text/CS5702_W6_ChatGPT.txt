@@ -1,0 +1,138 @@
+--- page 1 ---
+Lecture 6:
+Using LLM Tools for 
+Code Generation in R
+Prof. Martin Shepperd 
+CS5702 > Lecture 6: Using LLM Tools 1
+--- page 2 ---
+Learning Outcomes:
+—Use LLMs (e.g., Claude, 
+ChatGPT) to: 
+—generate, debug and refine 
+R code 
+—analyse data 
+—Recognise their limitations and 
+ethical implications in coding 
+and data analysis
+NB Our focus is code generation.
+CS5702 > Lecture 6: Using LLM Tools 2
+--- page 3 ---
+Why This Matters Now
+AI assistants are transforming how data scientists: 
+- learn code 
+- write code 
+- (undertake at least simple data analysis) 
+but effective use requires skill, reflection, and 
+scepticism.
+CS5702 > Lecture 6: Using LLM Tools 3
+--- page 4 ---
+Which tool?
+—Claude, ChatGPT, Copilot, Llama, Gemini, etc 
+—Specialised LLMs exist that can be better aligned to 
+what is required
+—I will use ChatGPT 5 (but the free version works ok).
+—GPT = Generative Pre-trained Transformer (with a 
+chat interface + guardrails) 
+CS5702 > Lecture 6: Using LLM Tools 4
+--- page 5 ---
+Important ethical considerations!
+1.If an assessment or whatever gives specific 
+instructions regarding LLM-tool usage you must 
+adhere to them. 
+2.Declare any use of LLMs, don’t present AI-assisted 
+work as entirely your own.
+CS5702 > Lecture 6: Using LLM Tools 5
+--- page 6 ---
+Warnings
+—Plausible nonsense 
+—Can be boring, bland and sometimes irrelevant 
+—Stochastic 
+—New releases (some invisible) impact reproducibility 
+—So constantly check the accuracy of the output you receive. 
+—Asking for explanations / pushing back as you go along 
+helps (i) quality checking and (ii) better alignment with 
+your needs 
+CS5702 > Lecture 6: Using LLM Tools 6
+--- page 7 ---
+A Workflow
+1.Define the task and acceptance 
+criteria 
+2.Prepare context and formulate 
+prompt 
+3.Inspect the output (static checks) 
+4.Test in R on a minimal example 
+5.Refine prompt or edit code and 
+retest 
+6.Integrate, verify against spec and 
+document 
+CS5702 > Lecture 6: Using LLM Tools 7
+--- page 8 ---
+ChatGPT and R: Typical Use Cases
+—Syntax and function help 
+—ggplot templates and examples 
+—Code explanation and debugging (not always great at 
+debugging) 
+—Writing comments and documentation 
+CS5702 > Lecture 6: Using LLM Tools 8
+--- page 9 ---
+An example
+I would like some R code to randomly 
+generate a dataframe with 3 variables, 
+Income, DistanceLondon and Degree which 
+will have the values Y or N. My plan is 
+to practise using ggplot2 to produce data 
+visualisations.
+CS5702 > Lecture 6: Using LLM Tools 9
+--- page 10 ---
+10
+--- page 11 ---
+Yes, but ...
+1.The prompt requests three variables but leaves their 
+distributions and relationships unspecified. 
+2.The generated code makes income decrease with 
+distance from London and doubles it for graduates. 
+Those are invented modelling assumptions, not 
+supplied requirements. 
+3.set.seed(123) appears after distance and degree 
+have already been generated, so not fully reproducible. 
+CS5702 > Lecture 6: Using LLM Tools 11
+--- page 12 ---
+Data analysis
+1.Provide context, including meta-data, examples and/
+or case studies. 
+2.Suggest: propose plots or analytical approaches, 
+given the question, variable meanings, and audience. 
+3.Implement: generate R code to carry out an agreed 
+approach. 
+4.Interpret: discuss actual output, check assumptions 
+and do the conclusions follow? 
+CS5702 > Lecture 6: Using LLM Tools 12
+--- page 13 ---
+Tips
+1.Interactive prompts (not one-shot) 
+2.Be precise, for instance number steps. 
+3.Provide context or point of view e.g., I'm a beginner 
+4.Specify type of output eg 100-200 words, a working example in 
+R with comments, etc 
+5.Constraints eg remove variables with more than 10% missing 
+observations, no identical names, using {ggplot2}, etc 
+6.Ask the LLM to justify its responses eg "what evidence supports 
+your answer?", "what are your reasoning steps?" 
+CS5702 > Lecture 6: Using LLM Tools 13
+--- page 14 ---
+Further Exploration
+—??? 
+CS5702 > Lecture 6: Using LLM Tools 14
+--- page 15 ---
+Some blogs
+1.Afonso Ramos, Optimising Prompt Engineering for better AI 
+Outputs, 27 Nov 2024. NB Be aware in 2 years things have 
+changed, eg models have evolved heavily toward native tool use, 
+structured JSON outputs and agentic loops. 
+2.Lakera Team, Why Prompt Engineering Matters, 28 Aug 2025. 
+(Sorry about the advertising.) 
+3.Isabella Velásquez, Setting up local LLMs for R and Python, 19 Aug 
+2025.
+4.Eduard Brüll, A blog about tidyllm, undated. NB I've not checked 
+the package yet but it looks interesting. 
+CS5702 > Lecture 6: Using LLM Tools 15

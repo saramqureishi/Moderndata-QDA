@@ -1,0 +1,932 @@
+--- page 1 ---
+LECTURER
+Dr Ferdoos Hossein Nezhad
+Ferdoos.HosseinNezhad@brunel.ac.uk
+Department of Computer Science
+CS5702 MODERN DATA · LECTURE 8
+Sentiment 
+Analysis
+Natural language processing with R
+Text vectorization Sentiment analysis Sentiment with R
+positive
+negative
+--- page 2 ---
+YOUR TURN WARM-UP
+Positive, negative or neutral?
+Six short product reviews. Hands up for your answer.
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Warm-up · 2
+RE VI EW  1
+‘Amazing product’
+?
+RE VI EW  2
+‘Does the job’
+?
+RE VI EW  3
+‘Waste of money’
+?
+RE VI EW  4
+‘Not bad at all’
+?
+RE VI EW  5
+‘Great, it broke after one day’
+?
+RE VI EW  6
+‘Great camera, terrible battery’
+?
+--- page 3 ---
+ANSWER WARM-UP
+Positive, negative or neutral?
+Easy for you. Can a computer do it?
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Warm-up · 3
+RE VI EW  1
+‘Amazing product’
+Positive
+RE VI EW  2
+‘Does the job’
+Neutral
+RE VI EW  3
+‘Waste of money’
+Negative
+RE VI EW  4
+‘Not bad at all’
+Positive ‘not’ flips ‘bad’
+RE VI EW  5
+‘Great, it broke after one day’
+Negative sarcasm
+RE VI EW  6
+‘Great camera, terrible battery’
+Mixed two opinions
+--- page 4 ---
+TODAY
+Today’s Roadmap
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Roadmap · 4
+PA RT 1
+Recap
+Supervised learning
+ML life cycle
+NLP pipeline
+IT ticket example
+PA RT 2
+Words to Numbers
+Label encoding
+One-hot encoding
+Word2vec
+PA RT 3
+Sentiment Analysis
+What it is
+Sentiment scores
+Lexicon-based approach
+Machine learning approach
+PA RT 4
+Sentiment in R
+Three lexicons
+Jane Austen’s novels
+Today’s lab: sentiment analysis in R with tidytext, step by step.
+--- page 5 ---
+PART 1
+Recap: Text to Data
+Supervised learning ML life cycle NLP pipeline IT tickets
+5
+--- page 6 ---
+01 · RECAP
+Supervised Learning: A Quick Recap
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 1 · Recap · 6
+RE GR ES SI ON  ·  P RE DI CT  A  N UM BE R
+House prices in London
+X  features (input) Y  target
+Location Bedrooms Age Sq ft … Price
+Uxbridge 3 50 2000 … 450K
+Richmond 2 100 1500 … 800K
+Westminster 1 95 500 … 550K
+Finchley 3 45 2500 … 850K
+… … … … … …
+Acton 2 60 1000 … 750K
+Ealing 1 75 500 … 650K
+… … … … … …
+TRAIN
+70%
+TEST
+30%
+CL AS SI FI CA TI ON  ·  P RE DI CT  A  C LA SS
+Student grades
+X  features (input) Y  target
+Student ID Attend. Coursework Seminar Lab … Grade
+232881 F A B A … A
+235182 P B B B … B
+239944 N C B C … C
+232411 F A A A … A
+236688 F A A B … A
+… … … … … … …
+237455 N D C D … D
+234477 P B C B … B
+… … … … … … …
+TRAIN
+70%
+TEST
+30%
+TR AI N · 70 %
+Learns the relationship between the 
+features (X) and the target (Y)
+TE ST  ·  3 0%
+It predicts Y for rows it has not seen. 
+Compare with the real Y
+US E
+Predict Y for new, unseen data: a new 
+house, a new student
+--- page 7 ---
+01 · RECAP
+The Machine Learning Life Cycle
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 1 · Recap · 7
+Data sets
+ Data retrieval
+DA TA  P RE PA RA TI ON
+Processing and wrangling
+Feature extraction and engineering
+Feature scaling and selection
+ML modelling
+ Evaluation 
+and tuning
+Deploy
+Not good enough? Go back and improve the data.
+Most of the work
+Most of a data scientist’s time goes into preparing the data, not 
+into the model.
+Feature engineering for text = vectorization
+Turning words into good numbers. This is Part 2 today.
+--- page 8 ---
+01 · RECAP
+The NLP Pipeline
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 1 · Recap · 8
+IN PUT
+Social media
+Surveys
+Web pages
+Speech transcripts
+Unstructured 
+text
+TH E M AI N E FFO RT:  T URN  TE XT IN TO NUM BER S
+1 Pre-processing
+Spelling correction
+Punctuation removal
+Stop-word removal
+Lower case
+Stemming
+Lemmatization
+2 Tokenization
+Character
+Word
+N-gram
+Sentence
+3 Vectorization
+Label encoding
+One-hot encoding
+TF and TF-IDF
+Embeddings: 
+Word2Vec, GloVe, 
+FastText
+OU TP UT
+Structured data
+Text turned into numbers: 
+vectors and tables
+0.29   0.39   0.45
+0.44   0.69   0.12
+0.05   0.31   0.88
+Modelling
+ML models learn from the 
+numbers
+AP PL IC AT IO NS
+Sentiment analysis Chatbots Translation Classification Summarization
+Last week: steps 1–2
+Today: step 3
+--- page 9 ---
+01 · RECAP
+Where We Stopped: The IT Ticket
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 1 · Recap · 9
+1  Data acquisition 2  Text cleaning 3  Pre-processing 4  Vectorization 5  Build model 6  Evaluation
+B AS E  W OR D S
+write
+email
+inform
+account
+lock
+V EC T OR IZ A TI O N
+Label encoding
+One-hot encoding
+Word embeddings
+Today: how these work
+N UM B ER S
+0.29
+0.39
+0.45
+0.44
+0.69
+illustrative
+Classifier
+Learns from labelled 
+tickets
+P RI O RI TY
+High
+Medium
+Low
+Machine learning models only understand numbers. So how do we turn ‘lock’ or ‘email’ into numbers that keep the meaning?
+--- page 10 ---
+PART 2
+From Words to Numbers
+Label encoding One-hot Bag of words TF-IDF Embeddings Word2vec
+10
+--- page 11 ---
+02 · WORDS TO NUMBERS
+Five Ways to Turn Words into Numbers
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 2 · Words to Numbers · 11
+Our vocabulary (A–Z): account · email · inform · lock · write
+1
+Label encoding
+One number per word
+email → 1
+Today
+2
+One-hot encoding
+A 1 in the word’s own 
+column, 0 everywhere else
+email →
+[0 1 0 0 0]
+Today
+3
+Bag of words
+How often each word 
+appears in a text
+‘email lock lock’ →
+[0 1 0 2 0]
+4
+TF-IDF
+Counts, but rare words 
+weigh more and common 
+words less
+common words → low
+rare words → high
+5
+Word embeddings
+Short lists of learned 
+numbers. Similar words 
+get similar numbers
+help and assist
+get close vectors
+Today
+Simple · long vectors · no meaning Learned · short vectors · captures meaning
+--- page 12 ---
+02 · WORDS TO NUMBERS
+Label Encoding
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 2 · Words to Numbers · 12
+Text Vocabulary Assign numbers Look up Vector
+WO RK S:  C AT EG OR IE S WI TH  A N OR DE R
+ PR OB LE M:  W OR DS  H AV E NO  O RD ER
+Height Code
+Tall 2
+Medium 1
+Short 0
+Tall > Medium > Short
+The order of the numbers is 
+real.
+Label encoding is a good choice for ordered categories such 
+as sizes, grades or ratings.
+Word Code
+account 0
+email 1
+inform 2
+lock 3
+write 4
+Ticket text
+inform account lock
+[2, 0, 3]
+lock (3) is ‘bigger’ than email (1)? The numbers invent an order 
+that the words do not have.
+--- page 13 ---
+02 · WORDS TO NUMBERS
+One-Hot Encoding
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 2 · Words to Numbers · 13
+Sentence: ‘Hi Ferdoos, can you please solve this issue?’
+Word can ferdoos hi issue please solve this you
+hi 0 0 1 0 0 0 0 0
+ferdoos 0 1 0 0 0 0 0 0
+can 1 0 0 0 0 0 0 0
+you 0 0 0 0 0 0 0 1
+please 0 0 0 0 1 0 0 0
+solve 0 0 0 0 0 1 0 0
+this 0 0 0 0 0 0 1 0
+issue 0 0 0 1 0 0 0 0
+Columns: the vocabulary, sorted A–Z. Rows: the words of the sentence, in order.
+Long and mostly zeros
+100,000 words in the vocabulary means 100,000 
+numbers per word, and all but one are 0.
+No meaning
+‘help’ and ‘assist’ are as different as ‘help’ and ‘banana’.
+New words
+A word that is not in the vocabulary has no column.
+--- page 14 ---
+02 · WORDS TO NUMBERS
+Word Embeddings: Similar Words, Similar Numbers
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 2 · Words to Numbers · 14
+Embedding: each word becomes a short list of numbers. Similar words get similar numbers.
+TO Y EX AM PL E · 2 NU MB ER S WE  C AN  N AM E
+Word Royal Female
+king 0.9 0.1
+queen 0.9 0.9
+man 0.1 0.1
+woman 0.1 0.9
+king and queen: 
+both royal
+queen and woman: 
+both female
+man: neither
+The numbers are made up so we can read them. Next: can we do maths with 
+them?
+RE AL  E MB ED DI NG S
+• 50 to 300 numbers per word
+• Learned from millions of sentences
+• The numbers have no names
+king = [0.50, 0.69, -0.60, -0.02, 0.60, ...]
+H OW  SI MI L AR ?  ( 1 =  S A ME  D I RE C TI O N)
+help · assist 0.80
+help · banana 0.27
+Real GloVe vectors, 50 numbers per word
+--- page 15 ---
+YOUR TURN
+King – Man + Woman = ?
+Do the sum with the toy numbers, one column at a time. Which word do you get?
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 2 · Words to Numbers · 15
+Word Royal Female
+king 0.9 0.1
+queen 0.9 0.9
+man 0.1 0.1
+woman 0.1 0.9
+king - man + woman ? ?
+WH ICH  W ORD ?
+?
+Step 1: king – man
+Step 2: + woman
+Step 3: find the row with the same numbers
+--- page 16 ---
+ANSWER
+King – Man + Woman = Queen
+The result has exactly the same numbers as queen.
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 2 · Words to Numbers · 16
+Royal Female
+king 0.9 0.1
+- man 0.1 0.1
+= king - man 0.8 0.0
++ woman 0.1 0.9
+= result 0.9 0.9
+queen 0.9 0.9
+‘king – man’ = royal, without the man part
+Royal
+Female
+0.5
+0.5
+1.0
+1.0
+0
+man  (0.1, 0.1)
+woman  (0.1, 0.9)
+king  (0.9, 0.1)
+queen  (0.9, 0.9)
+woman – man the same arrow
+king – man (royal part)
+king + (woman – man)
+= queen
+--- page 17 ---
+02 · WORDS TO NUMBERS
+Does It Work with Real Word Vectors?
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 2 · Words to Numbers · 17
+KI NG  -  MA N + WO MA N:  N EA RE ST
+0.85
+0.77
+0.76
+0.75
+0.75
+queen
+throne
+prince
+daughter
+elizabeth
+Similarity of each word to the result (1 = same direction)
+MO RE  A NA LO GI ES
+paris - france + italy
+→ rome
+similarity 0.85
+walked - walk + swim
+→ swam
+similarity 0.80
+Capitals, verb tenses, royalty: the 
+directions in the vectors carry meaning.
+Careful!
+good · great 0.80
+good · bad 0.80
+Opposites appear in the same 
+sentences, so their vectors are 
+close.
+Embeddings alone do not know 
+positive from negative.
+For sentiment we need a lexicon 
+or labelled data: Part 3.
+--- page 18 ---
+02 · WORDS TO NUMBERS
+Word2vec: Learning Words from Their Neighbours
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 2 · Words to Numbers · 18
+Word2vec: a two-layer neural network that learns word vectors by predicting words from their neighbours (Mikolov et al., 2013)
+the cat sat on the mat target w(t)  ·  context: 2 words on each side
+CBOW
+Context words → predict the target word
+IN PUT HI DDE N OU TPU T
+thew(t-2)
+catw(t-1)
+onw(t+1)
+thew(t+2)
+sat w(t)
+average
+Skip-gram
+Target word → predict each context word
+IN PUT HI DDE N OU TPU T
+the w(t-2)
+cat w(t-1)
+on w(t+1)
+the w(t+2)
+satw(t)
+word vector
+CBOW: faster to train, slightly better for frequent words Skip-gram: works well with less data, better for rare words
+--- page 19 ---
+02 · WORDS TO NUMBERS
+Inside Word2vec: A Two-Layer Neural Network
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 2 · Words to Numbers · 19
+One training example: context the, cat, on, the → target sat.  Vocabulary: 5 words (A–Z)
+INPUT LAYER HIDDEN LAYER OUTPUT LAYERW W2
+cat 0.25
+mat 0
+on 0.25
+sat 0
+the 0.5
+h1
+h2
+h3
+cat 0.05
+mat 0.10
+on 0.05
+sat 0.75
+the 0.05
+one-hot words, averaged 3 numbers softmax probabilities
+probabilities are illustrative
+1 Input
+One neuron per word. The context words, 
+one-hot and averaged.
+2 Hidden layer
+Inputs multiplied by W. 3 neurons here, 
+100–300 in real models.
+3 Output
+Multiplied by W2, then softmax: a probability 
+for every word.
+4 Learn
+Compare with the true word, sat. Adjust the 
+weights a little (backpropagation). Repeat 
+for millions of windows.
+After training, keep W. Each row of W is one 
+word’s vector: its embedding.
+--- page 20 ---
+PART 3
+Sentiment Analysis
+What it is Scores Approaches Lexicons Machine learning
+positive
+negative
+20
+--- page 21 ---
+03 · SENTIMENT ANALYSIS
+What is Sentiment Analysis?
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 3 · Sentiment Analysis · 21
+DE FI NI TI ON
+Sentiment analysis (opinion mining) finds 
+the opinion or feeling in a text: positive, 
+neutral or negative.
+WH Y BU SI NE SS ES  U SE  I T
+Product reviews
+Brand monitoring on social media
+Customer service
+Product 1
+‘Great’ ‘Quite satisfactory’ ‘Amazing product’
+‘Worth the money’
+ Positive
+Product 2
+‘Average product’ ‘Does the job’ ‘OK’
+‘Can be better’
+ Neutral
+Product 3
+‘Terrible product’ ‘Does not work’ ‘Waste of money’
+‘Do not buy’
+ Negative
+--- page 22 ---
+03 · SENTIMENT ANALYSIS
+Sentiment Scores
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 3 · Sentiment Analysis · 22
+1 Label
+One label for the whole text
+positive neutral negative
+2 Polarity
+Each word gets +1, 0 or –1
++1 0 -1
+3 Intensity
+Each word gets a strength, e.g. –5 to +5
+-5 ... +5
+RE AL  A FI NN  S CO RE S · - 5 TO  + 5
+-5 -4 -3 -2 -1 0 +1 +2 +3 +4 +5
+catastrophic
+terrible
+poor
+broke
+cool
+worth
+good
+amazing
+outstanding
+--- page 23 ---
+03 · SENTIMENT ANALYSIS
+Approaches to Sentiment Analysis
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 3 · Sentiment Analysis · 23
+Sentiment analysis
+Lexicon-based Machine learning Hybrid Other
+Dictionary-based
+Corpus-based
+Statistical
+Semantic
+Decision tree
+Linear:  SVM, neural networks: RNN, CNN, LSTM, Transformers
+Rule-based
+Probabilistic:  Naive Bayes, maximum entropy, Bayesian 
+network
+k-nearest neighbour
+Lexicon +
+machine learning
+Transfer learning
+Aspect-based
+Orange: the two approaches we look at today.
+Adapted from Wankhade, Rao and Kulkarni (2022)
+--- page 24 ---
+03 · SENTIMENT ANALYSIS
+Lexicon-Based: How It Works
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 3 · Sentiment Analysis · 24
+Lexicon: a list of words, each with a sentiment score. Example: AFINN, scores from –5 to +5
+1 Split into words
+ 2 Look up each word
+ 3 Add the scores
+ 4 Label
+amazing amazing +4
+product product -
+worth worth +2
+the the -
+money money -
+4 + 2
+= +6
+Words not in the lexicon count as 0
+Positive
+total above 0
+Review: ‘Amazing product, worth the money!’
+Dictionary-based: Start from a few known words and grow the list by 
+tagging words, e.g. with synonyms and opposites.
+Corpus-based: Learn the scores from how words appear together in a 
+large collection of texts.
+--- page 25 ---
+YOUR TURN AFINN LEXICON
+Score these reviews with the lexicon
+Add up the scores. Every other word counts as 0. Do you agree with the result?
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 3 · Sentiment Analysis · 25
+LE XI CO N amazing +4 great +3 worth +2 broke -1 bad -3 terrible -3
+1 ‘Not bad at all.’ ?
+2 ‘Great, it broke after one day.’ ?
+3 ‘The camera is great but the battery is terrible.’ ?
+4 ‘Do not buy.’ ?
+--- page 26 ---
+ANSWER AFINN LEXICON
+Where the lexicon goes wrong
+Real AFINN-111 scores, checked in R. Lexicons see words, not meaning.
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 3 · Sentiment Analysis · 26
+LE XI CO N amazing +4 great +3 worth +2 broke -1 bad -3 terrible -3
+1 ‘Not bad at all.’ bad -3 -3 Negative Wrong: ‘not’ flips ‘bad’ (negation)
+2 ‘Great, it broke after one day.’ great +3, broke -1 +2 Positive Wrong: sarcasm
+3 ‘The camera is great but the battery is terrible.’ great +3, terrible -3 0 Neutral Two opinions on two parts
+4 ‘Do not buy.’ no lexicon words 0 Neutral Wrong: no sentiment words, but clearly negative
+--- page 27 ---
+03 · SENTIMENT ANALYSIS
+Lexicon-Based: Pros and Cons
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 3 · Sentiment Analysis · 27
+AD VAN TA GES
+Easy to access: many free lexicons
+Less expensive
+No training data needed
+DI SAD VA NTA GES
+Miss sarcasm, negation, irony, grammar and spelling mistakes
+Need enough data to build a reliable dictionary
+Strict and domain-dependent: a word gets the same score in every context
+Open to human bias, so results may be wrong
+Time-consuming to build by hand
+From the exercise: ‘Not bad at all’ scored –3. The lexicon only sees the word bad.
+--- page 28 ---
+03 · SENTIMENT ANALYSIS
+Machine Learning Approach
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 3 · Sentiment Analysis · 28
+Supervised learning from Part 1: the reviews are X, the sentiment label is Y
+Labelled reviews
+Text + label, e.g. 50,000 reviews
+Vectors
+Word embeddings, e.g. Word2vec 
+or GloVe
+Train a classifier
+On 70%, test on 30%
+Predict
+Sentiment of new reviews
+AD VA NT AG ES
+Can be trained to detect sarcasm, irony and negation
+No hand-made lexicon needed
+Fast to use once trained
+Usually more accurate
+DI SA DV AN TA GE S
+Need a large, or a small but high-quality, labelled dataset
+Noise (emojis, slang, punctuation) can reduce accuracy
+Higher costs: labelling and computing
+--- page 29 ---
+YOUR TURN
+Lexicon or machine learning?
+Which approach would you choose, and why?
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 3 · Sentiment Analysis · 29
+A No labelled data. You need a quick overview of 1,000 survey comments by this afternoon. ?
+B 50,000 tweets already labelled positive or negative, full of sarcasm and slang. ?
+C Six novels from 200 years ago. No labels at all. ?
+--- page 30 ---
+ANSWER
+Lexicon or machine learning?
+Which approach would you choose, and why?
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 3 · Sentiment Analysis · 30
+A
+No labelled data. You need a quick overview of 1,000 survey comments by this 
+afternoon.
+Lexicon
+Fast, free, no training data
+B 50,000 tweets already labelled positive or negative, full of sarcasm and slang.
+Machine learning
+Labels are there; it can learn sarcasm
+C Six novels from 200 years ago. No labels at all.
+Lexicon
+No labels, but check which words drive the score
+--- page 31 ---
+PART 4
+Sentiment in R
+Recap Lexicons inner_join() Jane Austen Word clouds
+positive
+negative
+31
+--- page 32 ---
+04 · SENTIMENT IN R
+Recap: Tidy Text Mining in R
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 4 · Sentiment in R · 32
+Silge and Robinson 
+(2017)
+tidytextmining.com
+Text data Tidy text Summarized text Visualizations
+unnest_tokens
+tidytext
+count
+dplyr
+ggplot2
+dplyr, tidyr
+ dplyr, tidyr
+One token per row
+line word
+1 because
+1 i
+1 could
+unnest_tokens(word, text)
+Splits into words, lower case, no 
+punctuation
+anti_join(stop_words)
+Removes stop words: the, to, and, 
+of …
+NE W TO DA Y
+inner_join(get_sentiments("bing"))   keeps only the words in the lexicon and adds their sentiment
+--- page 33 ---
+04 · SENTIMENT IN R
+Step 1: Prepare the Jane Austen Books
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 4 · Sentiment in R · 33
+library(janeaustenr); library(dplyr)
+library(stringr); library(tidytext)
+original_books <- austen_books() %>%
+  group_by(book) %>%
+  mutate(linenumber = row_number(),
+         chapter = cumsum(str_detect(text,
+           regex("^chapter [\\divxlc]",
+                 ignore_case = TRUE)))) %>%
+  ungroup()
+tidy_books <- original_books %>%
+  unnest_tokens(word, text)
+1 group_by(book)
+work inside each novel
+2 linenumber
+position of the line: later we cut 80-line sections
+3 chapter
+counts lines starting with ‘chapter’ + a number or Roman 
+numeral (regex!)
+4 unnest_tokens()
+one word per row
+ti dy _b oo ks  ·  7 25 ,0 55  R OW S
+book linenumber chapter word
+Sense & Sensibility 1 0 sense
+Sense & Sensibility 1 0 and
+Sense & Sensibility 10 1 chapter
+… … … …
+Every word keeps its book, line and 
+chapter. We need these for the charts.
+--- page 34 ---
+04 · SENTIMENT IN R
+Three Sentiment Lexicons in tidytext
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 4 · Sentiment in R · 34
+AFINN
+A score from –5 to +5
+2,477 entries
+outstanding +5
+good +3
+terrible -3
+Nielsen (2011)
+get_sentiments("afinn")
+Bing
+Positive or negative
+6,786 entries
+happy positive
+love positive
+miss negative
+Hu and Liu (2004)
+get_sentiments("bing")
+NRC
+Yes or no for 10 categories
+positive, negative and 8 emotions
+positive negative anger
+anticipation disgust fear joy
+sadness surprise trust
+Mohammad and Turney (2013)
+get_sentiments("nrc")
+AFINN and NRC download once through the textdata package: accept the licence in the console. Bing comes with tidytext.
+--- page 35 ---
+04 · SENTIMENT IN R
+The Sentiment Analysis Workflow
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 4 · Sentiment in R · 35
+Text data Tidy text
+Sentiment lexicon
+Summarized text Visualizations
+unnest_tokens
+tidytext
+inner_join
+dplyr
+group_by, summarize
+dplyr
+count
+dplyr
+ggplot2
+dplyr, tidyr
+dplyr, tidyr
+Same boxes and arrows as Figure 2.1 in Silge and Robinson (2017)
+inner_join() keeps only the words that 
+are in the lexicon: about 52,000 of 725,000 
+words (7%)
+tidy_books %>%
+inner_join(get_sentiments("bing")) %>% keep only lexicon words
+count(book, index = linenumber %/% 80, sentiment) %>% positive and negative words per 80-line section
+pivot_wider(names_from = sentiment, values_from = n, values_fill = 0) %>% one column for positive, one for negative
+mutate(sentiment = positive - negative) net sentiment of each section
+--- page 36 ---
+04 · SENTIMENT IN R
+Sentiment Through Each Novel
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 4 · Sentiment in R · 36
+Each bar = 80 lines: positive minus negative Bing words. Above 0 = more positive, below 0 = more negative.
+HO W TO  R EA D IT
+index position in the novel, in sections of 80 lines
+sentiment positive minus negative words
+colour one colour per novel
+Most sections are positive: 71% (Northanger Abbey) to 86% 
+(Persuasion)
+ggplot(jane_austen_sentiment,
+       aes(index, sentiment, fill = book)) +
+  geom_col(show.legend = FALSE) +
+  facet_wrap(~book, ncol = 2,
+             scales = "free_x")
+--- page 37 ---
+YOUR TURN
+Which word adds the most negative sentiment?
+Jane Austen’s six novels, Bing lexicon. Hint: it appears 1,855 times.
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 4 · Sentiment in R · 37
+TO P N EG ATI VE WOR D
+?
+TO P P OS ITI VE WOR D
+?
+--- page 38 ---
+04 · SENTIMENT IN R
+Which Words Drive the Sentiment?
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 4 · Sentiment in R · 38
+TO P 10  N EG AT IV E
+1,855
+424
+281
+233
+219
+215
+198
+174
+174
+165
+miss
+poor
+doubt
+object
+sorry
+impossible
+afraid
+scarcely
+bad
+anxious
+TO P 10  P OS IT IV E
+1,523
+1,380
+981
+725
+639
+613
+534
+495
+462
+369
+well
+good
+great
+like
+better
+enough
+happy
+love
+pleasure
+happiness
+miss
+‘Miss Bennet’, ‘Miss Woodhouse’: 
+a title, not a feeling. Bing counts it as 
+negative.
+F IX :  A  C U ST O M ST O P W OR D
+custom_stop_words <-
+  bind_rows(
+    tibble(word = c("miss"),
+      lexicon = c("custom")),
+    stop_words)
+--- page 39 ---
+04 · SENTIMENT IN R
+Positive and Negative Words in One Cloud
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Part 4 · Sentiment in R · 39
+negative
+positive
+R CO DE
+library(reshape2); library(wordcloud)
+tidy_books %>%
+  inner_join(get_sentiments("bing")) %>%
+  count(word, sentiment, sort = TRUE) %>%
+  acast(word ~ sentiment, value.var = "n",
+        fill = 0) %>%
+  comparison.cloud(colors = c("#C2410C", "#006A9E"),
+                   max.words = 100)
+TA KE AW AY
+Always check which words drive the score. One 
+title, ‘Miss’, changes the picture.
+--- page 40 ---
+WRAP-UP
+Summary: What You Can Do Now
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Wrap-up · 40
+Explain the machine learning life cycle and the NLP pipeline
+Turn words into numbers with label encoding, one-hot encoding and word embeddings
+Describe sentiment analysis, its approaches, and their pros and cons
+Score text with a sentiment lexicon, and spot where lexicons fail
+Run sentiment analysis in R with tidytext
+
+--- page 41 ---
+Questions?
+Ferdoos.HosseinNezhad@brunel.ac.uk
+See you in the lab.
+41
+IN  TH E LAB  TO DAY
+Sentiment in R
+tidytext, three lexicons and Jane Austen
+positive
+negative
+--- page 42 ---
+WRAP-UP
+References
+CS5702 Modern Data · Lecture 8: NLP and Sentiment Analysis with R Wrap-up · 42
+Hu, M. and Liu, B. (2004) ‘Mining and summarizing customer reviews’, Proceedings of KDD 2004, pp. 168–177.
+Kwartler, T. (2017) Text Mining in Practice with R. John Wiley and Sons.
+Mikolov, T., Chen, K., Corrado, G. and Dean, J. (2013) ‘Efficient estimation of word representations in vector space’, arXiv:1301.3781.
+Mohammad, S.M. and Turney, P.D. (2013) ‘Crowdsourcing a word–emotion association lexicon’, Computational Intelligence, 29(3), pp. 436–465.
+Nielsen, F.A. (2011) ‘A new ANEW: evaluation of a word list for sentiment analysis in microblogs’, ESWC 2011 Workshop on Making Sense of Microposts, pp. 93–98.
+Pennington, J., Socher, R. and Manning, C.D. (2014) ‘GloVe: global vectors for word representation’, Proceedings of EMNLP 2014, pp. 1532–1543.
+Silge, J. and Robinson, D. (2016) ‘tidytext: text mining and analysis using tidy data principles in R’, Journal of Open Source Software, 1(3), p. 37.
+Silge, J. and Robinson, D. (2017) Text Mining with R: A Tidy Approach. O’Reilly Media. https://www.tidytextmining.com
+Vajjala, S., Majumder, B., Gupta, A. and Surana, H. (2020) Practical Natural Language Processing. O’Reilly Media.
+Wankhade, M., Rao, A.C.S. and Kulkarni, C. (2022) ‘A survey on sentiment analysis methods, applications, and challenges’, Artificial Intelligence Review, 55(7), pp. 5731–5780.
+LI NKS
+github.com/dgrtwo/tidy-text-mining  ·  github.com/juliasilge/tidytext  ·  s-ai-f.github.io/Natural-Language-Processing/index.html

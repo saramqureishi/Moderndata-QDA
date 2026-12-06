@@ -1,0 +1,265 @@
+--- page 1 ---
+Lecture 9: Revision
+Prof. Martin Shepperd 
+CS5702 > Lecture 9: Revision 1
+--- page 2 ---
+
+--- page 3 ---
+Lecture Poll
+Please use your mobile or computer to go to: 
+pollev.com/mshepperd 
+CS5702 > Lecture 9: Revision 3
+--- page 4 ---
+Notices
+—Next week will be the final formal lecture (Ferdoos) 
+—We will continue to monitor the Discussion Panels on 
+Brightspace
+—Online informal revision sessions via Teams (next 
+term - dates TBA) 
+—Continue to monitor your email and Brightspace
+CS5702 > Lecture 9: Revision 4
+--- page 5 ---
+Agenda
+1.tl;dr 
+2.How to prepare? 
+3.Structure of the exam 
+4.What to revise? 
+5.Exam tactics 
+CS5702 > Lecture 9: Revision 5
+--- page 6 ---
+1. tl;dr
+1.There is a joint exam (CS5802) with QDA on TBA using 
+WiseFlow on campus (probably the Sports Hall) 
+2.If at all possible, bring a charged laptop with the latest 
+WF locked down browser installed 
+3.The exam is a mix of MCQs and a data analysis question 
+4.It has changed since 2024!
+5.Check your Brunel email regularly! 
+6.It is worth 15 credits and you must pass 
+CS5702 > Lecture 9: Revision 6
+--- page 7 ---
+2. How to 
+prepare?
+CS5702 > Lecture 9: Revision 7
+--- page 8 ---
+2.1 Logistics
+Check that you: 
+1.can access WiseFlow 
+2.have the following software: the latest (December 
+2024) WiseFlow locked down browser 
+3.know where the exam is 
+CS5702 > Lecture 9: Revision 8
+--- page 9 ---
+What to bring
+—charged laptop (and charger) 
+—student card 
+—water 
+—your (very small) lucky exam mascot 
+—a warm jumper
+—but not your phone or watch or books / notes 
+CS5702 > Lecture 9: Revision 9
+--- page 10 ---
+2.2: Revision
+1.Make a schedule (and not just 
+for CS5802, but also 
+coursework and other exams) 
+2.Today 
+3.Really 
+4.Just do it!
+CS5702 > Lecture 9: Revision 10
+--- page 11 ---
+Your revision tips
+wisdom of the crowds
+CS5702 > Lecture 9: Revision 11
+--- page 12 ---
+Revision schedule
+—divide the day into ~2 hr chunks 
+—have a target for each chunk 
+—don't just focus on topics you enjoy 
+—be realistic 
+—have rewards :-) 
+CS5702 > Lecture 9: Revision 12
+--- page 13 ---
+Active revision
+—make notes 
+—produce your cheatsheets e.g., cheatography to help 
+subsequent revision 
+—mindmaps 
+—tables or lists 
+—etc 
+CS5702 > Lecture 9: Revision 13
+--- page 14 ---
+3. Structure of the exam
+—It is 2 hours, closed-book with unseen questions 
+—There are two sections 
+A. ~20 MCQs - general topics (breadth not depth) 
+B. data analysis problem 
+—we provide data, code and analysis outputs 
+—you provide interpretation and insight! 
+—If you pass A you pass the exam with C- 
+—But you can improve upon C- by your answer to Section B 
+CS5702 > Lecture 9: Revision 14
+--- page 15 ---
+Section A: MCQs
+—20 MCQs each worth 1-4 marks
+—No penalties for wrong answers 
+—Typically 4/5 possible answers or link item from one 
+list to another 
+—Covers QDA and Modern Data 
+CS5702 > Lecture 9: Revision 15
+--- page 16 ---
+Example MCQ
+CS5702 > Lecture 9: Revision 16
+--- page 17 ---
+Example MCQ
+CS5702 > Lecture 9: Revision 17
+--- page 18 ---
+Example MCQ
+CS5702 > Lecture 9: Revision 18
+--- page 19 ---
+Remember you must pass Section A
+—So, it's worth spending sufficient time on the MCQs 
+—You can move between the two sections as you wish 
+—Even if Section B goes horribly wrong, you still keep 
+your C- 
+CS5702 > Lecture 9: Revision 19
+--- page 20 ---
+Section B: Data analysis question
+—One data analysis question with 6 sub-questions 
+—Graded A* to F 
+—If you pass Section A then you get which ever is the 
+higher grade 
+CS5702 > Lecture 9: Revision 20
+--- page 21 ---
+Data analysis question
+—like mini coursework (CS5801) 
+—quality check, clean, EDA, model and text analysis 
+—we recommend you work in the question order 
+CS5702 > Lecture 9: Revision 21
+--- page 22 ---
+An example Section B question
+CS5702 > Lecture 9: Revision 22
+--- page 23 ---
+Another example Section B question
+CS5702 > Lecture 9: Revision 23
+--- page 24 ---
+Yet another example Section B question
+CS5702 > Lecture 9: Revision 24
+--- page 25 ---
+4. What to revise?
+Caveats: 
+- this is intended as useful guidance 
+- the individual topics are quite interlinked 
+- QDA and Modern Data modules are quite interlinked 
+- all knowledge has some value, if not now then in the 
+future 
+CS5702 > Lecture 9: Revision 25
+--- page 26 ---
+More caveats
+—You need to understand R and statistics, not 
+memorise them.
+—You will not be expected to write R code or do 
+statistical analysis from scratch. 
+CS5702 > Lecture 9: Revision 26
+--- page 27 ---
+Revision topics (1/5)
+1.General knowledge of R (aided by cheatsheets, notes etc) 
+2.different data types 
+3.create and manipulate (i) basic variables (ii) complex objects e.g., vectors and data frames 
+4.import data from .csv or load() R data objects 
+5.define and apply user-defined functions 
+6.familiar with random number generators e.g., rnorm() and runif() 
+7.install and load packages as required 
+8.logical conditions e.g., x==y 
+9.describe a data set using (i) summary statistics (ii) plots including ggplot2 
+NB This is an indicative list 
+CS5702 > Lecture 9: Revision 27
+--- page 28 ---
+Revision topics (2/5)
+1.Data quality checking 
+2.types of data checking 
+3.concept of missingness 
+—why missingness is a problem
+—how it could be managed in R 
+4.be able to produce a quality plan 
+—understand an R implementation 
+—be familiar with the pros and cons of different data cleaning 
+strategies including imputation 
+CS5702 > Lecture 9: Revision 28
+--- page 29 ---
+Revision topics (3/5)
+1.Exploratory data analysis 
+2.explain EDA and EDA processes 
+3.understand effective (and less effective) visualisation 
+techniques 
+4.be able to understand an EDA for a new data set 
+5.interpret your findings 
+CS5702 > Lecture 9: Revision 29
+--- page 30 ---
+Revision topics (4/5)
+1.Engineering not hacking
+2.explain the importance of adopting an engineering 
+approach 
+3.be able to critique given R code 
+CS5702 > Lecture 9: Revision 30
+--- page 31 ---
+Revision topics (5/5)
+1.Natural language processing (NLP) 
+2.outline the basic steps to prepapre text e.g., 
+tokenisation and stemming 
+3.explain in general terms techniques like sentiment 
+analysis and topic analysis 
+4.interpret the results from a sentiment analysis 
+CS5702 > Lecture 9: Revision 31
+--- page 32 ---
+CS5701 (QDA)
+You will also require additional competencies in R, e.g., 
+- using lm() and glm() to build linear and logistics 
+regression models 
+- understand how to evaluate model fit diagnostics 
+- understanding inferential statistical tests such as the 
+Welch/t-test and Chi-squared 
+CS5701 will provide additional guidance. 
+CS5702 > Lecture 9: Revision 32
+--- page 33 ---
+To reiterate, 
+these topics are 
+intended to guide, 
+not to be exhaustive 
+or definitive
+CS5702 > Lecture 9: Revision 33
+--- page 34 ---
+But ...
+You will not be expected to have an in depth knowledge of
+- Shiny 
+- Advanced text processing e.g., word embeddings, large 
+language models, etc 
+- Machine learning 
+or from memory 
+- to write R code 
+- calculate stats by hand 
+CS5702 > Lecture 9: Revision 34
+--- page 35 ---
+5. Exam tactics
+—Read the question at least 3 times - check for verbs e.g. list, 
+describe, compare, discuss, critically evaluate. Highlight key 
+phrases 
+—Give what is asked for, not what you hoped 
+—Allocate your time according to the marking scheme (10% ~ 
+5 mins + margin) 
+—For longer questions, plan your answer and make rough notes 
+—If you run short of time outline the rest of your intended 
+answer 
+CS5702 > Lecture 9: Revision 35
+--- page 36 ---
+More tactics
+—Attempt the required number of questions even if you 
+have to guess 
+—For Section B 
+—Quality not quantity 
+—Make sure you fully explain your answers and 
+assumptions 
+—Watch your time carefully 
+CS5702 > Lecture 9: Revision 36
+--- page 37 ---
+CS5702 > Lecture 9: Revision 37

@@ -1,9 +1,12 @@
 # CS5802 Study Guide (read in order, first-time learner)
 
+Covers CS5701 QDA and CS5702 Modern Data for the joint CS5802 exam.
+
 How this guide is built
-- Chapters follow the order you learn things. Each chapter uses the same layout: **The idea in plain words, Key terms, How it works, Scenarios, Words to use in your written answer, Traps.** Later chapters use ideas from earlier ones, and I say so.
+- Chapters follow the order you learn things. Each chapter uses the same layout: **The idea in plain words, Key terms, How it works, Scenarios, How to write it in the exam, Traps.** Later chapters use ideas from earlier ones, and I say so.
 - Tags: **[SLIDES]** = from your lecture slides. **[GENERAL]** = standard knowledge, not in your repo. **[QUIZ]** = pattern from the lecturer's practice questions.
-- The "Words to use" boxes are the standard statistics terms for written answers. The marking scheme itself is not in the repo, so these are the terms I would expect a marker to look for. If your lecturer gave model answers, send them and I will align the wording.
+- The "How to write it in the exam" boxes show exam-style sentences using the correct statistical terms. There are no official model answers (the lecturer does not release them), so these follow the lecturer's stated criteria: explain reasons, state assumptions, be specific. See Chapter 19.
+- Read Chapters 1 to 12 for QDA, 13 to 18 for Modern Data, 19 for the exam and Section B, 20 for practice questions, 21 for the trap bank.
 
 ## The 4-question method for ANY exam question
 1. **What are the variables, and what type is each?** (number or category, Chapter 1)
@@ -28,6 +31,7 @@ How this guide is built
 | H0, H1 | null / alternative hypothesis | "nothing special" vs "something is going on" |
 
 ---------------------------------------------------------------------
+
 
 # CHAPTER 1. Data and the two kinds of variable
 
@@ -60,7 +64,7 @@ In R `str()`: `num` is a number, `Factor` is a category.
 | Student ID | not a quantity | it is a label. Do not average it |
 | Group coded 1 and 2 | categorical, binary | the numbers are only codes |
 
-## Words to use
+## How to write it in the exam
 "The variable is categorical (nominal) because its values are labels with no natural order, so a mean is not meaningful."
 
 ## Traps
@@ -68,6 +72,7 @@ In R `str()`: `num` is a number, `Factor` is a category.
 - Lecture 1 lists ordinal under numerical, while your Week 2 Modern Data table treats it as separate. **Ambiguous in the slides.** Say which one you assume.
 
 ---------------------------------------------------------------------
+
 
 # CHAPTER 2. Describing one variable
 
@@ -113,7 +118,7 @@ Line = median. Box = Q1 to Q3. Whiskers. Dots = outliers (beyond 1.5 × IQR from
 | Compare spread of two sets | SD or IQR |
 | "Which is a measure of location?" | mean, median, mode (NOT SD, IQR, range) |
 
-## Words to use
+## How to write it in the exam
 - "The distribution is right-skewed, so the mean is larger than the median. The median and IQR are the more appropriate summaries."
 - "The standard deviation is in the same units as the data, which is why it is easier to interpret than the variance."
 
@@ -125,6 +130,7 @@ Line = median. Box = Q1 to Q3. Whiskers. Dots = outliers (beyond 1.5 × IQR from
 - Mean imputation (filling gaps with the mean) keeps the mean, shrinks the spread and can create impossible values (1.5 children).
 
 ---------------------------------------------------------------------
+
 
 # CHAPTER 3. Which plot and which summary? (every combination)
 
@@ -149,13 +155,14 @@ The plot depends only on the variable types from Chapter 1.
 - Café drinks (tea, coffee, hot chocolate, other): frequency table, proportion, bar chart. NOT mean, NOT boxplot.
 - Iris: sepal width (numeric) gets a histogram; species (category) gets a bar or pie chart. A scatter plot needs two numeric variables, so "scatter of species and sepal length" is wrong.
 
-## Words to use
+## How to write it in the exam
 "Hours is a continuous numerical variable and course is categorical, so side-by-side boxplots show the distribution of hours for each course."
 
-## Good-graph rules [GENERAL, week 7 not in repo]
-Label axes with units, honest scales, show uncertainty, don't join unordered categories with a line.
+## Good-graph rules [SLIDES W6, full list in Chapter 14.4]
+Label variables, units and sources; use fair scales; only connect points when the connection means something (never join unordered categories with a line); show uncertainty; avoid dual y-axes.
 
 ---------------------------------------------------------------------
+
 
 # CHAPTER 4. Samples, populations and estimates
 
@@ -183,7 +190,7 @@ Each handful of 10 sweets gives a different number of red. The estimate is never
 | "True average sleep of all students" | parameter |
 | The "95%" in a 95% CI | confidence level |
 
-## Words to use
+## How to write it in the exam
 "A statistic is calculated from a sample and used to estimate the population parameter. The confidence level is chosen by the analyst and describes the reliability of the method."
 
 ## Traps
@@ -192,6 +199,7 @@ Each handful of 10 sweets gives a different number of red. The estimate is never
 - 400 random voters out of 2 million is plenty. The population size barely matters.
 
 ---------------------------------------------------------------------
+
 
 # CHAPTER 5. Standard error: how much does an average wobble?
 
@@ -218,7 +226,7 @@ Height example [SLIDES]: s = 4.9, n = 30. √30 = 5.48. SE = 4.9 ÷ 5.48 = **0.8
 - To **halve** the margin of error you need **4 times** the sample (n = 100 → 400).
 - The spread of the data (s) does not shrink as n grows. The SE does.
 
-## Words to use
+## How to write it in the exam
 "The standard error is s over the square root of n, so quadrupling the sample size halves the standard error and therefore halves the margin of error."
 
 ## Traps
@@ -227,6 +235,7 @@ Height example [SLIDES]: s = 4.9, n = 30. √30 = 5.48. SE = 4.9 ÷ 5.48 = **0.8
 - The difference between sample mean and the claim (148 − 143 = 5) is **not** the SE.
 
 ---------------------------------------------------------------------
+
 
 # CHAPTER 6. Confidence intervals
 
@@ -290,7 +299,7 @@ When data are not Normal: resample with replacement (same size), compute the sta
 ## When to use a CI vs a test [QUIZ]
 A CI estimates a **range of plausible values**. A test checks a **specific claim**. They agree (Chapter 7).
 
-## Words to use
+## How to write it in the exam
 - "We are 95% confident that the true population mean lies between 28.4 and 33.6 minutes."
 - "The confidence level of 95% means that, if the sampling were repeated many times, about 95% of the intervals constructed in this way would contain the true population mean."
 - "The interval is narrower because a larger sample reduces the standard error."
@@ -303,6 +312,7 @@ A CI estimates a **range of plausible values**. A test checks a **specific claim
 - Choosing "the CI shows the sample proportion is between a and b". The sample proportion is already known, and the CI is about the population.
 
 ---------------------------------------------------------------------
+
 
 # CHAPTER 7. Hypothesis tests and p-values
 
@@ -388,7 +398,7 @@ t = test statistic (2.31 SEs from 3). df = n − 1 = 49, so n = 50. The "alterna
 - Very large sample, p < 0.001, d = 0.05: "statistically significant, but may not be practically meaningful". It is not an error. [QUIZ]
 - Type I and Type II errors are marked **not assessed** in your slides.
 
-## Words to use
+## How to write it in the exam
 - "We reject the null hypothesis at the 5% significance level; there is statistically significant evidence that ..."
 - "We fail to reject the null hypothesis; there is insufficient evidence that ... This does not prove the null hypothesis is true."
 - "The result is statistically significant but the effect size is small, so it may not be practically important."
@@ -403,6 +413,7 @@ t = test statistic (2.31 SEs from 3). df = n − 1 = 49, so n = 50. The "alterna
 - A single t-test for three groups is wrong (needs ANOVA).
 
 ---------------------------------------------------------------------
+
 
 # CHAPTER 8. Count data: two categorical variables
 
@@ -438,7 +449,7 @@ E(A, upgraded) = 52 × 74 ÷ 171 = 22.5. Others: 51.5, 29.5, 67.5. All above 5, 
 | Mean of a numeric variable across 2 groups | t-test, not chi-squared |
 | Percentages reported but never tested (antibiotics example) | descriptive numbers are not a test |
 
-## Words to use
+## How to write it in the exam
 - "H0: the two variables are independent. As p = 0.01 is below 0.05 we reject H0: there is evidence of an association between course and preferred beverage."
 - "p > 0.05, so there is no evidence of an association." (Not "proved independent".)
 - "The test shows an association, not causation, and does not tell us how large it is."
@@ -451,6 +462,7 @@ E(A, upgraded) = 52 × 74 ÷ 171 = 22.5. Others: 51.5, 29.5, 67.5. All above 5, 
 - [SLIDES, optional] McNemar's test for paired categories. Bonferroni (divide α by the number of tests). Simpson's paradox (an association can reverse when you split by a third variable).
 
 ---------------------------------------------------------------------
+
 
 # CHAPTER 9. Correlation and simple regression
 
@@ -480,7 +492,7 @@ For two **numerical** variables: do they move together, and by how much? **Corre
 Assumptions: linear relationship, independent errors, constant variance, Normal errors. Fixes: log(y) (not if y has zeros or negatives), polynomial terms, other models.
 A high R-squared and a significant slope are not enough. Check the plots.
 
-## Words to use
+## How to write it in the exam
 - "For each additional unit of x, y increases by b on average."
 - "The model explains 60.6% of the variation in y."
 - "The residuals are randomly scattered around zero, so the linear model is reasonable." / "The funnel shape suggests non-constant variance."
@@ -492,6 +504,7 @@ A high R-squared and a significant slope are not enough. Check the plots.
 - Reading R² 0.6062 as 6% or 54%.
 
 ---------------------------------------------------------------------
+
 
 # CHAPTER 10. Linear models with categories (ANOVA, ANCOVA) and ablation
 
@@ -516,7 +529,7 @@ One tool, `lm(y ~ ...)`, handles all of these. What changes is the type of the e
 - Exam score by course adjusting for GPA: `lm(score ~ course + GPA)` (one categorical + one numerical). To test whether course helps, compare the model with and without course. `chisq.test(course, score)` is wrong (score is numeric). GPA must not be removed because it is a number.
 - Apples by fertiliser A/B/C: boxplots are suitable, ANOVA tests "no difference in the mean weight across all fertilisers", one t-test is **not** enough.
 
-## Words to use
+## How to write it in the exam
 "We use a linear model because the response is numerical. The categorical variable is entered as dummy variables relative to the reference level. Adjusting for GPA, course ... "
 
 ## Traps
@@ -526,7 +539,8 @@ One tool, `lm(y ~ ...)`, handles all of these. What changes is the type of the e
 
 ---------------------------------------------------------------------
 
-# CHAPTER 11. Multiple regression, model building, data quality
+
+# CHAPTER 11. Multiple regression and model building
 
 ## The idea in plain words
 Use several explanatory variables at once: Y = b0 + b1·X1 + ... + bk·Xk. Each coefficient is the effect of that variable **holding the others fixed**.
@@ -550,20 +564,16 @@ F-statistic: 54.91 on 3 and 107 DF, p-value < 2.2e-16
 - **Multicollinearity:** highly correlated predictors make each one's role hard to interpret. Detect with correlations, pair plots or `vif()`: 1 = none, 1 to 5 moderate, above 5 potentially high. Remedy: keep one predictor.
 - Transformations: log(y) when variance rises with the fitted values; polynomial terms for curvature.
 
-## Data quality [SLIDES, plus GENERAL for imputation]
-- Look for **invalid** (impossible), **implausible**, **missing**, **duplicated**, **inconsistent** data.
-- Actions: ignore, replace with NA, delete, correct, impute. Justify and document the choice. Keep the original columns.
-- Hidden NAs (99, −999). Ask the data owner. Don't delete values that go against your theory. Missingness can itself be informative.
-- Clinical trial example: age 12 to 99 with many 99s = suspect system default. "nwp" vs "NWPH" = standardise spelling.
-- **Mean imputation:** keeps the mean, shrinks the spread, weakens correlations, can create impossible values [GENERAL for the extras]. Alternatives: median, regression, multiple imputation, or leave as NA and report.
-- Outliers [GENERAL]: z-score, boxplot rule (1.5 × IQR). ANOVA is not an outlier method. Unusual can be real. Impossible is an error.
+## Data quality
+See Chapter 15 (data quality, missingness, cleaning and imputation), which collects all of it in one place.
 
-## Words to use
+## How to write it in the exam
 - "temp has a positive effect on ozone: each 1-unit increase in temp is associated with a 1.65-unit increase in ozone, holding rad and wind constant (p < 0.001)."
 - "The model is significant overall (F-test p < 0.05) and explains 60.6% of the variance."
 - "To follow parsimony we remove non-significant terms one at a time and compare models using AIC."
 
 ---------------------------------------------------------------------
+
 
 # CHAPTER 12. Logistic regression and choosing a model
 
@@ -592,7 +602,7 @@ When the thing you explain has only **two outcomes** (yes/no), a straight line i
 - Loan status (paid/defaulted): logistic. Blood pressure (a number) with age, treatment, weight: **linear regression**. A categorical *explanatory* variable never forces logistic. A grade out of 100 is continuous, so linear, not logistic.
 - Diagnostics differ from linear models (look for outliers). With enough data, hold out a test set.
 
-## Words to use
+## How to write it in the exam
 - "The response is binary, so we use logistic regression."
 - "The odds ratio of 0.79 means that each extra unit of weight multiplies the odds of infection by 0.79, a 21% decrease."
 - "Linear regression is unsuitable because it can predict probabilities outside 0 and 1."
@@ -604,74 +614,442 @@ When the thing you explain has only **two outcomes** (yes/no), a straight line i
 
 ---------------------------------------------------------------------
 
-# CHAPTER 13. Modern Data (CS5702): rich data, reproducibility, R
 
-## Rich data [SLIDES W2]
-- **4 Vs:** Volume, Variety, Velocity, Veracity (quality and trustworthiness).
-- Data kinds: structured vs unstructured, temporal vs spatial, human vs machine, static vs streaming, public vs private.
-- A **database** is a collection of tables. Join them into one rectangular data frame. R connects through DBI/RSQLite and SQL.
-- R holds data in RAM (need about 2× the raw size). Solutions for big data: `bigmemory`, `ff`, `data.table`, parallel computing. This module focuses on small, in-memory data.
-
-## Engineering or hacking [SLIDES W3]
-- NHS COVID case: results stored in an old `.xls` file with a row limit (about 65K). Cases past the limit were dropped silently. Lesson: tools have limits, check them.
-- **Reproducible** = same data and same code give the same result. **Replicable** = new data gives similar findings.
-- **FAIR:** Findable, Accessible, Interoperable, Reusable.
-- **Metadata** = data about data (meaning, units, valid ranges, date format). Without it you get "mystery data sets".
-- Good code: readable names, comments, layout, **user-defined functions** (reuse and change in one place). A function has a name, arguments, a body and a return value.
-- `install.packages()` once, `library()` every session. Keep raw data read-only. Use RStudio projects. Consider GitHub.
-- Generative AI writes plausible code that can be wrong: you need enough understanding to check it.
-
-## R basics to recognise
-`str()` (what kind of box each column is), `summary()` (what is inside), `dim()`, `head()`, `$` selects a column, `na.omit()` deletes rows with NAs, `read.csv()` / `write.csv()`, `function(x, y) { x * y }`.
-
-## Words to use
-"Metadata documents the meaning, units and valid values of each variable, making the data reusable (the R in FAIR) and the analysis reproducible."
-
----------------------------------------------------------------------
-
-# CHAPTER 14. NLP and text [SLIDES: the CS5702 "Lecture 7" file]
+# CHAPTER 13. R basics (what the exam expects you to read and recognise)
 
 ## The idea in plain words
-Computers need numbers. NLP turns messy text into structured numbers.
+You will not write code in the exam [SLIDES W10 revision]. You must **read** R code and output and say what it does. The revision lecture lists: data types, vectors and data frames, importing data, user-defined functions, random number generators, packages, logical conditions, and describing data with summary statistics and ggplot2.
+Facts marked [R] are standard R behaviour that I know to be correct but are not spelled out in your repo slides.
+
+## Data types [R]
+| Type | Example | Note |
+|---|---|---|
+| logical | TRUE, FALSE (or T, F) | yes/no values |
+| integer | 5L | whole numbers (`<int>` in a tibble) |
+| double ("numeric") | 3.14 | decimals (`<dbl>` in a tibble) |
+| character | "hello", "T" | text, always in quotes |
+| factor | levels "Female", "Male" | how R stores a categorical variable |
+- `class(x)`, `typeof(x)` and `str(x)` tell you the type.
+- `"T"` in quotes is **character**. `T` without quotes is **logical** TRUE.
+
+## Vectors and coercion [R]
+- A **vector** holds values of ONE type: `c(1, 2, 3)`.
+- If you mix types, R converts everything to the most flexible type. Order: **logical → integer → double → character**.
+- `c(TRUE, FALSE, "T")` becomes character: "TRUE" "FALSE" "T".
+- `c(TRUE, 2)` becomes numeric: 1 2 (TRUE counts as 1, FALSE as 0).
+
+## Special values [R]
+| Value | Meaning | Where it comes from |
+|---|---|---|
+| NA | missing value | a blank in the data |
+| NaN | "not a number" | 0/0, so also FALSE/0 |
+| Inf | infinity | 1/0, so also TRUE/0 |
+| NULL | nothing at all | an empty object |
+- A vector containing Inf and NaN is still a **numeric** vector.
+- `mean(x)` returns NA if x contains NA. Use `mean(x, na.rm = TRUE)`.
+- Test for missing values with `is.na(x)`, never `x == NA`.
+
+## Data frames [R, SLIDES W1]
+- A **data frame** is a table: each column is a vector, all columns have the same length, and different columns can have different types.
+- `nrow(df)` = number of rows. `ncol(df)` = number of columns. `dim(df)` = both. **`length(df)` = number of columns** (not rows). `len()` does not exist in R (it is Python).
+- `df$age` selects a column. `df[2, ]` = row 2. `df[ , 3]` = column 3. `df[df$age > 30, ]` = rows where age is over 30. Square brackets `[ ]` index. Round brackets `( )` call a function.
+- `head(df)` first rows. `str(df)` types. `summary(df)` ranges, counts and NAs.
+
+## Logical conditions [R]
+`==` equal, `!=` not equal, `<`, `>`, `<=`, `>=`, `&` and, `|` or, `!` not. `x == y` compares. `x <- 5` (or `x = 5`) assigns. The result of a comparison is a logical vector.
+
+## Random numbers [R, SLIDES W1/W6]
+- `rnorm(n, mean, sd)`: n values from a Normal (bell-shaped) distribution.
+- `runif(n, min, max)`: n values equally likely anywhere between min and max (uniform).
+- `sample(x, size, replace = TRUE)`: draw from x, with replacement.
+- `set.seed(123)`: makes random numbers repeatable (reproducible). It must come **before** the random calls. [SLIDES W6: the LLM example put `set.seed` too late, so the code was not fully reproducible.]
+
+## Importing, packages and functions [R, SLIDES W3]
+- `read.csv("file.csv")` reads a CSV into a data frame. `load("file.Rda")` loads saved R objects. `write.csv()` saves.
+- `install.packages("dplyr")` once per computer. `library(dplyr)` every session.
+- A **user-defined function**: `multiply <- function(x, y) { x * y }`. It has a name, arguments, a body and a return value. Why use them: reuse, readability, change in one place.
+
+## The pipe and dplyr [R, SLIDES Lect8]
+- `%>%` passes the result on the left into the function on the right ("and then").
+- `group_by(rating)` work within each group. `summarise(m = mean(score), n = n())` one row per group. `mutate()` add a column. `filter()` keep rows. `count()` count rows. `inner_join()` keep only rows that match in both tables. `anti_join()` remove the rows that match (used to remove stop words).
+
+## ggplot2 [R]
+`ggplot(df, aes(x = a, y = b)) + geom_point()`. Common layers: `geom_point` (scatter), `geom_histogram`, `geom_boxplot`, `geom_bar` (counts per category), `geom_col` (bar heights you give), `geom_smooth` (trend line), `facet_wrap(~group)` (one panel per group).
+
+## Worked example MCQs from the revision lecture [SLIDES W10]
+**"Number of rows in myDF?"** A `length(myDF)` B `len(myDF)` C `length[myDF]` D `nrow(myDF)`.
+- **D.** `nrow` gives the rows. A gives the number of **columns**. B is Python, not R. C uses square brackets, which index rather than call a function.
+
+**Match x, y, z to their types:**
+```
+x <- sample(c(T,F), 10, replace = TRUE)
+y <- c(x, "T")
+z <- x/0
+```
+Options: character vector, numeric vector, logical vector, alphabet vector, NaN.
+- **x = logical vector**: it is drawn from TRUE and FALSE.
+- **y = character vector**: adding the text "T" coerces everything to character.
+- **z = numeric vector**: TRUE/0 = Inf and FALSE/0 = NaN, which are numeric values. "NaN" is a distractor: it is a value inside z, not z's type. "Alphabet vector" does not exist.
+
+## Traps
+- `length(df)` is the number of columns.
+- "T" (quotes) is text. T is TRUE.
+- NaN is a value, not a vector type.
+- `set.seed` after the random numbers does not make them reproducible.
+
+---------------------------------------------------------------------
+
+# CHAPTER 14. Engineering, rich data, EDA, presenting data, LLM tools (Modern Data)
+
+## 14.1 Rich data [SLIDES W2]
+- **4 Vs:** Volume (how much), Variety (how many kinds), Velocity (how fast it arrives), Veracity (how trustworthy).
+- Kinds of data: structured vs unstructured (tables vs free text, images), temporal vs spatial, human vs machine generated, static vs streaming, public vs private.
+- A database is a collection of tables, joined into one rectangular data frame. R connects through DBI/RSQLite and SQL.
+- R holds data in memory (RAM), and needs about 2× the raw size. For big data: `bigmemory`, `ff`, `data.table`, parallel computing. This module focuses on small, in-memory data.
+
+## 14.2 Engineering, not hacking [SLIDES W3, W10]
+- The revision lecture asks you to "explain the importance of an engineering approach" and "critique given R code".
+- NHS COVID case: test results were stored in an old `.xls` format with a row limit (about 65K), and cases past the limit were dropped silently. Lesson: tools have limits; check them.
+- In published ML experiments, 22 of 49 papers had demonstrable errors.
+- **Reproducible** = the same data and the same code give the same result. **Replicable** = new data gives similar findings.
+- **FAIR data:** Findable, Accessible, Interoperable, Reusable.
+- **Metadata** = data about data: meaning of each variable, units, valid ranges, date format. Without it you get "mystery data sets" (does 03/04/26 mean 3 April or 4 March?).
+- Good code: meaningful names, comments, consistent layout, user-defined functions, no copy-paste repetition, raw data kept read-only, RStudio projects, version control (GitHub).
+- **How to critique R code** (checklist): Is it readable (names, comments)? Is it reproducible (`set.seed` first, no hard-coded file paths, raw data untouched)? Is it correct (right function, right column, NAs handled)? Does it check its input (types, missing values, ranges)? Is it repeated where a function would do?
+
+## 14.3 Exploratory data analysis (EDA) [Week 4 lecture NOT in repo; content below is GENERAL plus the revision list]
+- The revision lecture asks you to "explain EDA and EDA processes", "understand effective (and less effective) visualisation", "understand an EDA for a new data set" and "interpret your findings".
+- **EDA** = getting to know a data set before modelling: its size, variable types, distributions, missing values, outliers, and relationships between variables.
+- A typical process: (1) check the size and types (`dim`, `str`); (2) summarise each variable (`summary`, frequency tables); (3) plot each variable (histogram, boxplot, bar chart: Chapter 3); (4) plot pairs (scatter plots, boxplots by group, tables); (5) note quality problems (Chapter 15); (6) write down what you found and what questions it raises.
+- Interpreting: describe shape (symmetric or skewed), centre, spread, unusual values, and relationships (direction, strength, form). Say what it means for later analysis (e.g. "right-skewed, so consider the median or a log transform").
+
+## 14.4 Presenting data effectively [SLIDES W6 "Lecture 6: Communicating data analysis"]
+- Think first about **who** the audience is and what **question** they need answered. Tools make it easy to "click and viz" without thinking about the purpose.
+- Two perspectives (Berinato, 2016):
+  - **Conceptual** (focus: ideas; goal: simplify, teach, e.g. an organisation chart) vs **data-driven** (focus: statistics; goal: inform, e.g. revenues over two years).
+  - **Declarative** (affirm something: "here is our budget by department") vs **exploratory** (confirm or discover: "did marketing contribute to rising profits?").
+- **Tell a story:** start with the question; what must the reader understand or decide; make the main finding easy to see (e.g. a title that states the finding); stay faithful to the evidence; show uncertainty or exceptions if they change the interpretation.
+- **Seven visualisation rules [SLIDES]:**
+  1. Label variables, units and sources clearly.
+  2. Choose scales that represent differences fairly, and explain transformations (e.g. a log axis).
+  3. Only connect observations when the connection has meaning (no line between unordered categories).
+  4. Where possible, show the uncertainty (e.g. confidence intervals).
+  5. Don't break with convention without a very good reason.
+  6. Avoid dual y-axes with different scales.
+  7. Use colour, annotation and layout to help the intended reader.
+- **Three questions to ask when reading any chart [SLIDES]:** (1) what is it trying to show (the narrative)? (2) how are colour, shape, size and perspective used: do they lead or distract? (3) where do the data come from?
+- **Shiny:** an R framework for interactive web apps; elements update when the user changes an option (reactivity). Not examined in depth [SLIDES W10].
+- Week goal: be able to **critique a chart and suggest improvements**.
+
+**How to critique a chart (exam method):** for each problem: what is wrong → why it misleads or confuses → the fix. E.g. "The y-axis starts at 90, which exaggerates small differences; start it at 0 or state the truncation." "Unordered categories are joined by a line, which implies a trend; use a bar chart." "No uncertainty is shown; add confidence intervals." "Axis has no units; label it."
+
+## 14.5 Using LLM tools for R code [SLIDES W6]
+- LLMs (ChatGPT, Claude, Copilot...) can generate, debug and explain R code. GPT = Generative Pre-trained Transformer.
+- **Ethics:** follow any assessment rules on LLM use, and **declare** your use. Don't present AI-assisted work as entirely your own.
+- **Warnings:** plausible nonsense; bland or irrelevant answers; **stochastic** (different answer each time); new model releases hurt reproducibility. Always check the output.
+- **Workflow:** (1) define the task and acceptance criteria; (2) prepare context and write the prompt; (3) inspect the output; (4) test in R on a minimal example; (5) refine and retest; (6) integrate, verify and document.
+- **Slide example:** asked for random data with Income, DistanceLondon and Degree (Y/N). The code invented relationships (income falling with distance, doubled for graduates) that were never requested, and placed `set.seed(123)` after some random values had already been generated, so it was not fully reproducible.
+- **Tips:** interactive prompts, number the steps, give context ("I'm a beginner"), say the type of output, give constraints, ask it to justify its answer.
+- W1 example: a prompt for "normally distributed with negative skew" (a contradiction) returned unskewed data; a good tool should have challenged the prompt.
+
+---------------------------------------------------------------------
+
+# CHAPTER 15. Data quality, missingness, cleaning and imputation
+
+Sources: QDA lec8 slides on data quality [SLIDES], the revision list [SLIDES W10]. The Modern Data Week 5 lecture is **not in the repo**, so the parts marked [GENERAL] are standard knowledge.
+
+## The idea in plain words
+Before trusting any result, check that the data are correct and complete. A result from bad data is a bad result.
+
+## What the revision lecture expects [SLIDES W10]
+Types of data checking; the concept of missingness (why it is a problem and how to manage it in R); producing a **quality plan**; understanding an R implementation; pros and cons of cleaning strategies **including imputation**.
+
+## Types of problem (with how to spot them)
+| Problem | Meaning | Example | How to spot it |
+|---|---|---|---|
+| Invalid / impossible | cannot be true | attendance −10%, age −3 | `summary()` min/max outside the valid range |
+| Implausible | possible but suspicious | age 99 many times | frequency tables, histograms, ask the owner |
+| Missing | no value | NA in study_mode | `summary()` NA counts, `is.na()` |
+| Hidden missing codes | missing disguised as a number | 99, −999 | spikes at odd values |
+| Inconsistent | same thing written differently | "nwp" vs "NWPH", "Male" vs "M" | `table()` of categories |
+| Duplicated | same row twice, or an ID used twice | two rows for one id | `duplicated()`, count of unique ids |
+| Wrong type | numbers stored as text, codes stored as numbers | group 1/2 as a number | `str()` |
+| Cross-variable conflict | values that contradict each other | graduation before enrolment | compare columns |
+- [SLIDES] clinical trial example: a negative blood-pressure reduction is possible (BP can rise); age 12 to 99 with many 99s suggests a system default, so ask the owner; centre names "nwp" vs "NWPH" need standardising; log(y) cannot be used if y has negatives.
+
+## Why missingness is a problem [GENERAL, linked to the revision list]
+- Fewer rows means less information, wider CIs and less power.
+- **Bias:** if the missing people differ from the rest (e.g. low scorers skip the question), results are distorted.
+- Many R functions drop or fail on NA (`mean` returns NA; `lm` silently drops incomplete rows).
+- Types: **MCAR** (missing completely at random: unrelated to anything), **MAR** (missing at random: related to other observed variables), **MNAR** (missing not at random: related to the missing value itself). MNAR is the most dangerous.
+- [SLIDES] missingness itself can be informative.
+
+## Actions and their pros and cons [SLIDES list; GENERAL pros/cons]
+| Action | Pros | Cons |
+|---|---|---|
+| Ignore / leave as NA and report it | honest, simple | some analyses drop rows |
+| Delete rows (`na.omit`) | simple | loses data; biased if not MCAR |
+| Correct (with the owner's confirmation) | best when the true value is known | needs evidence |
+| Replace an invalid value with NA | stops a wrong value distorting results | creates missingness |
+| Mean imputation | keeps the mean; keeps the row | shrinks the spread, weakens correlations, can create impossible values (1.5 children) |
+| Median imputation | resistant to outliers | same spread problem |
+| Regression / model-based imputation | uses other variables | can make data look too certain |
+| Multiple imputation | reflects uncertainty | more complex |
+- [SLIDES] rules: justify and **document** every choice; keep the original data (never overwrite raw columns); ask the data owner; don't delete values just because they go against your theory; correct or impute only if it makes sense.
+
+## A quality plan (template)
+For each variable: **check** (what you test), **finding** (what you saw, with numbers), **action** (what you do), **reason**. Example: "attendance_rate: check range 0 to 100; found min −10; replace with NA because a negative rate is impossible; record the change."
+
+## Outliers [GENERAL]
+z-score (beyond about ±3 SDs), boxplot rule (beyond 1.5 × IQR), scatter plots. An outlier can be real: investigate it, don't delete it automatically. An impossible value is an error. ANOVA is not an outlier method.
+
+## How to write it in the exam
+Name the **variable**, quote the **number**, say **why** it is a problem, say **what you would do** and **why**.
+E.g. "attendance_rate has a minimum of −10, which is impossible for a percentage. I would set it to NA (keeping the original column) and report the change, rather than delete the whole row, because the row's other values are still usable."
+
+---------------------------------------------------------------------
+
+# CHAPTER 16. NLP and text processing [SLIDES: CS5702 Lecture 7 file (Week 8 NLP) and Lect8 recap]
+
+## The idea in plain words
+Computers only work with numbers. NLP (natural language processing) turns unstructured text (reviews, tweets, tickets) into structured numbers that a model can use.
 
 ## Key terms
-- **Corpus** = a collection of texts. **Document** = one text. **Token** = a unit, usually a word.
-- **Pipeline:** (1) pre-processing (lower case, punctuation, stop words, stemming/lemmatisation), (2) **tokenisation**, (3) **vectorisation** (one-hot, TF, TF-IDF, embeddings), (4) modelling.
-- **N-gram** = N neighbouring tokens. X words give X − (N − 1) n-grams (6 words: 5 bigrams, 4 trigrams). A bigram model predicts the next word from the previous one.
-- **Stop words:** common filler words (is, of, the). Adapt the list to your topic.
-- **Stemming** chops endings by rules (fast, may give non-words: studies → studi). **Lemmatisation** gives the dictionary form (went → go, mice → mouse).
-- **Regex:** a pattern for text (`[0-9]+` = one or more digits). **NER:** named entity recognition.
-- Supervised text classification: labelled examples, train/test split (e.g. 70/30), evaluate on unseen data. **Regression** predicts a number; **classification** predicts a class.
-- tidytext in R: `unnest_tokens` (one token per row, lower-cased), `anti_join(stop_words)`, `count(word, sort = TRUE)`.
-- Word clouds give a quick first impression, but sizes are hard to compare. Bar charts show exact counts. Sentence tokenisers can split wrongly on abbreviations ("DR.") and emails.
-- LLMs use the same ideas at huge scale (tokenisation, embeddings, attention).
+- **Corpus** = a collection of texts. **Document** = one text. **Token** = one unit, usually a word.
+- **Tasks:** sentiment analysis, named entity recognition (NER: finding names of people, places, companies), translation, summarisation, question answering, speech to text, OCR, classification, chatbots.
 
-## Words to use
-"Lemmatisation returns the dictionary form (e.g. went to go), while stemming only trims the ending, so it can produce non-words."
+## The NLP pipeline [SLIDES]
+1. **Pre-processing:** spelling correction, punctuation removal, **stop-word** removal, lower case, **stemming** or **lemmatisation**.
+2. **Tokenisation:** split into characters, words, **n-grams** or sentences.
+3. **Vectorisation:** turn tokens into numbers.
+4. **Modelling:** a machine-learning model learns from the numbers.
+
+## Pre-processing details
+- **Stop words:** very common filler words (the, is, of). tidytext has 1,149. Adapt the list to the topic (e.g. "r" is a stop word but matters in an R forum). In Jane Austen, "miss" is a title, not a feeling, so it should be added as a custom stop word.
+- **Stemming:** chops word endings by rules. Fast, but can produce non-words (studies → studi) and misses irregular forms (went stays went).
+- **Lemmatisation:** returns the dictionary form (went → go, better → good, mice → mouse). More accurate, slower.
+- **Regex** (regular expression): a pattern for text. `[0-9]+` = one or more digits.
+- Sentence tokenisers can split wrongly on abbreviations ("Dr.") and email addresses, so check the output.
+
+## N-grams
+- An **n-gram** is N neighbouring tokens. Bigram = 2, trigram = 3.
+- X words give **X − (N − 1)** n-grams. 6 words: 5 bigrams, 4 trigrams.
+- A bigram language model predicts the next word from the previous one: P(w2 | w1).
+
+## Vectorisation: five ways to turn words into numbers [SLIDES Lect8]
+| Method | How | Problem / strength |
+|---|---|---|
+| Label encoding | one number per word (email = 1) | invents an order words don't have. Good only for ordered categories (sizes, grades) |
+| One-hot encoding | a 1 in the word's own column, 0 elsewhere | very long and mostly zeros; no meaning (help and assist are as different as help and banana); new words have no column |
+| Bag of words | how often each word appears in a text | ignores word order |
+| TF-IDF | counts, but rare words weigh more and common words less | highlights distinctive words |
+| Word embeddings (Word2vec, GloVe, FastText) | short learned lists of 50 to 300 numbers; similar words get similar numbers | captures meaning: king − man + woman ≈ queen |
+- Embeddings put opposites close together (good·bad similarity 0.80), because they appear in the same sentences. **Embeddings alone do not know positive from negative**; sentiment needs a lexicon or labelled data.
+- **Word2vec** is a two-layer neural network that learns vectors from neighbouring words. **CBOW:** context words predict the target word (faster, better for frequent words). **Skip-gram:** the target word predicts its context (works with less data, better for rare words). Not examined in depth (advanced text processing is excluded [SLIDES W10]).
+
+## Supervised learning for text [SLIDES]
+- **Regression** predicts a number (house price). **Classification** predicts a class (grade, ticket priority, sentiment).
+- Labelled data (X = features, Y = target), split into **train (70%)** and **test (30%)**. The model learns on train and is evaluated on unseen test rows.
+- **ML life cycle:** data retrieval → preparation (wrangling, feature extraction/engineering, scaling and selection) → modelling → evaluation and tuning → deploy. Most of the time goes into preparing the data. For text, feature engineering = vectorisation.
+- IT ticket pipeline: data acquisition → text cleaning → pre-processing → vectorisation → build model → evaluation (predict priority High/Medium/Low).
+- LLMs use the same ideas at huge scale (tokenisation, embeddings, attention / Transformer). Not examined in depth.
+
+## Tidy text in R [SLIDES]
+- One token per row. `unnest_tokens(word, text)` splits into words, lower-cases them and removes punctuation.
+- `anti_join(stop_words)` removes stop words. `count(word, sort = TRUE)` word frequencies. `ggplot` for a bar chart.
+- **Word clouds:** a quick first impression, but sizes are hard to compare and long words look more important. **Bar charts** show exact counts.
+- Base R string functions: `paste`, `substr`, `grepl`, `strsplit`, `nchar`, `adist`.
+
+## How to write it in the exam
+"Before analysis the text is tokenised into words, lower-cased, and stop words are removed, so that frequent but meaningless words do not dominate the counts. Lemmatisation would reduce words to their dictionary form, so 'went' and 'go' are counted together."
 
 ---------------------------------------------------------------------
 
-# CHAPTER 15. General-knowledge topics (NOT in your repo, so treat with care)
-- **Sentiment analysis:** scores text as positive/negative/neutral, usually using a lexicon (a word list with scores) or a model. Weak on negation ("not good"), sarcasm and context.
-- **PCA:** combines many correlated variables into a few uncorrelated **components** that keep most of the variance. Use the proportion of variance explained (scree plot) to choose how many. **Autoencoders** do a non-linear version with a neural network.
-- Your course has not covered Week 5 (quality, imputation), Week 7 (presenting data), Week 9 (sentiment) and Week 10 (PCA) per your own report, so check Brightspace when they are released.
+# CHAPTER 17. Sentiment analysis [SLIDES: CS5702 Lect8]
+
+## The idea in plain words
+**Sentiment analysis** (opinion mining) finds the feeling in a text: positive, neutral or negative. Businesses use it for product reviews, brand monitoring on social media and customer service. The revision lecture says you must **explain** it and **interpret the results** of one.
+
+## Three kinds of sentiment score [SLIDES]
+1. **Label:** one label for the whole text (positive / neutral / negative).
+2. **Polarity:** each word +1, 0 or −1 (the **Bing** lexicon: positive or negative).
+3. **Intensity:** each word gets a strength, e.g. −5 to +5 (the **AFINN** lexicon: catastrophic −5, terrible −3, good +3, outstanding +5).
+
+## Approaches [SLIDES]
+Lexicon-based (dictionary-based, corpus-based), machine learning (e.g. Naive Bayes, SVM, neural networks), hybrid, other (aspect-based, transfer learning). The two in the lecture: lexicon-based and machine learning.
+
+## Lexicon-based: how it works [SLIDES]
+A **lexicon** is a list of words, each with a sentiment score.
+1. Split the text into words. 2. Look up each word. 3. Add the scores (words not in the lexicon count as 0). 4. Label: total above 0 = positive, below 0 = negative, 0 = neutral.
+- "Amazing product, worth the money!" → amazing +4, worth +2 → **+6, positive**.
+- Dictionary-based lexicons grow from a few known words using synonyms and opposites. Corpus-based lexicons learn scores from how words appear together in a large collection.
+
+## Where the lexicon goes wrong (the slides' four examples)
+| Review | Lexicon words | Score | Lexicon says | Truth | Why it fails |
+|---|---|---|---|---|---|
+| "Not bad at all." | bad −3 | −3 | negative | positive | **negation**: "not" flips "bad" |
+| "Great, it broke after one day." | great +3, broke −1 | +2 | positive | negative | **sarcasm** |
+| "The camera is great but the battery is terrible." | great +3, terrible −3 | 0 | neutral | mixed | **two opinions** on two parts |
+| "Do not buy." | none | 0 | neutral | negative | **no sentiment words** but clearly negative |
+
+## Pros and cons [SLIDES]
+| | Lexicon-based | Machine learning |
+|---|---|---|
+| Advantages | easy to access (many free lexicons); cheap; **no training data needed** | can learn sarcasm, irony and negation; no hand-made lexicon; fast once trained; usually more accurate |
+| Disadvantages | misses sarcasm, negation, irony, grammar and spelling mistakes; **domain-dependent** (a word gets the same score in every context); open to human bias; time-consuming to build by hand | needs a large (or small but high-quality) **labelled** data set; noise (emojis, slang) reduces accuracy; higher costs (labelling and computing) |
+- Machine learning = supervised learning: reviews are X, the sentiment label is Y, vectorise with embeddings, train on 70%, test on 30%, predict new reviews.
+
+## Which approach? [SLIDES]
+| Situation | Choose | Why |
+|---|---|---|
+| No labels, need a quick overview of 1,000 comments today | lexicon | fast, free, no training data |
+| 50,000 labelled tweets full of sarcasm and slang | machine learning | labels exist; it can learn sarcasm |
+| Six 200-year-old novels, no labels | lexicon | no labels; but check which words drive the score |
+
+## Sentiment in R [SLIDES]
+- Three lexicons in tidytext: **AFINN** (−5 to +5, 2,477 words), **Bing** (positive/negative, 6,786 words), **NRC** (yes/no for positive, negative and 8 emotions: anger, anticipation, disgust, fear, joy, sadness, surprise, trust).
+- Workflow: `unnest_tokens` → `inner_join(get_sentiments("bing"))` (keeps **only** words in the lexicon: in Jane Austen about 52,000 of 725,000 words, 7%) → `count(book, index = linenumber %/% 80, sentiment)` → `pivot_wider` → `mutate(sentiment = positive − negative)` → ggplot bar chart per 80-line section.
+- Reading the chart: each bar = net sentiment of 80 lines; above 0 = more positive. Most sections of the novels are positive (71% to 86%).
+- **Always check which words drive the score.** "miss" was the top "negative" word (1,855 times) but is a title ("Miss Bennet"). Fix: add it as a custom stop word.
+- Comparison word cloud: positive and negative words in one cloud.
+
+## How to interpret a sentiment result (exam method)
+1. **Say what it measures:** the balance of positive and negative words in each text, using a lexicon. It measures wording, not true satisfaction.
+2. **Describe the pattern** with numbers (does it rise with the ratings? which groups?).
+3. **Judge agreement:** direction, size, consistency. Note that a mean by group hides the spread inside each group.
+4. **Check the data:** group sizes (small groups give unreliable means), missing values, odd values.
+5. **Limitations:** negation, sarcasm, mixed opinions, domain words ("miss", "cheap"), words not in the lexicon count as 0 (only about 7% matched in Austen), longer texts get bigger totals if scores are summed, slang and emojis.
+6. **Improvements:** check top contributing words, custom stop words, handle negation (bigrams such as "not bad"), normalise by length, compare lexicons, use a labelled machine-learning model, test the association formally (e.g. Spearman correlation, because the rating is ordinal [GENERAL]).
 
 ---------------------------------------------------------------------
 
-# CHAPTER 16. Section B: the written data-analysis question
-
-Always: **state assumptions, quote numbers, give reasons**. Match the length to the marks. No code and no new calculations.
-- **Describe the data:** rows and columns, each variable's type and meaning, ranges and typical values, category counts and balance, missing values, relationships (r), one sentence of overall context.
-- **Data quality problems:** for each: **which column, how many, why it is a problem, what you would do**. Categories: impossible, implausible, missing, inconsistent, duplicated.
-- **Further checks:** by variable (is id unique, labels consistent, hidden codes, suspicious values, duplicates, units in the metadata, outliers, is the sample representative, why values are missing).
-- **Interpret a test (Welch t-test):** what is compared, what the plot shows, the statistic, p-value and CI (direction), significant or not, how big, assumptions (independent groups, roughly Normal), caveats (not causal, not adjusted).
-- **Judge a model (lm):** response and predictors, why the model type is appropriate, what each coefficient means (sign, size, p-value), fit (R²), what is questionable.
-- **Diagnostics:** for each plot say what you see, what it means, and how to improve it.
-- **Which analysis for a new question:** name variables and types, then the model or test, then assumptions.
+# CHAPTER 18. PCA and autoencoders [Week 10 lecture NOT in repo: GENERAL only]
+- Note: PCA is **not** in the revision lecture's topic list, so it is probably lower priority. Check with your lecturer.
+- **Dimensionality reduction:** describe many variables with fewer new ones.
+- **PCA (principal component analysis):** creates new uncorrelated variables (**principal components**) that are combinations of the original ones. PC1 captures the most variance, PC2 the next most, and so on. Scale the variables first if they are in different units.
+- Choose how many components with the **proportion of variance explained** or a **scree plot** (look for the "elbow").
+- **Autoencoders:** neural networks that compress the data into a small code and reconstruct it. A non-linear version of the same idea.
 
 ---------------------------------------------------------------------
 
-# CHAPTER 17. TRAP BANK (situation → slip → check → correct)
+# CHAPTER 19. The exam and how to get top marks in Section B
+
+## Exam structure [SLIDES: ExamIntro and W10 revision]
+- 2 hours, closed book, unseen questions, WiseFlow locked-down browser on a laptop.
+- **Section A:** about 15 to 20 MCQs (the two sources differ), each worth 1 to 4 marks, no penalty for wrong answers, 4 or 5 options or "link items from two lists". Breadth, covers QDA and Modern Data. **You must pass Section A.** Passing guarantees at least **C−**.
+- **Section B:** one data-analysis question with **6 sub-questions**, graded F to A*. You get given data, code and outputs; you provide **interpretation and insight**. "Like a mini coursework: **quality check, clean, EDA, model and text analysis**." Work in question order. Your final grade is the higher of C− and your Section B grade (if you pass A).
+- You will **not** write code, do new calculations or calculate stats by hand. Not examined in depth: Shiny, word embeddings, LLMs, machine learning.
+- The exam "has changed since 2024", so the Jan 2025 paper is a guide, not a template.
+
+## What the examiners say gets marks [SLIDES]
+1. **Explain the reasons** for your answers. Explain your **assumptions**.
+2. **Read the question at least three times.** Check the verb: *list, describe, compare, discuss, critically evaluate*. Highlight key phrases.
+3. **Give what is asked for**, not what you hoped for.
+4. **Allocate time by marks** (10% of marks ≈ 5 minutes plus a margin). Section B word guidance is given per sub-question (e.g. 50 to 150 words for 10 marks; 100 to 250 for 20 marks).
+5. **Quality, not quantity.**
+6. For longer questions, plan and make rough notes. If short of time, **outline** the rest of the answer (you can still get credit).
+7. Questions test **reasoning, understanding, comparing, planning and problem solving**. "It is not our intention to trick you."
+8. Model answers are **not** provided: the lecturer says they encourage "parroting". So there is no official answer key; the guidance below is built from the lecturer's stated criteria.
+
+## What an A-grade answer does (built from the criteria above)
+- **Specific:** names the variable, quotes the number from the output ("attendance_rate min −10"), not "there are some errors".
+- **Explains why:** every point has a "because".
+- **Interprets in context:** says what the result means for the real question ("female students scored about 9 points higher on average"), not only "p < 0.05".
+- **Uses correct statistical language** (see the "How to write it" boxes in each chapter).
+- **Is cautious and balanced:** "evidence of", "associated with", not "proves" or "causes". Mentions limitations and assumptions.
+- **Connects parts:** e.g. links a data-quality problem found earlier to a doubt about the model later.
+- **Suggests concrete next steps** where asked (a check, a better plot, a better model).
+- **Matches the verb:** "describe" = what you see; "explain" = why; "discuss / critically evaluate" = strengths, weaknesses and a judgement.
+- **Matches length to marks**, using the word guidance.
+
+## Sub-question templates
+- **Describe the data:** rows × columns; each variable's name, type and meaning; ranges and typical values; category counts and balance; missing values; relationships; one sentence of overall context.
+- **Data quality problems:** for each: variable, number, why it is a problem, what you'd do (Chapter 15).
+- **Further checks:** by variable: ids unique and complete; category labels consistent; hidden codes; impossible or implausible values; rounding patterns; duplicates; units and definitions in the metadata; cross-variable logic; outliers; whether the sample is representative; why data are missing.
+- **Interpret a test:** what is compared; what the plot shows; statistic, p-value and CI with direction; significant or not; how big; assumptions; caveats (not causal, not adjusted for other variables).
+- **Judge a model:** response and predictors (types); why this model type; what each coefficient means (sign, size, p-value); fit (R²); diagnostics; what is questionable.
+- **Diagnostics:** for each plot: what you see, what it means, how to improve.
+- **Text / sentiment analysis:** what it measures, the pattern, agreement, data checks, limitations, improvements (Chapter 17).
+
+## Worked example: sentiment sub-question [SLIDES W10 example Section B question, "QB.6", salesDF]
+Note: this is an example from the revision lecture, not from the Jan 2025 paper. If it turns out to be part of a specimen paper you want to save for a timed test, skip this box.
+
+Output: mean sentiment by rating (1 to 5): 1 → −0.89 (n = 9), 2 → −0.54 (n = 13), 3 → 0.32 (n = 22), 4 → 1.43 (n = 60), 5 → 2 (n = 95), NA → 2 (n = 1). Total 200 reviews.
+
+Points an A-grade answer would make:
+- **What it measures:** a lexicon-based score of each review's wording: positive words count +, negative words −, summed per review. It measures the tone of the words, not satisfaction directly.
+- **Agreement:** the mean score rises steadily with the rating (−0.89, −0.54, 0.32, 1.43, 2.00), negative for ratings 1 and 2 and positive from 3 upward. So the scores agree with the ratings **in direction** at the group level.
+- **But:** these are **means**; they hide the spread within each group, so individual reviews may disagree (a 1-star review with a positive score). No correlation or test is reported, so the strength of agreement is not quantified. Rating is ordinal, so a rank-based measure would suit [GENERAL].
+- **Data checks:** groups are very unbalanced (95 five-star vs 9 one-star), so low-rating means rest on few reviews and are less reliable. One review has a **missing rating** (NA), a data quality issue to investigate. Means are rounded to 2 decimals.
+- **Limitations of the lexicon:** negation ("not bad"), sarcasm ("great, it broke"), mixed opinions, domain-specific words, words not in the lexicon count 0, longer reviews get bigger totals.
+- **Improvements:** inspect the words that drive the scores, add custom stop words, handle negation with bigrams, normalise by review length, compare with another lexicon, or train a model on the labelled ratings.
+
+The other revision-lecture examples (QB.2, QB.3: data quality problems and further checks for studentDF, 10 and 20 marks) come from the Jan 2025 paper, which you are saving for the end.
+
+
+# CHAPTER 20. Practice question bank with explanations
+
+Each answer gives the reason, and why the other options are wrong. The chapter number tells you where the idea is taught.
+
+## 20.1 Lecturer practice set 1 (you scored 10/10)
+1. Diamond weight (g), suitable plots: **histogram, boxplot**. Weight is continuous. Pie and bar charts are for categories. (Ch 3)
+2. Diamond weight, measure of location: **median, mean**. SD and IQR measure spread, not location. (Ch 2)
+3. Eye colour, describe it: **tabulate the data**. Variance and median need numbers. (Ch 2)
+4. Tea or coffee, CI for the proportion: **prop.test()**. t.test is for a mean; summary() gives no CI. (Ch 6)
+5. Diamond weight, CI for the mean: **t.test()**. (Ch 6)
+6. "Bigger sample, wider CI": **False**. Bigger n gives a smaller SE and a narrower CI. (Ch 6)
+7. Pasta labelled 0.5 kg, 30 packets, "lighter than 0.5 kg?": **t.test()** (one-sample, H1: μ < 0.5). (Ch 7)
+8. When a CI rather than a test: **to estimate a range of plausible values for a parameter**. A test is for a specific claim. (Ch 6)
+9. p = 0.03, α = 0.05: **if H0 is true, there is a 3% probability of a result this extreme or more**. Not "3% chance H0 is true", not "97% chance H1 is true"; p says nothing about effect size. (Ch 7)
+10. Huge study, p < 0.001, d = 0.05: **significant but may not be practically meaningful**. Not an error: large samples detect tiny effects. (Ch 7)
+
+## 20.2 Lecturer practice set 2
+1. Study hours (number) by course (3 levels), select all: **A side-by-side boxplots, C histogram per course**. B pie chart of hours shows no course. D counts students per course, not hours. E is per student ID, not by course. (Ch 3)
+2. Preferred drink, select all: **A frequency table, B proportions, C bar chart**. D mean and E boxplot need numbers. (Ch 2, 3)
+3. prop.test, 130/200, CI (0.581, 0.714), TRUE: **C repeated surveys: about 95% of intervals contain the true proportion**. A: the CI is not about the people. B: 0.65 is only an estimate. D: 99% would be wider. E: true but useless; the sample proportion is already 0.65 and the CI is about the population. (Ch 6)
+4. CI width, select all TRUE: **A 99% wider than 95%, B larger n narrower, E larger SD wider**. C and D are the reverse. (Ch 6)
+5. t.test, claim 3, p = 0.0252, CI (3.10, 4.50), TRUE: **B reject at α = 0.05; agrees with the CI, which does not contain 3**. A: p is not P(H0 true). C: 0.0252 > 0.01, so do not reject at 0.01. D: a t-test does not test Normality. E: p is not the probability that the mean is 3.8. (Ch 7)
+6. 40 CS students and 45 different Maths students, compare means: **B two-sample (independent groups) t-test**. A paired is for the same people twice. C chi-squared is for counts. D is for a proportion. E one-sample compares one group with a fixed value. (Ch 7)
+7. Attended (yes/no) × passed (yes/no), select all: **A 2 × 2 table, B chi-squared test of independence, C H0: independent**. D t-test and E ANOVA need a numerical response. (Ch 8)
+8. Course (3) × drink (2), X² = 9.21, df = 2, p = 0.01, TRUE: **A evidence of an association at α = 0.05**. B: association is not causation. C: p is not P(independent). D: df = 2 means (3−1)(2−1), so 3 × 2, not 2 × 2. E: the test does not give the size (use Cramér's V or an odds ratio). (Ch 8)
+9. Caffeine (number) for 3 courses, select all: **A lm(caffeine ~ course), B one-way ANOVA, C each course compared with a reference course**. D: chi-squared is for counts. E: a categorical explanatory variable is fine in a linear model (dummy variables). (Ch 10)
+10. Score, course (3), GPA (number), select all: **A lm(score ~ course + GPA), B one categorical + one numerical explanatory, C compare models with and without course**. D: chi-squared cannot use a numerical score. E: numbers are fine as explanatory variables. (Ch 10)
+
+## 20.3 Week 10 practice set
+1. Loan status (Paid/Defaulted) with age and employment: **loan status is the dependent variable; logistic regression**. Binary response. (Ch 12)
+2. Iris (`Sepal.Width` num, `Species` factor): **histogram for sepal width and a pie chart for species**. A scatter plot needs two numerical variables; pie charts are not for numbers. (Ch 3)
+3. Heights, mean 142, SD 10: **t.test can compute the CI for the mean**. prop.test is for proportions; shapiro.test checks Normality; no claim is given, so H0/H1 cannot be written. (Ch 6, 7)
+4. Blood pressure (number) with age, treatment, weight: **numerical response, mixed explanatory: linear regression**. Logistic needs a categorical response. (Ch 12)
+5. Apples by fertiliser A/B/C, FALSE statement: **"one single t.test can test the three fertilisers"**. A t-test compares two means; use ANOVA. (Ch 10)
+6. Ozone ~ rad + temp + wind, TRUE: **temp has a positive effect** (+1.65, p = 2.4e-09). R² is 60.6%, not 54%. Wind is negative (−3.34). The F-test p < 2.2e-16, so the model is significant. (Ch 11)
+7. Campaign A/B × upgrade, X² = 2.82, df = 1, p = 0.093: **"campaign and upgrade were independent"** by elimination. Not significant, so not "a significant relationship". Expected counts all above 5 (smallest 22.5), so Fisher is not needed. A t-test is wrong for counts. The wording overstates the evidence ("no evidence of association" is the precise phrase); ask your lecturer. (Ch 8)
+8. Larger sample, same confidence: **narrower**. (Ch 6)
+9. Success rate 35%, new sample 45%, "did it increase?": **H0: p = 0.35, H1: p > 0.35**. H0 holds the old value; the sample value never goes in a hypothesis. (Ch 7)
+
+## 20.4 Revision-lecture example MCQs [SLIDES W10]
+- Rows of myDF: **nrow(myDF)**. (Ch 13)
+- Match x, y, z types: **x logical, y character, z numeric**. (Ch 13)
+- Theatre: drinks vs snacks spending, n = 20, r = 0.040, t = 0.171, df = 18, p = 0.866, 95% CI (−0.41, 0.47). BEST explanation: **E "we cannot be confident the correlation isn't zero because the CI is −0.4 to +0.47"**.
+  - A: the correlation is not strong (0.04 is near 0), and p is not "confidence".
+  - B: "high confidence p ≈ 0.86" misreads the p-value: a large p means no evidence, not high confidence.
+  - C: p > 0.05 is **not** significant, so "highly significant" is wrong.
+  - D: significance is judged by the p-value, not "t > 0.05".
+  - E is right: the CI contains 0, matching p > 0.05. (Ch 7, 9)
+
+## 20.5 Topic 2 quiz (the first quiz you took)
+1. 54% of 400 sampled voters: **a sample statistic (p̂)**.
+2. Open homepage poll, 12,000 replies: **voluntary response bias** (not sample size).
+3. n from 100 to 400: **SE is cut in half** (√4 = 2).
+4. CLT, large samples from a skewed population: **the sampling distribution of x̄ is approximately Normal, centred at μ** (not assessed).
+5. n = 64, x̄ = 240, s = 16, z = 1.96: **(236.08, 243.92)**. SE = 2, margin 3.92.
+6. 95% CI (28.4, 33.6): **about 95% of intervals built this way contain the true mean**.
+7. 90% to 99%: **wider, because the critical value increases**.
+8. Why t for n = 15: **heavier tails to allow for the extra uncertainty of estimating σ with s** (t is wider, never narrower).
+9. Claim 50, CI (44.2, 48.6): **evidence against the claim, because 50 is outside the interval**.
+10. Halve the margin of error: **multiply n by 4**.
+
+
+# CHAPTER 21. TRAP BANK (situation → slip → check → correct)
 1. Number computed from a sample → called a confidence level → "was it calculated from the sample?" → statistic.
 2. SE → divided by n → square-root n first → s/√n.
 3. Halve the margin → "double n" → ×4.
@@ -709,28 +1087,33 @@ Always: **state assumptions, quote numbers, give reasons**. Match the length to 
 35. t narrower → never; t is wider.
 36. Voluntary poll → "too small" → biased by self-selection.
 37. A CI statement about the sample → the CI is about the population.
+38. `length(df)` → "number of rows" → it is the number of columns; rows = `nrow(df)`.
+39. "T" with quotes → "logical" → it is character text.
+40. x/0 → "NaN vector" → Inf and NaN are numeric values; the vector is numeric.
+41. `set.seed` placed after the random numbers → "reproducible" → it must come first.
+42. Lexicon sentiment of "Not bad at all" → "negative" → negation; the lexicon only sees "bad".
+43. Sentiment means agree with ratings → "the method is accurate" → group means hide individual disagreements; check spread, group sizes, top words.
+44. Embeddings → "they know positive from negative" → good and bad have close vectors; sentiment needs a lexicon or labels.
+45. Label encoding for words → invents an order; one-hot has no meaning; embeddings capture meaning.
+46. Large p-value → "high confidence in the result" → a large p means no evidence against H0.
+47. Correlation CI contains 0 → "significant" → not significant; cannot rule out zero correlation.
+48. Chart critique → "it looks bad" → name the problem, why it misleads, and the fix.
+49. LLM-generated code → "it runs, so it is right" → check assumptions it invented, reproducibility, and declare its use.
+
 Before submitting any MCQ: name the variable types, name the goal, pick the tool from the tables, then check each wrong option and say why it is wrong.
 
 ---------------------------------------------------------------------
 
-# CHAPTER 18. KEYWORD BANK for written answers
-Use the exact technical terms. A marker looks for them.
-- **Describing data:** observations, variables, categorical, numerical, continuous, discrete, missing values, outlier, skewed, symmetric, median, IQR, mean, standard deviation, range.
-- **Data quality:** invalid, implausible, missing, duplicated, inconsistent, imputation, metadata, units, data owner.
-- **Estimation:** sample, population, parameter, statistic, estimate, standard error, confidence level, 95% confidence interval, margin of error, critical value, bootstrap.
-- **Testing:** null hypothesis, alternative hypothesis, test statistic, p-value, significance level, reject, fail to reject, statistically significant, effect size, evidence against.
-- **Assumptions:** random sample, independent observations, approximately Normal, equal variances, constant variance, linear relationship, large sample.
-- **Regression:** dependent variable, explanatory variables, coefficient, intercept, slope, residuals, fitted values, R-squared, adjusted R-squared, holding other variables constant, reference level, interaction, multicollinearity, parsimony, AIC.
-- **Diagnostics:** residuals vs fitted, Q-Q plot, constant variance (homoscedasticity), heteroskedasticity, leverage, influential point.
-- **Logistic:** binary response, log-odds, odds ratio, link function, binomial.
-- **Counts:** contingency table, expected count, independence, association, chi-squared, Fisher's exact.
-- **Modern Data:** reproducible, replicable, FAIR, metadata, version control, 4 Vs.
-- **NLP:** corpus, token, tokenisation, n-gram, stop words, stemming, lemmatisation, vectorisation, TF-IDF, supervised classification, train/test split.
-
----------------------------------------------------------------------
 
 # Coverage and gaps (honest list)
-- Chapters 1 to 8 were checked against your lecture 1 to 4 slide text and quiz material. The slides for lectures 5, 7, 8 and 9 (regression, linear models, model building, logistic regression) were summarised from the earlier notes and the Lecture 9 notes, and I have not yet re-read their slide text line by line. I will check each one when we teach it.
-- Not in your repo: Modern Data weeks 5, 7, 9 and 10, the week 10 revision lectures, and the Brightspace practice questions. Sentiment, PCA, imputation and presenting-data content is general knowledge only.
-- Not yet in the guide: worked answers to set 2 Q7 to Q10 in this format, and Section B model answers (we should keep the Jan 2025 paper for the end).
-- The marking scheme's exact keywords are unknown. Chapter 18 uses standard statistics terms.
+
+**Sources checked line by line for this guide:** QDA lectures 1 to 5, 7, 8 and 9 (slide text), the Week 2 extension, the CS5702 Week 1, 2, 3 and 6 lectures, the NLP lecture, the sentiment lecture (Lect8), the Week 10 revision lecture, the exam intro, your three practice sets, and the revision-lecture example questions. Numbers in Chapters 9 to 12 (cars, decay, ablation R² 0.26 → 0.73, VIF, AIC, odds ratios 0.42 and 0.79) were re-checked against the slide text.
+
+**Still NOT in the repo (so marked [GENERAL] in the guide):**
+- Modern Data **Week 4: EDA and visualisation** (Chapter 14.3).
+- Modern Data **Week 5: data quality, cleaning and imputation** (the QDA lec8 data quality slides are used; Chapter 15).
+- Modern Data **Week 10: PCA and autoencoders** (Chapter 18; not on the revision topic list).
+- QDA revision lecture and any QDA topic guidance ("CS5701 will provide additional guidance" [SLIDES W10]).
+- Images inside slides (charts, the "worst chart" examples) could not be read as text.
+
+**Kept back on purpose:** the Jan 2025 practice paper, for your final timed test.

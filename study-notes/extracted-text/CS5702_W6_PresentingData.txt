@@ -1,0 +1,168 @@
+--- page 1 ---
+Lecture 6:
+Presenting data effectively
+A subtitle for this lecture could be 
+thinking about who we are communicating with 
+and what are their needs and expectations. 
+Prof. Martin Shepperd 
+CS5702 > Lecture 6: Communicating data analysis 1
+--- page 2 ---
+Notices
+—Next week is Dr Ferdoos Hossein Nezhad on Text/NLP 
+processing 
+—Exam launch - 25 November 1430-1530
+CS5702 > Lecture 6: Communicating data analysis 2
+--- page 3 ---
+Lecture Poll
+Please use your mobile or computer to go to: 
+pollev.com/mshepperd 
+CS5702 > Lecture 6: Communicating data analysis 3
+--- page 4 ---
+"One drawback, though, is that 
+[the availabiity of tools] 
+reinforces the impulse to 'click 
+and viz' without first thinking 
+about your purpose and goals." 
+— Scott Berinato (2016) 
+CS5702 > Lecture 6: Communicating data analysis 4
+--- page 5 ---
+Agenda
+1.Purpose 
+2.Practical guidelines 
+3.Problematic charts 
+4.Interactive visualisation 
+5.Week 6 goals 
+CS5702 > Lecture 6: Communicating data analysis 5
+--- page 6 ---
+1. Purpose
+—Data scientists aim to provide evidence-based 
+answers 
+—So what are the questions and who is asking? 
+—Knowing this helps us analyse and communicate 
+effectively 
+CS5702 > Lecture 6: Communicating data analysis 6
+--- page 7 ---
+Tailoring visualisation
+Two different perspectives on visualisation1
+1.Is the information conceptual or data-driven? 
+—(we're mainly dealing with data-driven) 
+2.Alternatively, am I declaring something or 
+exploring something?
+1 Berinato, S. (2016). Visualizations that really work. Harvard Business Review, 94(6), 93-100.
+CS5702 > Lecture 6: Communicating data analysis 7
+--- page 8 ---
+(1) Conceptual or data-driven 
+visualisation?
+—conceptual
+—FOCUS: Ideas
+—GOALS: Simplify, teach (“Here’s how our organization is 
+structured.”) 
+—data-driven 
+—FOCUS: Statistics / data-analytics 
+—GOALS: Inform, enlighten (“Here are our revenues for the 
+past two years.”) 
+CS5702 > Lecture 6: Communicating data analysis 8
+--- page 9 ---
+9
+--- page 10 ---
+10
+--- page 11 ---
+(2) Declaring or exploring visualisation?
+—declarative 
+—FOCUS: Documenting, designing 
+—GOALS: Affirm (“Here is our budget by department.”) 
+—exploratory 
+—FOCUS: Prototyping, iterating, interacting, automating 
+—GOALS: 
+—Confirm (“Let’s see if marketing investments contributed to rising profits.”) 
+—Discover (“What would we see if we visualised customer purchases by gender, location, and 
+purchase power in real time?” 
+NB Examples taken from Berinato1.
+1 Berinato, S. (2016). Visualizations that really work. Harvard Business Review, 94(6), 93-100.
+CS5702 > Lecture 6: Communicating data analysis 11
+--- page 12 ---
+2. Practical Guidelines
+Tell a story
+—Start with the question 
+—What do they need to understand or decide? 
+—Make the main finding easy to see e.g., use the title 
+to state what it shows 
+—Stay faithful to the evidence 
+—Show uncertainty or exceptions if they change how the 
+reader should interpret the finding 
+CS5702 > Lecture 6: Communicating data analysis 12
+--- page 13 ---
+Data visualisation advice
+1.Label variables, units and relevant sources clearly. 
+2.Choose scales that represent differences fairly and explain 
+transformations. 
+3.Only connect observations when the connection has meaning. 
+4.Where possible show the uncertainty. 
+5.Don't break with convention unless there's a very good reason. 
+6.Avoid dual label y-axes with different scales. 
+7.Use colour, annotation, and layout to help the intended reader. 
+CS5702 > Lecture 6: Communicating data analysis 13
+--- page 14 ---
+3. Problematic Charts
+Three questions to ask when you read a graph, chart or 
+map3 
+1.What is this figure trying to show (narrative)?
+2.How are colour, shape, size and perspective used? Do 
+they lead or distract? 
+3.Where do the data come from? 
+3 Carson MacPherson-Krutsky, The Conversation, 2020.
+CS5702 > Lecture 6: Communicating data analysis 14
+--- page 15 ---
+15
+--- page 16 ---
+Possibly the 
+worst chart 
+ever?
+16
+--- page 17 ---
+17
+--- page 18 ---
+Perhaps the second worst?
+18
+--- page 19 ---
+(4. Introducing Shiny)
+—web application framework for 
+R that supports interactive 
+apps 
+—supports interactive data 
+exploration 
+—user interaction is via reactivity 
+functionality 
+—elements in the app are 
+updated whenever the user 
+modifies an option
+CS5702 > Lecture 6: Communicating data analysis 19
+--- page 20 ---
+Be inspired
+Explore other shiny presentations at this gallery 
+provided by RStudio/posit.
+20
+--- page 21 ---
+Detailed guidance
+V helpful video tutorial from 
+RStudio 
+CS5702 > Lecture 6: Communicating data analysis 21
+--- page 22 ---
+5. Week 6 goals
+By the end of this week you should: 
+[ ] Appreciate the different needs of data analysis 
+consumers 
+[ ] Be able to critique a chart or data visualisation and 
+suggest improvements 
+CS5702 > Lecture 6: Communicating data analysis 22
+--- page 23 ---
+Further Reading
+1.Berinato, S. (2016). Visualizations that really work. 
+Harvard Business Review, 94(6), 93-100. 
+2.Wickham, Hadley (2020) Mastering Shiny, O’Reilly 
+Media (and available online from mastering-shiny.org/
+index.html). 
+3.Yan Holtz's v helpful website The R Graph Gallery. 
+4.Be inspired by other shiny presentations at this gallery 
+provided by posit. 
+CS5702 > Lecture 6: Communicating data analysis 23

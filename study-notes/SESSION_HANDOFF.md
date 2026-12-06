@@ -24,10 +24,13 @@
 - `Topic2_Samples_and_CIs_Detailed_Notes.md`: detailed, updated notes from the Topic 2 redo (lessons 2A-2D done; final re-quiz pending). Update this file as lessons proceed.
 - `Topics_1-3_Detailed_Notes.md`: **very detailed notes for Topics 1 to 3**, including all the factors that make a CI wider or narrower (with a worked grid), z vs t and sigma vs s, symbols, mistakes, and both quiz banks with reasons.
 - `extracted-text/`: plain text of every lecture/lab PDF (read these instead of the PDFs).
-- `Study_Guide_Ordered.md`: **MAIN STUDY DOC**. 18 chapters in learning order (data, describing, plots, samples, SE, CI, hypothesis tests, counts, regression, ANOVA/ANCOVA, multiple regression, logistic, Modern Data, NLP, general-knowledge topics, Section B, trap bank, keyword bank, honest gaps). Replaces the earlier Scenario_Guide_Detailed.md. Update this file as lessons proceed.
+- `Study_Guide_Ordered.md` (+ `CS5802_Study_Guide.docx`, generated from it): **MAIN STUDY DOC**, 21 chapters in learning order: QDA 1-12, R basics 13, Modern Data 14 (engineering, rich data, EDA, presenting data, LLM tools), data quality 15, NLP 16, sentiment 17, PCA 18, exam + Section B top marks 19, practice bank 20, trap bank 21, coverage. No keyword bank (student asked to remove it). Regenerate the docx after every edit: `python3 md2docx.py` (python-docx; script was in /projects/sandbox/build, not in the repo).
+- Student's preferred method (Dec 6): NOT slow lessons. Give detailed notes to read; student asks doubts; then quizzes/tests.
 - Student's lecturer practice sets (set 1 done 10/10; set 2 Q1-Q3 done, Q4-Q6 in progress, Q7-Q10 left; Week 10 set of 9 left) are being used as the working practice material.
 
 ## Course content gaps (not in the repo, so notes are general knowledge only)
+- UPDATE Dec 6: student added CS5702_W10_Revision, CS5702_Lect8_Sentiment_Analysis, CS5702_W6_PresentingData, CS5702_W6_ChatGPT (text in extracted-text/). Revision lecture: ~20 MCQs worth 1-4 marks; Section B has 6 sub-questions (quality check, clean, EDA, model, text analysis); PCA is NOT on the revision topic list. Still missing: MD Week 4 EDA, Week 5 data quality, Week 10 PCA, QDA revision guidance.
+- (Older notes below.)
 - Modern Data Week 5 (data quality, cleaning, imputation), Week 7 (presenting data), Week 9 (sentiment analysis), Week 10 (PCA and autoencoders). The student confirmed these are not yet covered by the course. The repo's "Lecture 7" file is the NLP lecture, though the study guide lists NLP as Week 8; the numbering looks inconsistent.
 - Week 10 revision lectures and the Brightspace practice questions are not in the repo.
 
