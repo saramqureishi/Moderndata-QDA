@@ -166,153 +166,390 @@ Label variables, units and sources; use fair scales; only connect points when th
 
 # CHAPTER 4. Samples, populations and estimates
 
-## The idea in plain words
-You almost never measure everyone. You measure a **sample** and use it to say something about the **population**. Think of tasting one spoonful of soup to judge the whole pot.
+## 4.1 Why this chapter matters
+Chapters 1 to 3 were about **describing** the data in front of you. From now on the question changes: *what do these data tell us about the bigger group they came from?* Using a sample to say something about a bigger group is called **inference**. Your lecture calls this the move "from descriptive to inferential statistics" [SLIDES lect-2]. Chapters 4 to 12 are all inference.
 
-## Key terms
-- **Population:** the whole group you care about. **Sample:** the part you measured.
-- **Parameter:** the true value for the population. Fixed and unknown (μ, p). Clue words: "true", "real", "all".
-- **Statistic (estimate):** a value calculated from the sample (x̄, p̂). It changes from sample to sample.
-- **Confidence level:** how reliable the *method* is (90%, 95%, 99%). Chosen by you. Not calculated from data.
-- **Inference:** using a sample to say something about a population.
-- **Random sample:** every member has a chance of being picked.
-- **Voluntary response bias** [GENERAL]: people choose themselves (an open web poll). They are usually not typical. A big biased sample is still biased: **size does not fix bias**.
+## 4.2 Population and sample
+- **Population:** every person or thing you want to know about. Example: all 2 million registered voters in a region.
+- **Sample:** the ones you actually measured. Example: the 400 voters you phoned.
+- **Why not measure everyone?** It is usually too expensive or too slow, and sometimes impossible. A battery maker cannot test every battery until it dies, or there would be none left to sell.
 
-## Why samples vary (gumball machine) [SLIDES]
-Each handful of 10 sweets gives a different number of red. The estimate is never exactly the truth, so we must measure the uncertainty.
+**Analogy.** You cook a big pot of soup. To check the salt you taste one spoonful. The pot is the population. The spoonful is the sample. You judge the whole pot from the spoonful.
 
-## Scenarios
-| Statement | Answer |
-|---|---|
-| 54% of 400 surveyed voters | statistic (p̂) |
-| Real % among all 2 million voters | parameter |
-| 6.8 hours mean sleep from a survey of 50 | statistic |
-| "True average sleep of all students" | parameter |
-| The "95%" in a 95% CI | confidence level |
+## 4.3 Parameter and statistic
+These two words are the core of the chapter.
+- A **parameter** is a number that describes the **population**. There is one true value, but you do not know it, because you never measure everyone. Symbols: **μ** ("mu") for a population mean, **p** (or π) for a population proportion.
+- A **statistic** (also called an **estimate**) is a number you **calculate from the sample**. You know it exactly, but it would be different if you had picked a different sample. Symbols: **x̄** ("x-bar") for a sample mean, **p̂** ("p-hat") for a sample proportion.
+- We use the statistic as our best guess for the parameter.
 
-## How to write it in the exam
-"A statistic is calculated from a sample and used to estimate the population parameter. The confidence level is chosen by the analyst and describes the reliability of the method."
+**Memory aid:** **P**opulation goes with **P**arameter. **S**ample goes with **S**tatistic.
 
-## Traps
-- A sample percentage is not a confidence level.
-- Voluntary poll: the flaw is **bias** (self-selection), not size.
-- 400 random voters out of 2 million is plenty. The population size barely matters.
+**Clue words in a question:**
+- "true", "real", "all", "everyone in the population" → parameter.
+- "in the sample", "the survey found", "of the 400 asked" → statistic.
+
+| Statement | Which is it? | Why |
+|---|---|---|
+| 54% of the 400 surveyed voters support the tax | statistic (p̂) | calculated from the 400 in the sample |
+| The real % of all 2 million voters who support it | parameter (p) | describes the whole population, unknown |
+| Mean sleep of 6.8 hours from a survey of 50 students | statistic (x̄) | calculated from the 50 |
+| "The true average sleep of all students at the university" | parameter (μ) | "true" and "all" |
+| The "95%" in a 95% confidence interval | confidence level | chosen by you (Chapter 6); not calculated from data |
+
+## 4.4 Why samples vary: the gumball machine [SLIDES lect-2, explained step by step]
+The lecture uses one example to show that a sample never gives exactly the true value.
+1. **The set-up.** A gumball machine holds thousands of red and blue sweets. You cannot see inside. Each coin gives you 10 sweets. The question: what proportion of the sweets in the machine are red? That proportion is the **parameter**.
+2. **One coin.** You get 6 red out of 10, so the sample proportion is 6 ÷ 10 = 0.6. Is the machine 60% red? You cannot tell from one handful.
+3. **Five coins.** The five handfuls give 3, 4, 7, 5 and 6 red. That is proportions 0.3, 0.4, 0.7, 0.5 and 0.6. The machine did not change, yet every handful gave a different answer. The average of the five is 0.5.
+4. **A thousand coins.** The lecture draws a histogram of the number of red sweets in 1,000 handfuls:
+   - The most common result is 5 red out of 10.
+   - The average proportion across the 1,000 handfuls is about 0.500.
+   - Only about 25 handfuls gave as few as 1 red, or as many as 9.
+   - In 97.5% of handfuls the count was between 2 and 8.
+   - About 65% of handfuls gave a proportion between 0.4 and 0.6.
+5. **The lesson.** One sample's estimate wobbles around the truth. Values near the truth are common, and values far from it are rare. So we should not trust a single number on its own. We need a way to say how far off it might be. Chapter 5 (standard error) measures the wobble. Chapter 6 (confidence intervals) turns it into a range.
+
+The histogram of an estimate across many repeated samples is called a **sampling distribution** [GENERAL term]. You do not need the term, but it helps to know what the gumball histogram is.
+
+## 4.5 Random samples and bias
+- A **random sample** means every member of the population had a chance of being picked, and chance (not someone's choice) decided who was picked. A random sample tends to look like the population.
+- **Bias** is an error that pushes the estimate in one direction every time. It is different from the random wobble in 4.4, which goes up and down by chance.
+- **Voluntary response bias** [GENERAL]: people choose themselves, as in an open poll on a website. The people who bother to answer are usually not typical. Example: a tech blog asks its readers whether they prefer dark mode, and 12,000 reply. The readers are more tech-minded and more opinionated than smartphone users in general, so the result is unrepresentative.
+- **A bigger sample reduces the random wobble but does not fix bias.** 12,000 biased replies are still biased. Soup analogy: if you only ever taste from the unstirred top of the pot, tasting more spoonfuls from the top still misleads you.
+- **The population size barely matters** [GENERAL]. 400 randomly chosen voters out of 2 million is plenty to estimate a proportion well. What matters is how many you sampled and how you chose them.
+
+## 4.6 Confidence level (a first look)
+A confidence level, such as 90%, 95% or 99%, is a number **you choose** before building an interval. It says how reliable the *method* is. It is not calculated from the data. Chapter 6 explains it fully.
+
+## 4.7 How to write it in the exam
+- "The 54% is a sample statistic, calculated from the 400 voters surveyed. It is an estimate of the population parameter, the true proportion among all 2 million voters, which is unknown."
+- "The poll is unreliable because respondents selected themselves (voluntary response bias), so they are unlikely to represent all smartphone users. A large number of responses does not remove this bias."
+
+## 4.8 Traps
+- Calling a sample percentage a "confidence level". It is a statistic.
+- Thinking the population "has no true value". It has one; we just do not know it.
+- Blaming a bad poll on sample size when the real problem is how people were chosen.
+
+## 4.9 Check yourself
+1. A café weighs 25 of today's croissants and finds a mean of 62 g. Is 62 g a parameter or a statistic?
+2. "The true mean weight of every croissant the café makes." Parameter or statistic?
+3. A radio station asks listeners to phone in their opinion and 5,000 call. What is the main problem?
+
+Answers: 1. Statistic (from the 25 weighed). 2. Parameter ("true", "every"). 3. Voluntary response bias: callers chose themselves, so they are not representative. More callers would not fix it.
 
 ---------------------------------------------------------------------
-
 
 # CHAPTER 5. Standard error: how much does an average wobble?
 
-## The idea in plain words
-Two different samples give two different means. **Standard error (SE)** measures how much a sample mean wobbles from sample to sample. More data means less wobble.
+## 5.1 The question
+Chapter 4 showed that each sample gives a slightly different estimate. The **standard error (SE)** puts a number on that wobble: roughly, how far a sample mean typically lands from the true mean.
 
-## Key terms and formulas
-- **SD** = how spread out individual values are. **SE** = how much the *sample mean* wobbles. They are different things.
-- **SE of a mean = s ÷ √n.** Take the square root of n first, then divide. (Never divide by n.)
-- **SE of a proportion = √( p̂(1 − p̂) ÷ n ).**
-- The word "standard error" is [GENERAL]. Your slides show only the formula inside the CI.
+## 5.2 SD and SE are different things
+This is the most common confusion in the topic.
+- **Standard deviation (SD, written s for a sample)** describes how spread out the **individual values** are (Chapter 2).
+- **Standard error (SE)** describes how much the **sample mean** would move if you took another sample of the same size.
 
-## Worked example, s = 10
-| n | √n | SE |
+**Analogy.** Adult heights vary a lot from person to person: one person is 155 cm, the next is 190 cm. That spread is the SD, perhaps about 10 cm. But if you take groups of 100 people and work out each group's average height, the averages barely differ from group to group, because tall and short people cancel out inside each group. The spread of those averages is the SE, perhaps about 1 cm.
+
+## 5.3 The formula, step by step
+**SE of a mean = s ÷ √n**
+- s = the sample standard deviation (in the data's units).
+- n = the sample size.
+- √n = the square root of n.
+
+Steps: (1) work out √n; (2) divide s by it. Always take the square root **first**.
+
+**Why does a bigger n give a smaller SE?** With more values in the average, the high ones and low ones cancel out more, so the average moves less from sample to sample. The square root means the gain is slow: you need a lot more data for a little more precision.
+
+## 5.4 Worked examples
+**Example 1 (s = 10).**
+
+| n | √n | SE = 10 ÷ √n |
 |---|---|---|
 | 4 | 2 | 5 |
 | 16 | 4 | 2.5 |
+| 64 | 8 | 1.25 |
 | 100 | 10 | 1 |
-Height example [SLIDES]: s = 4.9, n = 30. √30 = 5.48. SE = 4.9 ÷ 5.48 = **0.89**.
 
-## The √n rule
-- Multiply n by **4**: SE halves. Multiply n by 9: SE a third. Doubling n only divides SE by 1.41.
-- Margin of error = multiplier × SE, so it behaves the same way.
-- To **halve** the margin of error you need **4 times** the sample (n = 100 → 400).
-- The spread of the data (s) does not shrink as n grows. The SE does.
+**Example 2: heights of 12-year-olds** [SLIDES lec3]. s = 4.9 cm, n = 30. √30 ≈ 5.48. SE = 4.9 ÷ 5.48 ≈ **0.89 cm**. Individual heights vary by about 4.9 cm, but the average of 30 children varies by less than 1 cm.
 
-## How to write it in the exam
-"The standard error is s over the square root of n, so quadrupling the sample size halves the standard error and therefore halves the margin of error."
+**Common wrong working.** "SE = 148 − 143 = 5" and "5 ÷ 30 = 0.16". The 5 is the *difference* between the sample mean and a claimed value; it is not the SE. And SE divides s by √n, never by n.
 
-## Traps
-- Dividing by n instead of √n. (5 ÷ 30 = 0.16 is wrong; the SE is 4.9 ÷ √30 = 0.89.)
-- "Double the sample to halve the error" is wrong (you need ×4).
-- The difference between sample mean and the claim (148 − 143 = 5) is **not** the SE.
+## 5.5 The square-root rule (how n changes SE)
+Because n sits under a square root:
+
+| Change in n | Change in SE | Why |
+|---|---|---|
+| × 4 | ÷ 2 (halves) | √4 = 2 |
+| × 9 | ÷ 3 | √9 = 3 |
+| × 100 | ÷ 10 | √100 = 10 |
+| × 2 | ÷ 1.41 (not halved) | √2 ≈ 1.41 |
+| ÷ 4 (a quarter as much data) | × 2 (doubles) | √4 = 2 |
+
+Check: s = 12. n = 9 → SE = 12 ÷ 3 = 4. n = 36 (4 times bigger) → SE = 12 ÷ 6 = 2, which is half.
+
+## 5.6 SE of a proportion
+For a yes/no question the sample proportion p̂ has
+
+**SE = √( p̂ × (1 − p̂) ÷ n )**
+
+Worked example [SLIDES lect-2 numbers]: 45 of 100 say yes, so p̂ = 0.45.
+1. p̂ × (1 − p̂) = 0.45 × 0.55 = 0.2475.
+2. Divide by n: 0.2475 ÷ 100 = 0.002475.
+3. Square root: √0.002475 ≈ **0.0497**.
+
+The same ×4 rule applies, because n is again under a square root. [GENERAL] For a fixed n, p̂(1 − p̂) is largest when p̂ = 0.5, so proportions near 50% have the largest SE.
+
+## 5.7 What does not shrink
+More data does **not** make the individual values less spread out. s stays about the same as n grows. Only the SE (the wobble of the average) shrinks.
+
+## 5.8 Where SE is used next
+- Chapter 6: a confidence interval is estimate ± multiplier × **SE**.
+- Chapter 7: a test statistic is (estimate − claimed value) ÷ **SE**.
+So an SE mistake breaks both.
+
+## 5.9 How to write it in the exam
+- "The standard error is s/√n, so quadrupling the sample size halves the standard error, and therefore halves the margin of error."
+- "The standard deviation describes the spread of individual values; the standard error describes the precision of the sample mean."
+
+## 5.10 Traps
+- Dividing by n instead of √n.
+- Treating the SD and the SE as the same thing.
+- "Double the sample to halve the error". You need four times the sample.
+- Using the difference between a mean and a claim as if it were the SE.
+
+## 5.11 Check yourself
+1. s = 20, n = 25. What is the SE?
+2. You quadruple n to 100, same s. What is the new SE?
+3. A poll wants its SE to be a third as big. How many times bigger must n be?
+
+Answers: 1. 20 ÷ 5 = 4. 2. 20 ÷ 10 = 2 (halved). 3. 9 times (√9 = 3).
 
 ---------------------------------------------------------------------
-
 
 # CHAPTER 6. Confidence intervals
 
-## The idea in plain words
-Instead of a single guess ("the mean is 6.8"), give a **range of plausible values** for the parameter. Like guessing an age: "between 30 and 40" is safer than "35", but says less.
+## 6.1 The idea
+A single estimate ("the mean is 6.8 hours") hides the wobble from Chapter 4. A **confidence interval (CI)** gives a **range of plausible values for the parameter** instead, for example 6.2 to 7.4 hours.
 
-## Key terms
-- **Confidence interval (CI):** a range of plausible values for the **parameter**, built from the sample.
-- **Margin of error (MoE)** = multiplier × SE. **Width** = 2 × MoE. **Centre** = the sample estimate.
-- **Multiplier (critical value):** z* (1.96 for 95%) or t*.
+**Analogy.** Guessing a stranger's age. "Exactly 35" is probably wrong. "Between 30 and 40" is much more likely to be right, but less precise. A CI makes that trade-off explicitly.
 
-## The formulas [SLIDES]
-- **Mean:** x̄ ± multiplier × s/√n.
-- **Proportion:** p̂ ± 1.96 × √( p̂(1 − p̂)/n ). Valid for large samples (np > 5).
-- The centre is the sample mean: (lower + upper) ÷ 2 = mean, (upper − lower) ÷ 2 = MoE. CI (6.2, 7.4): mean 6.8, MoE 0.6.
+Your slides describe a CI as the likely range in which the mean (or proportion) would fall if the sampling were repeated, and stress that the more confident you want to be, the wider the interval [SLIDES lect-2].
 
-## z or t? (for a mean)
-| Situation | Use |
-|---|---|
-| Large sample (n ≥ 30) | z (1.96 for 95%). t is nearly identical |
-| Small sample (n < 30), s estimated from the sample | **t**, df = n − 1 |
-| Proportion | z (normal approximation) |
-| Small sample, clearly not Normal | bootstrap |
-| σ known (rare) | z |
-- **Why t:** we use s, which is only an estimate of σ. With little data it is shaky, so t is a more cautious (larger) multiplier. t has heavier tails than the normal [GENERAL explanation]. So t* > z* and the interval is **wider**. As n grows t* shrinks to 1.96.
-- R: `qnorm(0.975)` = 1.96; `qt(0.975, df)`; `t.test(x)` gives a CI for a mean; `prop.test(count, n)` for a proportion.
-- [SLIDES] numbers: n = 30, x̄ = 30.969, s = 18.36: z gives (24.4, 37.5), t (df 29, t* = 2.05) gives (24.1, 37.8). Rivets: n = 12, x̄ = 4.1375, s = 0.344, t* = 2.20 (df 11), CI = (3.92, 4.36).
-- Ambiguity: the slides say "t when n < 30". Many textbooks say "use t whenever σ is unknown". Both agree for small n.
+## 6.2 The parts of an interval
+**CI = estimate ± multiplier × SE**
 
-## What makes the interval wider or narrower (every case)
-Width = 2 × multiplier × s ÷ √n. Change one thing, keep the rest the same.
-
-| Change | Effect | Reason |
+| Part | Meaning | Example (mean sleep) |
 |---|---|---|
-| Higher confidence (95% → 99%) | **wider** | bigger multiplier |
-| Lower confidence (95% → 90%) | **narrower** | smaller multiplier |
-| Bigger n | **narrower** | SE smaller |
-| Smaller n | **wider** | SE bigger (and t is bigger) |
-| Bigger s (more variable data) | **wider** | SE bigger |
-| Smaller s | **narrower** | SE smaller |
-| t instead of z | **wider** | bigger multiplier |
-| 4× the data | half as wide | √4 = 2 |
-| Nothing changes | same | |
-| Bigger n AND higher confidence | cannot tell without numbers | opposite effects |
-- The **centre does not move** when you change the confidence level.
-- Baseline: x̄ = 240, s = 16, n = 64, 95%: SE = 2, MoE = 3.92, CI (236.08, 243.92). 90%: ±3.29. 99%: ±5.15 [multipliers 1.645 and 2.576 are GENERAL]. n = 256: ±1.96. s = 32: ±7.84.
-- Widest: 99% + small n + variable data. Narrowest: 90% + big n + low variability. A narrow and very confident interval needs lots of data.
+| Estimate | the sample mean x̄ (or proportion p̂); the centre | 6.8 |
+| SE | the wobble of the estimate (Chapter 5) | 0.3 |
+| Multiplier (critical value) | how many SEs to go each side; depends on the confidence level, and on z vs t | 2 (roughly) |
+| Margin of error | multiplier × SE | 0.6 |
+| Interval | estimate − margin to estimate + margin | (6.2, 7.4) |
+| Width | 2 × margin | 1.2 |
 
-## What "95%" means
-- Correct: "If we repeated the sampling many times, about 95% of the intervals built this way would contain the true parameter." (Slides' informal version: "we are 95% confident the true value lies in the interval".)
-- Wrong: "95% of the people lie in the interval" (CI is about the mean, not individuals). "95% chance the sample mean is in it" (it is the centre, always inside). "The true value is exactly the sample value."
-- A true proportion does exist. It is unknown. The CI is our way of trying to capture it.
-- A CI is about the **population**, never just the sample.
+**Reading an interval backwards.** Given (6.2, 7.4):
+- centre = (6.2 + 7.4) ÷ 2 = 6.8 (this is the sample mean);
+- margin = (7.4 − 6.2) ÷ 2 = 0.6.
+The sample mean is always exactly in the middle of its own interval.
 
-## Using a CI to check a claim
-Claimed value **inside** the 95% CI: consistent with the data, we cannot rule it out. **Outside**: evidence against the claim. Claim 50, CI (44.2, 48.6): 50 is outside, so evidence against. "Close to" does not count.
+## 6.3 Where does 1.96 come from?
+1. Chapter 4 showed that sample means pile up around the true mean in a bell-shaped histogram. This bell shape is the **Normal distribution**.
+2. A known fact about any Normal curve: **95% of it lies within 1.96 SDs of its centre**. For sample means the "SD" of that curve is the SE. So 95% of sample means land within 1.96 SEs of the true mean.
+3. Turn it around: if you start from *your* sample mean and go 1.96 SEs each way, you will reach the true mean in 95% of samples. That is why the 95% multiplier is 1.96.
+4. Other levels use other multipliers [GENERAL]: 90% → 1.645; 95% → **1.96** [SLIDES]; 99% → 2.576. More confidence means going further each way, so a wider interval.
+5. In R, `qnorm(0.975)` gives 1.96 [SLIDES]. Why 0.975? A 95% interval leaves 5% outside, split as 2.5% in each tail. The upper cut-off has 97.5% of the curve below it. Your slides write this as using α/2 = 0.025, where α = 1 − confidence level.
 
-## Bootstrap [SLIDES]
-When data are not Normal: resample with replacement (same size), compute the statistic, repeat about 1000 times, take the 2.5th and 97.5th percentiles as a 95% CI. Non-parametric = no distribution assumed.
+## 6.4 z or t? (when to use which)
+### What z and t are
+Both are **multipliers** for the formula in 6.2.
+- **z** comes from the Normal curve. For 95% it is always 1.96.
+- **t** comes from the **t distribution**: a bell curve like the Normal but with fatter tails, so its 95% multiplier is bigger than 1.96. How much bigger depends on the **degrees of freedom (df)**. For a single mean, **df = n − 1**.
 
-## When to use a CI vs a test [QUIZ]
-A CI estimates a **range of plausible values**. A test checks a **specific claim**. They agree (Chapter 7).
+| df | t multiplier for 95% |
+|---|---|
+| 5 | 2.57 [GENERAL] |
+| 8 | 2.31 [GENERAL] |
+| 11 | 2.20 [SLIDES rivets] |
+| 29 | 2.05 [SLIDES] |
+| 99 | 1.98 [GENERAL] |
+| very large | 1.96, the same as z |
 
-## How to write it in the exam
-- "We are 95% confident that the true population mean lies between 28.4 and 33.6 minutes."
-- "The confidence level of 95% means that, if the sampling were repeated many times, about 95% of the intervals constructed in this way would contain the true population mean."
-- "The interval is narrower because a larger sample reduces the standard error."
-- "The interval is wider because a higher confidence level requires a larger critical value."
-- "Since 50 lies outside the 95% confidence interval, the data provide evidence against the claim."
+### Why t exists (the key idea)
+The SE formula needs the population SD, σ. We almost never know σ, so we use the sample SD, s, in its place. But **s is itself an estimate**: it wobbles from sample to sample like everything else.
+- With a **large** sample, s is a reliable estimate of σ, so treating it as exact does little harm. z is fine.
+- With a **small** sample, s can easily come out too small just by luck. The interval would then be too narrow and miss the truth more than 5% of the time. The t multiplier is bigger to make up for this extra uncertainty. As n grows, s becomes reliable and t shrinks towards 1.96.
 
-## Traps
-- Higher confidence is wider (not narrower). t is wider (not narrower).
-- A CI that includes the claim does not prove the claim.
-- Choosing "the CI shows the sample proportion is between a and b". The sample proportion is already known, and the CI is about the population.
+**Analogy (no technical terms).** You want to guess how far a darts player's throws usually land from the bullseye. If you have seen only 3 throws, you are unsure about the player's spread itself, so you leave yourself a bigger safety margin. After 300 throws you know the spread well, and the extra margin is no longer needed. t is the bigger safety margin for small samples.
+
+### Your slides' rule [SLIDES lect-2, explained]
+- "Student's t distribution is used instead of the normal distribution when sample sizes are small (n < 30)."
+- "Student's t produces bigger intervals."
+- "t and z are similar already for df = 5": on the slide's plot the two curves are already close at df = 5.
+- Rivets example: "Given the small sample size and the need to estimate the s.d. from the sample too, we should use t." Both reasons together (small n, and SD estimated from the sample) are the reason for t.
+
+### The decision, step by step
+1. **Is it a proportion (yes/no data) or a mean (numerical data)?**
+   - Proportion → **z**, provided the sample is large enough. The slides' rule of thumb is **np > 5**: n × p̂ (the number of "yes" answers) should be more than 5. Example: n = 100, p̂ = 0.45 gives 45, which is fine. n = 20, p̂ = 0.1 gives 2, which is too small. [GENERAL] Many books also ask for n(1 − p̂) > 5. t is not used for proportions in this course: there is no separate s to estimate, because the proportion's SE is worked out from p̂ itself.
+   - Mean → go to step 2.
+2. **Do you know the population SD σ?** Almost never. If you did (textbook only), you would use **z**.
+3. **Is the sample large (n ≥ 30)?** → **z** (1.96) is fine, because s is reliable. t would give almost the same answer.
+4. **Is the sample small (n < 30)?**
+   - Data roughly Normal (a histogram looks roughly bell-shaped, no extreme values) → **t with df = n − 1**.
+   - Data clearly not Normal (strongly skewed or extreme values) → **bootstrap** (6.10). The z and t methods assume the sample mean follows a bell curve. That is true if the data are roughly Normal, or if the sample is large enough for the averaging to smooth things out (the Central Limit Theorem, not assessed). With small, skewed data neither is true [SLIDES lect-2, slide 38].
+
+| Situation | Use | Reason |
+|---|---|---|
+| Proportion, np > 5 | z | normal approximation; no separate s to estimate |
+| Mean, σ known (rare) | z | nothing extra to estimate |
+| Mean, large n (n ≥ 30) | z (t is almost identical) | s is a reliable estimate of σ |
+| Mean, small n (n < 30), roughly Normal | t, df = n − 1 | s is uncertain, so a bigger multiplier |
+| Mean, small n, clearly not Normal | bootstrap | the bell-curve assumption fails |
+
+[GENERAL] In practice, R's `t.test()` always uses t, whatever the sample size. For large n this makes no real difference. Many textbooks say "use t whenever σ is unknown"; your slides say "t when n < 30". Both give the same choice for small samples.
+
+### Worked comparison: z vs t on the same data
+Sample of n = 9, x̄ = 20, s = 6. SE = 6 ÷ √9 = 6 ÷ 3 = 2.
+- With z: margin = 1.96 × 2 = 3.92. CI = (16.08, 23.92).
+- With t (df = 8, multiplier 2.31): margin = 2.31 × 2 = 4.62. CI = (15.38, 24.62). **Wider.**
+- Correct choice: **t**, because n = 9 is small and s is estimated from the sample.
+
+Now n = 100, same x̄ = 20 and s = 6. SE = 6 ÷ 10 = 0.6.
+- z: margin 1.96 × 0.6 = 1.18. t (df 99, 1.98): margin 1.19. Almost the same, so either is fine.
+
+## 6.5 Worked CIs for a mean from your slides
+**Large sample, z** [SLIDES lect-2]: n = 30, x̄ = 30.969, s = 18.36.
+1. SE = 18.36 ÷ √30 = 18.36 ÷ 5.477 ≈ 3.352.
+2. z margin = 1.96 × 3.352 ≈ 6.57. CI = (24.4, 37.5).
+3. With t (df = 29, multiplier 2.05): margin ≈ 6.87. CI = (24.1, 37.8), a little wider.
+Note: the slide text says "t with 30 df" but the R command it shows is `qt(0.975, 29)`. df = n − 1 = 29 is correct; "30 df" looks like a slip in the slide.
+
+**Small sample, t: rivets** [SLIDES lect-2]: 12 rivets, x̄ = 4.1375 tonnes, s = 0.344.
+1. Small n and s estimated from the sample → t, df = 12 − 1 = 11, multiplier 2.20.
+2. SE = 0.344 ÷ √12 = 0.344 ÷ 3.464 ≈ 0.0993.
+3. Margin = 2.20 × 0.0993 ≈ 0.218.
+4. CI = 4.138 ± 0.218 = **(3.92, 4.36) tonnes**. In R: `t.test(shear, conf.level = 0.95)`.
+
+**Quiz example, z**: n = 64 coffee cups, x̄ = 240 mL, s = 16. SE = 16 ÷ 8 = 2. Margin = 1.96 × 2 = 3.92. CI = (236.08, 243.92) mL.
+
+## 6.6 CI for a proportion
+**Formula** [SLIDES]: p̂ ± z × √( p̂(1 − p̂) ÷ n ). Valid when np > 5.
+
+**Worked** [SLIDES numbers]: 45 of 100. SE ≈ 0.0497 (Chapter 5.6). Margin = 1.96 × 0.0497 ≈ 0.097. CI ≈ (0.35, 0.55). In R: `prop.test(45, 100)` gives about (0.35, 0.55). [GENERAL] `prop.test` uses a slightly different method, so its numbers can differ a little from the hand formula.
+
+**Worked (voters)**: 54% of 400. SE = √(0.54 × 0.46 ÷ 400) ≈ 0.0249. Margin ≈ 0.049. CI ≈ (0.491, 0.589). It includes 0.50, so we cannot rule out an even split.
+
+## 6.7 What makes the interval wider or narrower
+Everything comes from one line:
+
+**width = 2 × multiplier × s ÷ √n**
+
+Change one thing at a time and ask which part moved.
+
+| Change (everything else the same) | Which part moves | Effect on the interval |
+|---|---|---|
+| Confidence 95% → 99% | multiplier goes up (1.96 → 2.576) | **wider** |
+| Confidence 95% → 90% | multiplier goes down (1.96 → 1.645) | **narrower** |
+| Bigger n | √n goes up, so SE goes down | **narrower** |
+| Smaller n | SE goes up (and t may be needed) | **wider** |
+| Bigger s (more variable data) | SE goes up | **wider** |
+| Smaller s | SE goes down | **narrower** |
+| t instead of z | multiplier goes up | **wider** |
+| n × 4 | SE halves | **half as wide** |
+| Nothing changes | | **same** |
+| Higher confidence AND bigger n | multiplier up, SE down | **cannot tell without numbers** |
+
+**Worked grid** (baseline x̄ = 240, s = 16, n = 64, 95%, SE = 2):
+
+| Version | SE | Multiplier | Margin | CI |
+|---|---|---|---|---|
+| Baseline 95% | 2 | 1.96 | 3.92 | (236.08, 243.92) |
+| 90% | 2 | 1.645 | 3.29 | (236.71, 243.29) narrower |
+| 99% | 2 | 2.576 | 5.15 | (234.85, 245.15) wider |
+| n = 256 | 1 | 1.96 | 1.96 | (238.04, 241.96) narrower, half the width |
+| n = 16 | 4 | 1.96 (strictly t) | 7.84 | (232.16, 247.84) wider |
+| s = 32 | 4 | 1.96 | 7.84 | (232.16, 247.84) wider |
+
+Points to remember:
+- **The centre never moves** when you change the confidence level. Only the width changes.
+- **Higher confidence costs precision.** To be more sure of catching the true value, you must cast a wider net.
+- **The only way to get an interval that is both narrow and highly confident is more data** (or less variable data).
+- Widest possible: 99%, small n, very variable data, t. Narrowest: 90%, large n, little variability.
+- More data fixes random wobble, **not bias** (Chapter 4.5).
+
+## 6.8 What "95% confidence" really means
+**The correct meaning:** if you repeated the whole study many times, each time taking a new sample and building a 95% interval, about **95% of those intervals would contain the true value**.
+
+**Picture it.** 100 researchers each take their own sample and build their own 95% CI. About 95 intervals capture the true mean and about 5 miss it. Your interval is one of the 100, and you cannot tell whether it is one of the misses. The 95% describes how often the **method** works.
+
+Your slides give the formal definition P(A ≤ θ ≤ B) = 1 − α. Here θ is the true parameter, and A and B are the ends of the interval. In plain words: before you take the sample, the chance that the interval you are about to build will contain θ is 1 − α (95%). The ends A and B change from sample to sample. θ stays fixed. The slides also use the informal phrase "we are 95% confident the true value is in the interval", which is fine as shorthand.
+
+**Wrong readings, and why they are wrong:**
+
+| Wrong statement | Why it is wrong |
+|---|---|
+| "95% of the people / data values lie in the interval." | A CI is about the **mean** (or proportion), not individuals. Individual values spread much more widely. |
+| "There is a 95% chance the **sample** mean is in the interval." | The sample mean is the exact centre of its own interval, so it is always inside. |
+| "The true value is exactly the sample value." | The sample value is only an estimate. |
+| "A 99% interval would be narrower." | It is wider (6.7). |
+| "The CI shows the sample proportion is between a and b." | True but useless: we already know the sample proportion, and a CI is a statement about the **population**. |
+
+## 6.9 Using a CI to check a claim
+- If the claimed value is **inside** the 95% CI, the data are **consistent** with the claim: we **cannot rule it out**. This does **not** prove the claim.
+- If the claimed value is **outside**, the data give **evidence against** the claim (at the 5% level). Chapter 7 shows this is the same decision as a hypothesis test.
+- Example: a maker claims batteries last 50 hours. CI = (44.2, 48.6). 50 is outside, so there is evidence against the claim. Being "close to" the upper end does not matter: it is either in or out.
+- For a **difference** between two groups, the "nothing special" value is **0**. A CI for the difference that contains 0 means no evidence of a difference.
+
+## 6.10 When the data are not Normal: bootstrapping [SLIDES lect-2]
+**The problem.** The z and t methods assume the sample mean follows a bell curve. That holds if the data are roughly Normal, or if the sample is large. With a small, skewed sample, the interval can be misleading.
+
+**The idea.** Use your own data to see how much the mean wobbles, instead of assuming a bell curve.
+1. Draw a new sample **with replacement** from your data, the same size as the original. "With replacement" means a value can be picked more than once.
+2. Work out the statistic (e.g. the mean) of this resample.
+3. Repeat many times (e.g. 1,000).
+4. Line up the 1,000 means from smallest to largest. The **2.5th and 97.5th percentiles** are the ends of a 95% CI.
+
+**Tiny example.** Data: 2, 4, 9. One resample might be 4, 4, 9 (mean 5.67). Another, 2, 9, 9 (mean 6.67). Another, 2, 2, 4 (mean 2.67). Repeat 1,000 times, sort the means, and take the 25th and 975th values.
+
+Bootstrapping is **non-parametric**: it does not assume any particular distribution such as the Normal. The slides call it "an assumption-light alternative" when you are unsure whether the t method's assumptions hold.
+
+## 6.11 R functions you should recognise
+- `t.test(x)` → CI for a mean (uses t). `t.test(x, conf.level = 0.99)` → a 99% CI.
+- `prop.test(45, 100)` → CI for a proportion.
+- `qnorm(0.975)` → 1.96. `qt(0.975, df = 11)` → 2.20.
+
+## 6.12 CI or hypothesis test?
+- A **CI** estimates a range of plausible values for a parameter.
+- A **hypothesis test** checks a specific claim (Chapter 7).
+- They agree: a claimed value outside the 95% CI corresponds to p < 0.05.
+
+## 6.13 How to write it in the exam
+- "The 95% confidence interval for the mean is (3.92, 4.36) tonnes. We are 95% confident that the true mean shearing strength lies in this range; that is, about 95% of intervals built this way from repeated samples would contain the true mean."
+- "Because the sample is small (n = 12) and the population standard deviation is unknown and estimated by s, the t distribution with 11 degrees of freedom is used. This gives a wider interval than z, which allows for the extra uncertainty in estimating the standard deviation."
+- "The interval is narrower than before because the larger sample reduces the standard error."
+- "The interval is wider because a 99% confidence level requires a larger critical value."
+- "Since 50 hours lies outside the 95% confidence interval, the data provide evidence against the manufacturer's claim."
+- "Since 0.5 lies inside the interval, we cannot rule out an even split."
+
+## 6.14 Traps
+- Saying higher confidence gives a narrower interval. It is wider.
+- Saying t gives a narrower interval. It is always wider than z.
+- Using df = n instead of n − 1.
+- Using t for a proportion. Proportions use z (check np > 5).
+- Saying "the claim is proven" because it lies inside the CI.
+- Reading the 95% as being about individuals or the sample.
+- Changing the confidence level and moving the centre. The centre stays put.
+
+## 6.15 Check yourself
+1. n = 15, x̄ = 50, s known only from the sample, data roughly bell-shaped. z or t? What df?
+2. 120 out of 400 customers said "yes". You want a CI for the proportion. z or t? Is the np > 5 rule met?
+3. n = 8 waiting times, one of them enormous (very skewed). Which method?
+4. A 95% CI is (10, 14). What are the sample mean and the margin of error?
+5. You move from 95% to 90% confidence on the same data. What happens to the width and the centre?
+
+Answers: 1. t, df = 14 (small n, s estimated). 2. z; n × p̂ = 400 × 0.3 = 120 > 5, so yes. 3. Bootstrap (small and clearly not Normal). 4. Mean 12, margin 2. 5. Narrower; the centre stays the same.
 
 ---------------------------------------------------------------------
-
 
 # CHAPTER 7. Hypothesis tests and p-values
 
